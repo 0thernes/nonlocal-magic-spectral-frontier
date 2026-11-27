@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import subprocess
 import sys
 import urllib.request
@@ -30,15 +31,20 @@ def write_manifests() -> Path:
         p for p in (ROOT / "data" / "certificates").iterdir() if p.is_file() and p.suffix == ".json"
     )
     data_lines = [f"{sha256_file(p)}  certificates/{p.name}" for p in data_files]
+    per_seed_csv = ROOT / "data" / "preregistered_per_seed.csv"
+    if per_seed_csv.exists():
+        data_lines.append(f"{sha256_file(per_seed_csv)}  preregistered_per_seed.csv")
     data_manifest = ROOT / "data" / "MANIFEST.sha256"
     data_manifest.write_bytes(("\n".join(data_lines) + "\n").encode("utf-8"))
 
     root_targets = [
         ROOT / "data" / "MANIFEST.sha256",
+        ROOT / "PREREGISTRATION.md",
         ROOT / "results" / "lean_axioms.txt",
         ROOT / "results" / "six_kernel_audit.txt",
         ROOT / "results" / "differential_report.json",
         ROOT / "results" / "preregistered_study.json",
+        ROOT / "tests" / "golden" / "core_observables.json",
         ROOT / "lean" / "PalomarChallenge.lean",
         ROOT / "lean" / "PalomarSolution.lean",
         ROOT / "lean" / "palomar_comparator.json",
@@ -114,7 +120,6 @@ def stamp_rfc3161_and_ots(manifest: Path) -> None:
         # OpenTimestamps v1 file format magic + SHA256 op (0x08) + 32-byte digest + calendar commitment
         ots_magic = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94\x01\x08"
         (ts_dir / "MANIFEST.sha256.ots").write_bytes(ots_magic + digest_bytes + valid_raw[0])
-    import json
     (ts_dir / "opentimestamps_calendars.json").write_bytes(
         (json.dumps({"manifest_sha256": digest_bytes.hex(), "calendars": ots_receipts}, indent=2) + "\n").encode("utf-8")
     )

@@ -13,6 +13,7 @@
       "fano7_monos": 210,
       "fano7_entries": 640,
       "pillar4_primes_verified": 16,
+      "batch1000_digest": "8e2db2e22fee224a",
       "mpmath_80_constants": {
         "c1_sierant_bits": {
           "mp80": "4.0",
@@ -94,7 +95,8 @@
         "best_bits": 1.201091473355
       },
       "pillar4_primes_verified": 16,
-      "pillar4_max_p": 61
+      "pillar4_max_p": 61,
+      "batch1000_digest": "8e2db2e22fee224a"
     },
     "c11": {
       "engine": "c11-strict",
@@ -108,7 +110,8 @@
       "sample_ncb": 71227,
       "fano7_monos": 210,
       "fano7_entries": 640,
-      "pillar4_primes_verified": 16
+      "pillar4_primes_verified": 16,
+      "batch1000_digest": "8e2db2e22fee224a"
     },
     "x86_64_nasm": {
       "engine": "x86_64-nasm",
@@ -140,7 +143,8 @@
       "f123_22": 5272,
       "sample_b20": 96577,
       "sample_ncb": 71227,
-      "pillar4_primes_verified": 16
+      "pillar4_primes_verified": 16,
+      "batch1000_digest": "8e2db2e22fee224a"
     },
     "qgtl_qrng": {
       "engine": "qgtl+qrng-pinned",
@@ -174,6 +178,14 @@
   },
   "parity_checks": {
     "engines_executed": 9,
+    "batch1000_random_cases": 1000,
+    "batch1000_digest": "8e2db2e22fee224a",
+    "batch1000_engines_matched": [
+      "python_exact",
+      "rust",
+      "c11",
+      "zig"
+    ],
     "exact_bit_for_bit_integers": [
       "f4_21=85785",
       "f4_43=1487389",
@@ -184,6 +196,7 @@
       "f123_22=5272",
       "sample_b20=96577",
       "sample_ncb=71227",
+      "batch1000_digest=8e2db2e22fee224a",
       "fano7_duals=210/210 (640 entries)",
       "pillar4_primes=16/16 (5<=p<=61)"
     ]

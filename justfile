@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# One-word task runner for nonlocal-magic-spectral-frontier (Build Standard A31, B01, B16-B18)
+# One-word task runner for nonlocal-magic-spectral-frontier (Build Standard A31, B01, B16-B18, B25)
 
 set shell := ["bash", "-cu"]
 
@@ -32,6 +32,14 @@ sanitize:
     gcc -std=c11 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Wpedantic -Wconversion -Werror native/c/magic_core.c native/c/fuzz_magic.c -o native/c/build/fuzz_magic_asan
     ./native/c/build/fuzz_magic_asan 100000
 
+cbmc:
+    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check
+
+lint:
+    ruff check python/ reference/ scripts/ tests/ examples/ paper/scripts/
+    mypy python/nonlocal_magic/ reference/
+    cppcheck --enable=warning,performance,portability --error-exitcode=1 native/c/magic_core.c native/c/magic_cli.c native/c/fuzz_magic.c native/c/cbmc_harness.c native/cpp/quasispin_verifier.cpp native/asm/asm_driver.c
+
 test:
     pytest -v tests/test_all.py
 
@@ -54,4 +62,4 @@ audit:
     python scripts/check_citations.py
     bash scripts/audit-repo.sh .
 
-reproduce: lean rust zig c sanitize test differential study paper blueprint audit
+reproduce: lean rust zig c sanitize cbmc lint test differential study paper blueprint audit

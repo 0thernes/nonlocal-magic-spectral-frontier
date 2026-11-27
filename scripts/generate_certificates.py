@@ -177,36 +177,36 @@ def make_dp_stats(c_vecs: list[int], idx_map: list[int]):
 def build_tree(dim: int, dp_fn, d_gaps: tuple[int, ...], k_num: int, k_den: int):
     stats = {"leaves": 0, "max_states": 0, "max_bits": 0, "max_depth": 0}
 
-    def rec(l: tuple[int, ...], u: tuple[int, ...], depth: int):
+    def rec(lo_v: tuple[int, ...], hi_v: tuple[int, ...], depth: int):
         g = 0
-        for v in l + u:
+        for v in lo_v + hi_v:
             g |= v
         tz = (g & -g).bit_length() - 1
         if tz > 0:
-            l = tuple(v >> tz for v in l)
-            u = tuple(v >> tz for v in u)
+            lo_v = tuple(v >> tz for v in lo_v)
+            hi_v = tuple(v >> tz for v in hi_v)
         pu = 1
-        for v in u:
+        for v in hi_v:
             pu *= v
-        fl, mst, nb = dp_fn(*l)
+        fl, mst, nb = dp_fn(*lo_v)
         if k_den * pu <= k_num * fl:
             stats["leaves"] += 1
             stats["max_states"] = max(stats["max_states"], mst)
             stats["max_bits"] = max(stats["max_bits"], nb)
             stats["max_depth"] = max(stats["max_depth"], depth)
-            return ["L", list(l), list(u), fl]
-        best_k = max(range(dim), key=lambda k: (u[k] / l[k], k))
+            return ["L", list(lo_v), list(hi_v), fl]
+        best_k = max(range(dim), key=lambda k: (hi_v[k] / lo_v[k], k))
         doubled = False
-        if (u[best_k] - l[best_k]) % 2 == 1:
-            l = tuple(v * 2 for v in l)
-            u = tuple(v * 2 for v in u)
+        if (hi_v[best_k] - lo_v[best_k]) % 2 == 1:
+            lo_v = tuple(v * 2 for v in lo_v)
+            hi_v = tuple(v * 2 for v in hi_v)
             doubled = True
-        mid = (l[best_k] + u[best_k]) // 2
-        l_l, u_l = list(l), list(u)
+        mid = (lo_v[best_k] + hi_v[best_k]) // 2
+        l_l, u_l = list(lo_v), list(hi_v)
         for j in range(best_k + 1):
             if u_l[j] > mid:
                 u_l[j] = mid
-        l_r, u_r = list(l), list(u)
+        l_r, u_r = list(lo_v), list(hi_v)
         for j in range(best_k, dim):
             if l_r[j] < mid:
                 l_r[j] = mid
@@ -219,9 +219,9 @@ def build_tree(dim: int, dp_fn, d_gaps: tuple[int, ...], k_num: int, k_den: int)
         e = [0]
         for d in ds:
             e.append(e[-1] + d)
-        l = tuple(1 << ek for ek in e)
-        u = tuple(2 << ek for ek in e)
-        trees.append({"ds": list(ds), "l": list(l), "u": list(u), "tree": rec(l, u, 0)})
+        lo_t = tuple(1 << ek for ek in e)
+        hi_t = tuple(2 << ek for ek in e)
+        trees.append({"ds": list(ds), "l": list(lo_t), "u": list(hi_t), "tree": rec(lo_t, hi_t, 0)})
     return trees, stats
 
 

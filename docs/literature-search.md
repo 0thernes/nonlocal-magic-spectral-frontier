@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Literature & Prior-Art Search Log (Playbook v1.3 #15)
+
+**Author:** Alexander S. Donahue (ORCID `0009-0006-8168-9648`)
+**Search Window:** 2026-11-26 through 2026-11-27
+**Purpose:** Verify novelty, trace exact provenance of definitions and open questions, rule out prior publication of identical bounds/constructions, and establish accurate attribution across quantum information, additive combinatorics, matroid theory, and finite-field mutually unbiased bases.
+
+## Databases & Queries Audited
+
+| Date | Database / Index | Query / Identifier | Key Findings & Relationship to This Work |
+| :--- | :--- | :--- | :--- |
+| 2026-11-26 | arXiv (`quant-ph`) | `arXiv:2609.13106` (Piotr Sierant, *Spectral geometry of nonlocal stabilizer entropy*) | Primary anchor for Pillars I–III. Proves Theorem 3 universal additive gap $c_1 \le 4$ bits ($B_{20} \le 16 N_{\mathrm{CB}}$), raises the Schmidt rank-7 Fano polytope obstruction beyond 1-hole + 5-plane cuts, and poses all-$\alpha$ Pauli majorization at fixed Schmidt rank. No sharper all-$N$ bound below $4$ bits or Fano-7 LP dual certificate is proved there. |
+| 2026-11-26 | arXiv (`quant-ph`) | `arXiv:2607.07197` (Knipfer, Roman, Matcheva, Matchev, *Analytical Landscape of Maximal Magic for Two-Qutrit States and Beyond*) | Primary anchor for Pillar IV. Maps numerical and analytical maximal-magic states for two-qutrit ($d=3$) and two-ququint ($d=5$) systems, reporting Table 2 `Max 1` at $p=5$ with $M_2 = \ln(625/49)$ and $S_1 = \log_2 5 - 4/5$. Does not construct a general closed-form prime-dimension cubic-trace family for all $p \ge 5$ or prove its exact Schmidt spectrum. |
+| 2026-11-26 | arXiv (`quant-ph`) | `"stabilizer Renyi entropy" "nonlocal magic" OR "two-qudit" maximal` | Confirmed Leone–Oliviero–Hamma (2022, PRL 128, 050402), Haug–Piroli (2023, PRB 107, 035148), and Ohta–Sakurai (2025, `arXiv:2508.05741`) on symmetric lattices and stabilizer Rényi monotones. None prove $B_{20} \le 3 N_{\mathrm{CB}}$ or construct the prime-$p$ cubic-trace state $\ket{\Psi_{\mathrm{cubic}}(p,\nu)}$. |
+| 2026-11-26 | IEEE / Springer / Crossref | Alltop (1980, IEEE Trans. Inf. Theory); Klappenecker & Rötteler (2004, LNCS 2948); Gross (2006, J. Math. Phys.) | Confirmed classical cubic phase sequences $x^3$ over $\mathbb{F}_p$ ($p \ge 5$) and finite-field MUBs over $\mathbb{F}_{p^2}$. Our Pillar IV lifts the Alltop cubic trace $\tfrac{1}{2}\operatorname{Tr}_{\mathbb{F}_{p^2}/\mathbb{F}_p}(z^3) = x_0^3 + 3\nu x_0 x_1^2$ into a bipartite two-qudit state and proves its exact non-maximal Schmidt spectrum $((2/p)^{(p-1)/2}, 1/p, 0^{(p-1)/2})$. |
+| 2026-11-27 | OEIS (`oeis.org`) | Sequences `1, 45, 293, 85785, 1487389` ($N_4(r)$) and `1, 5, 21, 85, 341` ($J_k = (4^{k+1}-1)/3$) | `1, 5, 21, 85, 341, ...` is classical OEIS A002450 (odd-indexed Jacobsthal sums $(4^{k+1}-1)/3$). The diagonal 4-variable XOR-count sequence $N_4(r)$ (`1, 16, 45, 256, 293, ...`, with $N_4(21)=85{,}785$ and $N_4(43)=1{,}487{,}389$) and its closed-form $85/37$ Jacobsthal asymptotic ratio do not appear in OEIS. |
+| 2026-11-27 | Google Scholar / MathSciNet / zbMATH | `"AG(3,2)" "56" matroid "XOR" counting`; `"Fano" polytope "blossom" "pair5"`; `"Karamata" "Pauli" majorization` | Confirmed Oxley (*Matroid Theory*, 2011) for greedy basis properties of $\mathrm{AG}(3,2)$ and Karamata (1932) / Marshall–Olkin–Arnold (2011) for discrete convex majorization. No prior Lean 4 formalization of zero-Mathlib `AG(3,2)` matroid elimination, Myhill–Nerode minimal backward bit-automata (`6/12/21/44` states), or all-16 two-qubit Pauli majorization over an arbitrary `LinOrdField` was found. |
+
+## Novelty & Scope Assessment
+
+- **Confirmed Novel Contributions:** (1) Unconditional all-$N$ improvement $B_{20} \le 3 N_{\mathrm{CB}}$ in Lean 4 ($c_1 \le \log_2 3 \approx 1.58496$ bits) and $K_4 = 5/2$ in exact Rust ($1.32193$ bits), plus the closed-form $85/37$ Jacobsthal barrier and $r = 175{,}629$ maximizer; (2) complete 210-monomial Fano-7 LP dual certification (`blossom6` + `pair5`) + strict necessity + $d=8$ quasispin CAR closure; (3) machine-checked ordered-field rank-2 Pauli majorization + Finding `H-002` obstruction for $M \ge 2$; (4) general prime-$p$ ($p \ge 5$) cubic-trace two-qudit family generalizing Knipfer et al. Table 2 `Max 1` with exact $M_2$ and $S_1$.
+- **Confirmed Non-Claims:** Retires **0 / 1,900** historical grand problems in the Mega-Atlas (`docs/mega-atlas-crosswalk.md`). Explicitly isolates all four residual open frontiers (`LIMITATIONS.md`).

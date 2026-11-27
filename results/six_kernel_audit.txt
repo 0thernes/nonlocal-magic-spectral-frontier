@@ -1,4 +1,3 @@
-WARNING: Sandbox disabled, this run is not trustworthy.
 Resolving dependencies
 Building PalomarChallenge
 ⚠ [2/3] Replayed PalomarChallenge
@@ -24,35 +23,45 @@ Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NonlocalMagic.Palomar.p1_univers
 Running Lean paranoid kernel on solution
 Lean paranoid kernel accepts the solution
 Running lean4lean kernel on solution
-[anonymous]:thmDecl NonlocalMagic.Pillar1.thm_checkAll56Words: lean4lean took 2655
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b2: lean4lean took 3760
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch2: lean4lean took 2441
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch1: lean4lean took 3607
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch3: lean4lean took 3209
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch5: lean4lean took 2403
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch0: lean4lean took 1811
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch4: lean4lean took 2828
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_2: lean4lean took 1028
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_13: lean4lean took 2811
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_4: lean4lean took 1228
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_5: lean4lean took 1540
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_8: lean4lean took 1750
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_7: lean4lean took 1851
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_10: lean4lean took 1995
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_9: lean4lean took 1884
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_6: lean4lean took 1549
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_15: lean4lean took 4271
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_14: lean4lean took 3353
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_3: lean4lean took 2038
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_11: lean4lean took 3073
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_1: lean4lean took 1229
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_12: lean4lean took 2425
-[anonymous]:thmDecl NonlocalMagic.Pillar1.f123_k21_10_ok_0: lean4lean took 1062
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b0: lean4lean took 1049
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a2: lean4lean took 1269
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a1: lean4lean took 2225
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a0: lean4lean took 2894
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b1: lean4lean took 5044
+[anonymous]:thmDecl NonlocalMagic.Pillar1.thm_checkAll56Words: lean4lean took 6237
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k3_ok_12: lean4lean took 1514
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b2: lean4lean took 8710
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF123_ok_6: lean4lean took 1446
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch2: lean4lean took 3929
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch1: lean4lean took 5151
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch3: lean4lean took 5335
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch5: lean4lean took 4380
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch0: lean4lean took 3228
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch4: lean4lean took 5159
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_2: lean4lean took 1987
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.stepF4_get: lean4lean took 1310
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_13: lean4lean took 4393
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_4: lean4lean took 2626
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_5: lean4lean took 3186
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_8: lean4lean took 4066
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_7: lean4lean took 4434
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_0: lean4lean took 2582
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_10: lean4lean took 6853
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_9: lean4lean took 6826
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_6: lean4lean took 4071
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_15: lean4lean took 10141
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_14: lean4lean took 6847
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_3: lean4lean took 3198
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_11: lean4lean took 6641
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_1: lean4lean took 3673
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_12: lean4lean took 6849
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.reachF4_mem: lean4lean took 1930
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF123_ok_7: lean4lean took 1293
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f123_k21_10_ok_0: lean4lean took 1449
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k3_ok_13: lean4lean took 1190
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k3_ok_7: lean4lean took 1291
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k3_ok_18: lean4lean took 2048
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b0: lean4lean took 1710
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a2: lean4lean took 2298
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a3: lean4lean took 1272
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a1: lean4lean took 3726
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a0: lean4lean took 6233
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b1: lean4lean took 10234
 checked 3927 declarations
 lean4lean kernel accepts the solution
 Running nanoda kernel on solution

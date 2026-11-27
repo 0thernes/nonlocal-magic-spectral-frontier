@@ -7,7 +7,7 @@ public import NonlocalMagic.Basic
 /-!
 # NonlocalMagic.Pillar1_Theory
 
-Zero-Mathlib formal foundation for Pillar I (Shattering Sierant's Theorem 3
+Zero-Mathlib formal foundation for Pillar I (tightening Sierant's Theorem 3
 universal additive gap constant `c₁ ≤ 4` bits, `arXiv:2609.13106v2`):
 
 1. **Literal Definitions of Sierant's 20-Bound Functional `B20` and Exact Overlap `N_CB`:**

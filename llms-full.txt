@@ -1,7 +1,7 @@
 # nonlocal-magic-spectral-frontier — Full Machine-Readable Context (llms-full.txt)
 
 ## Identity & Provenance
-- Project: nonlocal-magic-spectral-frontier (v1.0.0)
+- Project: nonlocal-magic-spectral-frontier (v1.1.0)
 - Author: Alexander Stephen Donahue (Alexander S. Donahue)
 - ORCID: 0009-0006-8168-9648
 - Affiliation: Independent Researcher, Spokane, WA, USA
@@ -9,7 +9,7 @@
 - Code License: Apache-2.0
 - Documentation / Manuscript / Data License: CC-BY-4.0
 - Vendored Dependencies License: MIT (see third_party/*/LICENSE and THIRD_PARTY_NOTICES.md)
-- Mega-Atlas Disclosure: 0 / 1,900 historical grand open problems retired; resolves/sharpens 4 active 2026 arXiv frontier problems.
+- Mega-Atlas Disclosure: 0 / 1,900 historical grand open problems retired; addresses 4 active 2026 arXiv research problems.
 
 ## Research Scope (4 Interconnected Pillars)
 1. Pillar I (Universal Additive Gap c_1 < 4 for arXiv:2609.13106v2 Theorem 3):
@@ -23,7 +23,7 @@
 2. Pillar II (Schmidt Rank 7 CB Optimality for arXiv:2609.13106v2):
    - [LEAN-6K] All 210/210 degree-4 monomials certified by denominator-12 integer LP duals across 119 rows (35 one-hole + 21 five-plane + 42 blossom6 + 21 pair5; 640 non-zero entries).
    - [LEAN-6K] Strict necessity half-integer witnesses proving neither pair5 nor blossom6 is redundant.
-   - [LEAN-6K] Exact fermionic quasispin CAR closure at d = 8 (3+3 qubits: mHat = 2q identically on Lambda^5 C^8), cross-checked in C++20 (CAR err 0.0, Plucker err 6.66e-16).
+   - [LEAN-6K] Exact fermionic quasispin CAR closure at d = 8 (3+3 qubits: mHat = 2q identically on Lambda^5 C^8), cross-checked in C++20 (CAR err 0.0, Plucker err 6.66e-16, -O0 vs -O3 verified).
    - [OPEN] Operator-level pair5 & blossom6 inequalities for general n >= 4 (d >= 16); C++20 d = 16 randomized probe max = 0.027074.
 3. Pillar III (All-Renyi-Index Pauli Majorization at Schmidt Rank 2):
    - [LEAN-6K] Exact two-qubit (1+1) Bloch pair bound T_{i1,j1}^2 + T_{i2,j2}^2 <= 1 + t^2, all-16 Pauli majorization, and discrete Karamata convex majorization over ANY linearly ordered field F (O_A, O_B in O(3, F)).
@@ -32,9 +32,10 @@
 4. Pillar IV (Two-Qudit Maximal Magic Conjecture arXiv:2607.07197v1 for ALL Primes p >= 5):
    - [LEAN-6K] Explicit cubic-trace state |Psi_cubic(p, nu)> for every prime p >= 5 and quadratic non-residue nu mod p (contextualizing Alltop 1980 & Klappenecker-Rotteler 2004 MUBs): universal Hessian non-degeneracy, exact purity identity (p^4)^2 + (p^4-p^2)(p^2)^2 = p^6(2p^2-1), exact Schmidt column symmetry/orthogonality, and boundary sharpness at p = 3.
    - [PAPER-PROOF] Exact M_2 = ln(p^4 / (2p^2 - 1)), Schmidt spectrum ((2/p)^((p-1)/2), 1/p, 0^((p-1)/2)), purity (2p-1)/p^2, S_1 = log_2(p) - (p-1)/p, matching Table 2 Max 1 of Knipfer et al. at p = 5 and generalizing to all primes p >= 5.
-   - [OPEN] Global optimality over all C^p x C^p states (H3 beats 500/500 Haar states at p = 5, 7) and composite dimensions.
+   - [OPEN] Global optimality over all C^p x C^p states (10-seed study H3 beats 1,000/1,000 Haar states at p = 5, 7) and composite dimensions.
 
-## Verification Pipeline
-- Lean 4.35.0 (zero-Mathlib, 6 independent kernels): 38/38 theorems strictly within [propext, Classical.choice, Quot.sound]; `lake comparator --config comparator.json --paranoid` accepted by Lean default, Lean paranoid, lean4lean (3,927 decls), nanoda, con-leche (3,930 decls), and con-ron (3,930 decls).
-- Nine-Engine Differential Parity (`results/differential_report.json`): Python exact + 80-digit mpmath, Rust 1.94, strict ISO C11 + ASan/UBSan + fuzz, x86-64 NASM (Win64 + SysV), Zig 0.17.0, C++20, Eshkol dual-number AD, pinned MIT QGTL+QRNG, pinned MIT Moonlab 1.2.1 WASM.
-- White paper: Tectonic AMS-LaTeX (`dist/Donahue_2026_nonlocal_magic_spectral_frontier.pdf`, 13 pages, 0.00pt overfulls, 0 warnings) + clean-room verified `dist/arxiv_submission.tar.gz`.
+## Verification Pipeline (v1.1.0)
+- Lean 4.35.0 (zero-Mathlib, 6 independent kernels): 39/39 theorems strictly within [propext, Classical.choice, Quot.sound] (pasted verbatim in README.md and checked in CI); `lake comparator --config comparator.json --paranoid` accepted by Lean default, Lean paranoid, lean4lean, nanoda, con-leche, and con-ron + live CI tamper-rejection.
+- Nine-Engine Differential Parity (`results/differential_report.json`): Python exact + 80-digit mpmath + brute-force `reference/naive_oracle.py`, Rust 1.94, strict ISO C11 + ASan/UBSan + 100k fuzz + CBMC (`B25`), x86-64 NASM (Win64 + SysV), Zig 0.17.0, C++20 (`-O0` vs `-O3`), Eshkol dual-number AD, pinned MIT QGTL+QRNG, pinned MIT Moonlab 1.2.1 WASM; includes 1,000-random-case FNV-1a parity sweep across Python, Rust, C11, and Zig.
+- Testing & Static Analysis: `ruff` (0 errors), `mypy --strict` (0 errors), `cppcheck` (0 warnings), Hypothesis `1,000`-case property suites on both `oracle.py` and `eshkol_eval.py`, 8/8 (100%) real source-code mutation suite, 10-seed pre-registered study with true-null negative control `H0_null` and Monte Carlo power check.
+- White paper: Tectonic AMS-LaTeX (`dist/Donahue_2026_nonlocal_magic_spectral_frontier.pdf`, 0.00pt overfulls, 0 warnings) + clean-room verified `dist/arxiv_submission.tar.gz` + SLSA provenance + RFC 3161 + OpenTimestamps + SWHID.

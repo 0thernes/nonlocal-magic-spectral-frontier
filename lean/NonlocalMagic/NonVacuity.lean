@@ -67,6 +67,25 @@ public theorem pillar2_nonvacuous_witness :
   rw [hmono] at h
   exact h
 
+/-- Non-trivial Fano-7 non-vacuity witness at `fano7CertAt 40`: monomial `(1,2,4,5)`,
+    strictly positive `cb_val = 2`, and non-empty denominator-12 duals `[(5,12), (35,12)]`. -/
+public theorem pillar2_nontrivial_nonvacuous_witness :
+    (fano7CertAt 40).2.1 = 2 ∧
+    sumRangeInt 35 (fun qi => (monoQuadCoeff 1 2 4 5 (quad7At qi) : Int) * cbFeasibleP qi) ≤
+      1 * ((fano7CertAt 40).2.1 : Int) := by
+  have hcb : (fano7CertAt 40).2.1 = 2 := by decide
+  have hmono : (fano7CertAt 40).1 = (1, 2, 4, 5) := by decide
+  have h0 : ∀ qi, qi < 35 → 0 ≤ cbFeasibleP qi := by
+    intro qi _; unfold cbFeasibleP; split <;> omega
+  have hrows : ∀ r, r < 119 → sumRangeInt 35 (fun qi => (rowEntry r qi : Int) * cbFeasibleP qi) ≤ 1 * (rowRhs r : Int) := by
+    intro r hr
+    have hall := List.all_eq_true.mp cbFeasibleP_rows_ok r (List.mem_range.mpr hr)
+    have hle := of_decide_eq_true hall
+    omega
+  have h := fano7_dual_soundness cbFeasibleP 1 h0 hrows (fano7CertAt 40) (thm_fano7_all_210_duals_valid 40 (by decide))
+  rw [hmono] at h
+  exact ⟨hcb, h⟩
+
 public theorem pillar2_d8_closure_nonvacuous : (2 : Int) = 2 * 1 :=
   thm_d8_quasispin_pair5_closure 1 0 2 (by decide) rfl
 

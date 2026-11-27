@@ -135,6 +135,54 @@ pub fn verifyPillar4Prime(p: u64, nu: u64) bool {
     return (p4 * p4 + (p4 - p2) * p4) == p6 * (2 * p2 - 1);
 }
 
+fn fnv1aMixU64(h_in: u64, v: u64) u64 {
+    var h = h_in;
+    var k: usize = 0;
+    while (k < 8) : (k += 1) {
+        const sh: u6 = @intCast(k * 8);
+        h ^= (v >> sh) & 0xFF;
+        h *%= 1099511628211;
+    }
+    return h;
+}
+
+fn fnv1aMixU128(h: u64, v: u128) u64 {
+    const lo: u64 = @truncate(v);
+    const hi: u64 = @truncate(v >> 64);
+    return fnv1aMixU64(fnv1aMixU64(h, lo), hi);
+}
+
+fn batch1000ParityDigest() struct { ok: bool, digest: u64 } {
+    var rng: u64 = 0x2026112700000001;
+    var h: u64 = 14695981039346656037;
+    for (0..1000) |_| {
+        var r: [4]u64 = undefined;
+        var s: [4]u64 = undefined;
+        for (0..4) |i| {
+            rng = rng *% 6364136223846793005 +% 1442695040888963407;
+            r[i] = ((rng >> 32) % 1024) + 1;
+        }
+        for (0..4) |i| {
+            rng = rng *% 6364136223846793005 +% 1442695040888963407;
+            s[i] = ((rng >> 32) % 1024) + 1;
+        }
+        var a = r;
+        std.mem.sort(u64, &a, {}, std.sort.asc(u64));
+        const b = b20Exact(r, s);
+        const n = nCbAuto(r, s);
+        const fv4 = f4Auto(a[0], a[1], a[2], a[3]);
+        const fv123 = f123Auto(a[1], a[2], a[3]);
+        if (b > 3 * n or 2 * b > 5 * n or fv123 != f4Auto(1, a[1], a[2], a[3])) {
+            return .{ .ok = false, .digest = 0 };
+        }
+        h = fnv1aMixU128(h, b);
+        h = fnv1aMixU128(h, n);
+        h = fnv1aMixU128(h, fv4);
+        h = fnv1aMixU128(h, fv123);
+    }
+    return .{ .ok = true, .digest = h };
+}
+
 pub fn main(init: std.process.Init) !void {
     const f4_21 = f4Auto(21, 21, 21, 21);
     const f4_43 = f4Auto(43, 43, 43, 43);
@@ -155,15 +203,17 @@ pub fn main(init: std.process.Init) !void {
         if (verifyPillar4Prime(primes[i], nus[i])) p4_ok += 1;
     }
 
+    const batch = batch1000ParityDigest();
+
     const all_ok = (f4_21 == 85_785) and (f4_43 == 1_487_389) and (f4_175629 == n4_175629) and
         (f4_175629 == 413_828_458_373_169_667_113) and (f123_347 == 65) and (f123_22 == 5_272) and
-        (sb20 == 96_577) and (sncb == 71_227) and (p4_ok == 16);
+        (sb20 == 96_577) and (sncb == 71_227) and (p4_ok == 16) and batch.ok;
 
     var buf: [512]u8 = undefined;
     const msg = try std.fmt.bufPrint(
         &buf,
-        "{{\"engine\":\"zig-0.17\",\"all_ok\":{},\"f4_21\":{d},\"f4_43\":{d},\"f4_175629\":{d},\"f123_347\":{d},\"f123_22\":{d},\"sample_b20\":{d},\"sample_ncb\":{d},\"pillar4_primes_verified\":{d}}}\n",
-        .{ all_ok, f4_21, f4_43, f4_175629, f123_347, f123_22, sb20, sncb, p4_ok },
+        "{{\"engine\":\"zig-0.17\",\"all_ok\":{},\"f4_21\":{d},\"f4_43\":{d},\"f4_175629\":{d},\"f123_347\":{d},\"f123_22\":{d},\"sample_b20\":{d},\"sample_ncb\":{d},\"pillar4_primes_verified\":{d},\"batch1000_digest\":\"{x:0>16}\"}}\n",
+        .{ all_ok, f4_21, f4_43, f4_175629, f123_347, f123_22, sb20, sncb, p4_ok, batch.digest },
     );
     std.debug.assert(all_ok);
     var out_buf: [512]u8 = undefined;

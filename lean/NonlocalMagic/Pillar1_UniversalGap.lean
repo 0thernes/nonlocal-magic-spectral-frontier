@@ -13,7 +13,7 @@ public import NonlocalMagic.Pillar1_CertF4_K3_Part2
 /-!
 # NonlocalMagic.Pillar1_UniversalGap
 
-**HEADLINE UNCONDITIONAL ALL-`N` BREAKTHROUGH (Shattering Sierant's Theorem 3, `arXiv:2609.13106v2`):**
+**UNCONDITIONAL ALL-`N` UNIVERSAL GAP THEOREMS (Tightening Sierant's Theorem 3, `arXiv:2609.13106v2`):**
 - `thm_F2_universal_3_2`: `2 * u2 * u3 ≤ 3 * F2 n u2 u3` for all `n` and `1 ≤ u2 ≤ u3 ≤ 2^n`.
 - `thm_F3_universal_2`: `a0 * a1 * a2 ≤ 2 * F3 n a0 a1 a2` for all `n` and `1 ≤ a0 ≤ a1 ≤ a2 ≤ 2^n`.
 - `thm_F123_universal_21_10`: `10 * q1 * q2 * q3 ≤ 21 * F123 n q1 q2 q3` for all `n` and `1 ≤ q1 ≤ q2 ≤ q3 ≤ 2^n`.

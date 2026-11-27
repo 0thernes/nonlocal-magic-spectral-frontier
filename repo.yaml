@@ -29,7 +29,7 @@ items:
   A02: {status: done}  # Badge ribbon [recommended]
   A03: {status: done}  # Quickstart that works from a clean clone [core]
   A04: {status: done}  # Usage examples [core]
-  A05: {status: n/a, note: "Research proof and CLI artifact with vector PDF figures and static Pages observatory; visual flag off."}
+  A05: {status: done}  # Real run-generated figure PNG embedded in README.md [recommended]
   A06: {status: done}  # LICENSE [core]
   A07: {status: done}  # CHANGELOG [core]
   A08: {status: done}  # Semantic version, tags and a single version source [core]
@@ -94,7 +94,7 @@ items:
   B22: {status: done}  # Formal specification and proof [advanced]
   B23: {status: n/a, note: "Core invariants are proved universally for all n in six-kernel Lean 4.35.0 rather than finite-state TLA+/Alloy model checking."}
   B24: {status: done}  # Verified implementation language [advanced]
-  B25: {status: n/a, note: "Core invariants are proved unconditionally in Lean 4.35.0 and fuzz/ASan/UBSan-checked in C11 rather than Kani/CBMC bounded model checking."}
+  B25: {status: done}  # CBMC bounded model checking on native/c/cbmc_harness.c [advanced]
   B26: {status: n/a, note: "No speed benchmark claims; perf flag off."}
   B27: {status: n/a, note: "No longitudinal runtime perf tracking needed; perf flag off."}
   B28: {status: done}  # Controls and multiple seeds [core]

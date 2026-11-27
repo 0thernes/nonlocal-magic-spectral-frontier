@@ -6,10 +6,11 @@ from __future__ import annotations
 
 import json
 import math
+from collections.abc import Sequence
 from fractions import Fraction
 from itertools import combinations, permutations
 from pathlib import Path
-from typing import Sequence
+from typing import Any
 
 import mpmath as mp
 
@@ -137,7 +138,7 @@ def b56_min(r: Sequence[int], s: Sequence[int]) -> int:
 def jacobsthal_odd(k: int) -> int:
     if k < 0:
         raise ValueError("k must be non-negative")
-    return (4 ** (k + 1) - 1) // 3
+    return int((4 ** (k + 1) - 1) // 3)
 
 
 def e_xor_rec(r: int) -> int:
@@ -160,7 +161,7 @@ def n4_rec(r: int) -> int:
     return m**4 + 14 * m * e_xor_rec(t) + n4_rec(t)
 
 
-def verify_fano7_duals(json_path: Path) -> dict:
+def verify_fano7_duals(json_path: Path) -> dict[str, Any]:
     payload = json.loads(json_path.read_text(encoding="utf-8"))
     quads = [tuple(q) for q in payload["quads"]]
     scale = int(payload["scale"])
@@ -217,7 +218,7 @@ def verify_fano7_duals(json_path: Path) -> dict:
     }
 
 
-def verify_pillar4_prime_exact(p: int, nu: int) -> dict:
+def verify_pillar4_prime_exact(p: int, nu: int) -> dict[str, Any]:
     if p < 5 or any(p % d == 0 for d in range(2, int(math.isqrt(p)) + 1)):
         raise ValueError(f"p={p} must be prime >= 5")
     if nu % p == 0 or any((x * x - nu) % p == 0 for x in range(p)):
@@ -243,7 +244,7 @@ def verify_pillar4_prime_exact(p: int, nu: int) -> dict:
     }
 
 
-def high_precision_constants(dps: int = 80) -> dict:
+def high_precision_constants(dps: int = 80) -> dict[str, dict[str, Any]]:
     """80-digit mpmath evaluation of all frontier constants vs float64 (Build Standard B20)."""
     mp.mp.dps = dps
     n4_43 = n4_rec(43)
@@ -259,9 +260,56 @@ def high_precision_constants(dps: int = 80) -> dict:
         "p5_m2_nats": mp.log(mp.mpf(5**4) / (2 * 5**2 - 1)),
         "p5_s1_bits": mp.log(5, 2) - mp.mpf(4) / 5,
     }
-    out = {}
+    out: dict[str, dict[str, Any]] = {}
     for k, v in vals.items():
         f64 = float(v)
         abs_err = float(abs(v - mp.mpf(f64)))
         out[k] = {"mp80": mp.nstr(v, 50), "float64": f64, "float64_abs_err": abs_err}
     return out
+
+
+def _fnv1a_mix_u64(h: int, v: int) -> int:
+    mask64 = 0xFFFFFFFFFFFFFFFF
+    for shift in range(0, 64, 8):
+        h = ((h ^ ((v >> shift) & 0xFF)) * 1099511628211) & mask64
+    return h
+
+
+def _fnv1a_mix_u128(h: int, v: int) -> int:
+    mask64 = 0xFFFFFFFFFFFFFFFF
+    h = _fnv1a_mix_u64(h, v & mask64)
+    return _fnv1a_mix_u64(h, (v >> 64) & mask64)
+
+
+def batch1000_parity_digest() -> str:
+    """Deterministic 1,000-case cross-language differential parity digest (Build Standard B11).
+
+    Generates 1,000 random 8-rank vectors in [1, 1024]^8 via an identical portable LCG
+    across Python, Rust, ISO C11, and Zig, asserts B20 <= 3*N_CB, 2*B20 <= 5*N_CB, and
+    F123(a1,a2,a3) == F4(1,a1,a2,a3) on every case, and returns the 64-bit FNV-1a hex digest.
+    """
+    mask64 = 0xFFFFFFFFFFFFFFFF
+    rng = 0x2026112700000001
+    h = 14695981039346656037
+    for _ in range(1000):
+        r = []
+        for _ in range(4):
+            rng = (rng * 6364136223846793005 + 1442695040888963407) & mask64
+            r.append(((rng >> 32) % 1024) + 1)
+        s = []
+        for _ in range(4):
+            rng = (rng * 6364136223846793005 + 1442695040888963407) & mask64
+            s.append(((rng >> 32) % 1024) + 1)
+        b = b20_exact(r, s)
+        n = n_cb_auto(r, s)
+        a = sorted(r)
+        fv4 = f4_auto(a[0], a[1], a[2], a[3])
+        fv123 = f123_auto(a[1], a[2], a[3])
+        assert b <= 3 * n
+        assert 2 * b <= 5 * n
+        assert fv123 == f4_auto(1, a[1], a[2], a[3])
+        h = _fnv1a_mix_u128(h, b)
+        h = _fnv1a_mix_u128(h, n)
+        h = _fnv1a_mix_u128(h, fv4)
+        h = _fnv1a_mix_u128(h, fv123)
+    return f"{h:016x}"

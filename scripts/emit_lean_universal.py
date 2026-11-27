@@ -17,7 +17,6 @@ OUT = ROOT / "lean" / "NonlocalMagic" / "Pillar1_UniversalGap.lean"
 def emit(include_k3: bool = True) -> None:
     f3_roots = json.loads((CERT_DIR / "F3_K2.json").read_text(encoding="utf-8"))["roots"]
     f123_roots = json.loads((CERT_DIR / "F123_K21_10.json").read_text(encoding="utf-8"))["roots"]
-    f4_k4_roots = json.loads((CERT_DIR / "F4_K4_D3.json").read_text(encoding="utf-8"))["roots"]
     f4_k3_roots = json.loads((CERT_DIR / "F4_K3_D3.json").read_text(encoding="utf-8"))["roots"]
 
     lines: list[str] = [
@@ -42,7 +41,7 @@ def emit(include_k3: bool = True) -> None:
         "/-!",
         "# NonlocalMagic.Pillar1_UniversalGap",
         "",
-        "**HEADLINE UNCONDITIONAL ALL-`N` BREAKTHROUGH (Shattering Sierant's Theorem 3, `arXiv:2609.13106v2`):**",
+        "**UNCONDITIONAL ALL-`N` UNIVERSAL GAP THEOREMS (Tightening Sierant's Theorem 3, `arXiv:2609.13106v2`):**",
         "- `thm_F2_universal_3_2`: `2 * u2 * u3 ≤ 3 * F2 n u2 u3` for all `n` and `1 ≤ u2 ≤ u3 ≤ 2^n`.",
         "- `thm_F3_universal_2`: `a0 * a1 * a2 ≤ 2 * F3 n a0 a1 a2` for all `n` and `1 ≤ a0 ≤ a1 ≤ a2 ≤ 2^n`.",
         "- `thm_F123_universal_21_10`: `10 * q1 * q2 * q3 ≤ 21 * F123 n q1 q2 q3` for all `n` and `1 ≤ q1 ≤ q2 ≤ q3 ≤ 2^n`.",

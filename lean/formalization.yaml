@@ -1,16 +1,16 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 version: "v0.4"
-release_version: "1.0.0"
+release_version: "1.1.0"
 
 project:
   name: "Spectral Geometry of Nonlocal Stabilizer Entropy: Unconditional All-N Universal Gap, Fano-7 Duality, Rank-2 Pauli Majorization, and Prime-Field Cubic-Trace Two-Qudit Magic"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization of four interconnected breakthroughs in
+    Zero-Mathlib Lean 4.35.0 formalization of four interconnected results in
     nonlocal quantum magic and stabilizer spectral geometry anchored in Sierant
     (arXiv:2609.13106v2) and the two-qudit maximal magic Pareto frontier
     (arXiv:2607.07197v1). Across 14 Palomar Comparator theorems (and 18 full-suite
-    theorems + 6 non-vacuity witnesses): (1) Pillar I unconditionally proves
+    theorems + 7 non-vacuity witnesses): (1) Pillar I unconditionally proves
     B20(r, s) <= 3 * N_CB(n; r, s) for ALL qubit counts n and all rank vectors
     (r, s) in [1, 2^n]^8, sharpening Sierant's universal additive gap from c_1 <= 4
     bits to c_1 <= log_2 3 ~= 1.58496 bits (60.4% reduction / 5.33x factor reduction)

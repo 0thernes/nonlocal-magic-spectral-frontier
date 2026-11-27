@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Ten-Pass Self-Review Protocol & Aaronson's 8 Signs Audit (Playbook v1.3 §9, #42)
+
+**Subject:** `nonlocal-magic-spectral-frontier` (`v1.1.0`)
+**Reviewer:** Alexander S. Donahue (adversarial self-review assisted by Antigravity red-team diagnostics)
+**Audit Window:** 2026-11-26 through 2026-11-27
+
+---
+
+## Ten-Pass Review Execution Ledger
+
+| Pass | Dimension Audited | Concrete Checks Executed | Defects Caught & Resolved | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| **1** | **Formal Proof Soundness & Axiom Discipline** | `lake build --wfail`, `VerifyAxioms.lean` (39 declarations), `leanchecker --fresh`, bubblewrap-sandboxed 6-kernel `lake check --paranoid` & `lake comparator --paranoid`, live CI tamper-rejection, Palomar rules (file length, `module` header, zero symlinks, `lake-manifest.json`). | Caught `H-020` (`PalomarChallenge` in `defaultTargets`), `H-024` (tamper-rejection hitting comment instead of theorem body), `R1-002` (missing verbatim README `#print axioms` & `_native` check), added `pillar2_nontrivial_nonvacuous_witness`. | **PASS** |
+| **2** | **Non-Vacuity & Statement Fidelity** | Audited all 7 theorems in `NonVacuity.lean` against `PalomarChallenge.lean`, `Solution.lean`, `paper/main.tex`, and `docs/statement-fidelity.md`. | Caught `R1-007` (`docs/statement-fidelity.md` cited stale `(13,19,23,29)` instead of actual `r=s=43, n=6`); added strictly positive-objective `pillar2_nontrivial_nonvacuous_witness` (`cb_val = 2`, non-empty duals). | **PASS** |
+| **3** | **Combinatorial & Algebraic Edge Cases** | Tested boundary inputs (`0`, `1`, `p = 3`, composite `p = 9`, squares `nu = 1 mod 5`, `nu = 2 mod 7`), `H-002` concavity counterexample, `H-003` 7-constraint `F123`, `H-004` half-open `[l, u)` boxes, `NaN`/`Inf`/`0`/`-0` in `Dual`. | Caught & closed `H-001`–`H-004`, added `test_B06`, `test_B07`, `test_B20`. | **PASS** |
+| **4** | **Differential & Reference Oracle Independence** | Built literal brute-force `reference/naive_oracle.py` (0 automata) + 1,000-case random differential parity + 9-engine cross-language parity + 1,000-case FNV-1a cross-language sweep (Python/Rust/C11/Zig) + C++20 `-O0` vs `-O3`. | Caught `H-005` (reversed `s` ordering in C11/Zig), `H-006` (`D^2` vs `D` in `wh_magic_2qudit`), `H-007` (silently skipped Rust/Zig), `R1-005` (missing `reference/` oracle and 1,000-case parity). | **PASS** |
+| **5** | **Property-Based, Mutation, Fuzzing & CBMC** | Replaced pseudo-random loop with real Hypothesis (`max_examples=1000` × 2 core modules), built 8-mutant source-code mutation suite (`8/8` killed), 100k C11 ASan/UBSan fuzzing, and live CBMC harness (`native/c/cbmc_harness.c`). | Caught `R1-003` (pseudo-property loop), `R1-004` (static mutation check), `R1-010` (`B25` CBMC upgraded from `n/a` to `done`). | **PASS** |
+| **6** | **Empirical Pre-Registration & Statistical Rigor** | Audited `PREREGISTRATION.md` line-by-line against `scripts/run_preregistered_study.py`; added true-null negative control `H0_null`, 10 seeds, Monte Carlo power analysis, per-seed CSV, and SHA-256 lock. | Caught `R1-001` (CRITICAL `v1.0` drafting mismatch + `p=7, nu=2` typo in `PREREGISTRATION.md`); permanently disclosed in `DEVIATIONS.md` & `ERRATA.md` and aligned 1-to-1 in `v1.1.0`. | **PASS** |
+| **7** | **Static Analysis, Strict Typing & Security** | Ran `ruff check`, `mypy --strict`, `cppcheck`, `cargo clippy -D warnings`, `gcc -Werror`, report-only `bandit`, secret scan, and EAR/ITAR 15 CFR 734.8 fundamental-research self-screen. | Caught `H-008` (Eshkol closure recursion DoS), `R1-008` (6 `mypy --strict` errors + `B006` mutable closure default + 56 real ruff warnings); fixed all to **0 errors / 0 warnings**. | **PASS** |
+| **8** | **Literature Provenance & Citation Integrity** | Live arXiv API author check (`arXiv:2609.13106`, `arXiv:2607.07197`), live Crossref DOI non-retraction check, HTTP-200 URL check (`scripts/check_citations.py --live`), OEIS & prior-art log (`docs/literature-search.md`). | Caught `H-014` (placeholder author for `arXiv:2607.07197`), `H-019` (6 BibTeX warnings); verified 100% live citations non-retracted. | **PASS** |
+| **9** | **Tone, Epistemic Honesty & Publication Quality** | Audited entire repo & `paper/main.tex` for hype words, unsupported claims, Mega-Atlas accounting (`0/1,900`), AI-assistance disclosure, CRediT statement, Tectonic 0-warning / `0.00pt` overfull build, clean-room arXiv tarball. | Caught `R1-006` (`breakthrough`, `shatters` in manuscript & docs); purged globally; verified clean-room PDF build. | **PASS** |
+| **10** | **Cold Clean-Clone Replication & Cryptographic Freeze** | Tested fresh `git clone` execution, verified single-version consistency (`A08`), LF line endings, `MANIFEST.sha256` & `data/MANIFEST.sha256`, DigiCert RFC 3161 `.tsr`, 3-calendar OpenTimestamps `.ots`, SLSA `gh attestation verify`, Software Heritage SWHID. | Caught `H-013` (CRLF), `H-023` (QGTL/QRNG CI paths); verified end-to-end clean-clone + green CI + live attestation. | **PASS** |
+
+---
+
+## Scott Aaronson's 8 Signs of Crackpot / Defective Math Papers Check (Playbook §5.5)
+
+| # | Warning Sign | Self-Audit Verdict for This Work |
+| :---: | :--- | :--- |
+| 1 | Claims to solve a Millennium / famous grand problem with elementary tricks | **CLEAR.** Explicitly declares **0 / 1,900** Mega-Atlas grand problems retired (`README.md`, `paper/main.tex` §1.2, `docs/mega-atlas-crosswalk.md`). Addresses specific 2026 quantum-information problems with exact combinatorial/algebraic machinery. |
+| 2 | Fails to explain where the barrier / prior obstruction is overcome | **CLEAR.** Explicitly identifies why Sierant's $c_1 \le 4$ was loose (redundant variables eliminated by `AG(3,2)` matroid + Myhill–Nerode minimal automata), why `blossom6` + `pair5` are strictly necessary (with half-integer witnesses), and why $M \ge 2$ fails naive 3-kink concavity (`H-002`). |
+| 3 | Unclear or shifting definitions / hidden hypotheses | **CLEAR.** Every formal definition lives in zero-import `PalomarChallenge.lean` verified for definitional equality by `lake comparator --paranoid`, with 7 concrete non-vacuity witnesses in `NonVacuity.lean`. |
+| 4 | Ignores or misrepresents relevant prior literature | **CLEAR.** Accurately cites Sierant (`2609.13106`), Knipfer et al. (`2607.07197`), Leone–Oliviero–Hamma (`2022`), Haug–Piroli (`2023`), Ohta–Sakurai (`2025`), Alltop (`1980`), Klappenecker–Rötteler (`2004`), Oxley (`2011`), Karamata (`1932`), Marshall–Olkin–Arnold (`2011`), logged in `docs/literature-search.md`. |
+| 5 | Promotional, defensive, or grandiose tone | **CLEAR.** Cycle 1 audit (`R1-006`) purged `breakthrough` and `shatters` across the entire repository and manuscript; tone is sober and explicitly marks `[OPEN]` frontiers. |
+| 6 | Fails simple sanity checks or small-case calculations | **CLEAR.** Every formula is cross-checked on small and large cases across 9 independent engines, a literal brute-force `reference/naive_oracle.py` (1,000 random cases), 1,000-case Hypothesis suites, and Lean 4 `AdversarialTests.lean`. |
+| 7 | Refuses to state what would falsify the paper or hides failures | **CLEAR.** `CLAIMS.md` states an explicit falsification condition for every single claim; `DEVIATIONS.md` and `ERRATA.md` permanently disclose all pre-release bugs (`H-001`–`H-024`) and the `v1.0` pre-registration drafting mismatch (`R1-001`). |
+| 8 | Unverifiable / hand-wavy "AI-generated" proof | **CLEAR.** Zero trust in AI output is required: all core theorems are machine-checked by six independent Lean 4.35.0 proof kernels with verbatim `#print axioms` pasted in `README.md` and audited in CI. |

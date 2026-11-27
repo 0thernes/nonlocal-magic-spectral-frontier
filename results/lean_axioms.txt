@@ -32,6 +32,7 @@
 'NonlocalMagic.Palomar.p4_cubic_schmidt_exact_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonlocalMagic.NonVacuity.pillar1_nonvacuous_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonlocalMagic.NonVacuity.pillar2_nonvacuous_witness' depends on axioms: [propext, Quot.sound]
+'NonlocalMagic.NonVacuity.pillar2_nontrivial_nonvacuous_witness' depends on axioms: [propext, Quot.sound]
 'NonlocalMagic.NonVacuity.pillar2_d8_closure_nonvacuous' depends on axioms: [propext, Quot.sound]
 'NonlocalMagic.NonVacuity.pillar3_orth3_nonvacuous' depends on axioms: [propext, Quot.sound]
 'NonlocalMagic.NonVacuity.pillar4_p5_nonvacuous' depends on axioms: [propext, Quot.sound]

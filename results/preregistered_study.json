@@ -1,20 +1,52 @@
 {
+  "protocol_version": "1.1.0",
+  "preregistration_sha256": "c5b79d8418b17303ed0924a57536e0e70fb8ed9daaf76fc1c00bc751d061b8d8",
+  "environment": {
+    "python_version": "3.9.13",
+    "numpy_version": "2.0.2",
+    "platform": "Windows-10-10.0.29704-SP0",
+    "machine": "AMD64"
+  },
   "seeds": [
     202601,
     202602,
     202603,
     202604,
-    202605
+    202605,
+    202606,
+    202607,
+    202608,
+    202609,
+    202610
   ],
+  "power_analysis": {
+    "alpha_bonferroni_4": 0.0125,
+    "smallest_primary_n": 1000,
+    "target_effect_d": 0.2,
+    "monte_carlo_power_2000sims": 1.0
+  },
+  "H0_true_null_control": {
+    "n_pairs": 1000,
+    "mean_diff": 0.0003146053700668272,
+    "std_diff": 0.06845866973182944,
+    "bootstrap_95_ci_mean": [
+      -0.0039436940824841525,
+      0.0045243615566955735
+    ],
+    "ci_contains_zero": true,
+    "paired_perm_p": 0.884011598840116,
+    "null_calibration_passed": true
+  },
   "H1_universal_gap_random_ranks": {
-    "n_trials": 5000,
+    "n_trials": 10000,
     "violations_gt_3": 0,
     "violations_gt_2_5": 0,
-    "clopper_pearson_95_upper_violation": 0.0005989670023148763,
-    "mean_ratio": 1.0808074317870364,
+    "clopper_pearson_95_upper_violation": 0.00029952835977664627,
+    "mean_ratio": 1.0799546316562172,
+    "std_ratio": 0.10756337576429859,
     "bootstrap_95_ci_mean": [
-      1.077866259006927,
-      1.0838036449459165
+      1.0778866684890436,
+      1.0820367138032425
     ],
     "max_observed_ratio": 1.7740848910665703,
     "per_seed_max": [
@@ -22,51 +54,61 @@
       1.6584248662846057,
       1.5862363156638475,
       1.646273637374861,
-      1.7740848910665703
+      1.7740848910665703,
+      1.7236874723423237,
+      1.6704136499583244,
+      1.7259483322572662,
+      1.7156946014832757,
+      1.605247110371391
     ],
     "paired_perm_p_vs_sierant16": 9.999000099990002e-05
   },
   "H2_rank2_haar_majorization": {
-    "n_trials": 2500,
-    "max_majorization_violation": 2.6645352591003757e-15,
-    "clopper_pearson_95_upper_violation": 0.0011975752431599984,
-    "m2_excess_mean": 0.3754769794487768,
+    "n_trials": 5000,
+    "max_majorization_violation": 3.552713678800501e-15,
+    "clopper_pearson_95_upper_violation": 0.0005989670023148763,
+    "m2_excess_mean": 0.37578682069539265,
+    "m2_excess_std": 0.12544298264536582,
     "m2_excess_bootstrap_95_ci": [
-      0.3706097416692838,
-      0.3803192837180816
+      0.37241588313129803,
+      0.3792626190549086
     ],
-    "m3_excess_mean": 0.28345807314444343,
-    "m4_excess_mean": 0.22352358343056275,
+    "m3_excess_mean": 0.2838290663173305,
+    "m4_excess_mean": 0.22391658113573168,
     "paired_perm_p_m2_excess": 9.999000099990002e-05
   },
   "H3_two_qudit_cubic_vs_haar": {
     "p=5": {
+      "nu_nonsquare": 2,
       "m2_cubic_numeric": 2.545931351625774,
       "m2_cubic_exact": 2.545931351625775,
       "m2_exact_err": 8.881784197001252e-16,
-      "haar_n": 500,
-      "haar_mean": 2.2022841218746017,
-      "haar_max": 2.3131535843320803,
+      "haar_n": 1000,
+      "haar_mean": 2.199959769645852,
+      "haar_max": 2.3135389492698364,
       "cubic_beats_all_haar": true,
-      "margin_over_haar_mean": 0.3436472297511722,
+      "margin_over_haar_mean": 0.3459715819799222,
+      "margin_cohen_d": 6.624497822297848,
       "margin_bootstrap_95_ci": [
-        0.33916755969204604,
-        0.3481460320723473
+        0.34275897901941993,
+        0.34929859878080577
       ],
       "paired_perm_p": 9.999000099990002e-05
     },
     "p=7": {
+      "nu_nonsquare": 3,
       "m2_cubic_numeric": 3.20892961771787,
       "m2_cubic_exact": 3.2089296177178706,
       "m2_exact_err": 4.440892098500626e-16,
-      "haar_n": 500,
-      "haar_mean": 2.833885615049936,
-      "haar_max": 2.9044324538589876,
+      "haar_n": 1000,
+      "haar_mean": 2.8339258413307933,
+      "haar_max": 2.911548148322062,
       "cubic_beats_all_haar": true,
-      "margin_over_haar_mean": 0.37504400266793436,
+      "margin_over_haar_mean": 0.3750037763870765,
+      "margin_cohen_d": 13.166429221547386,
       "margin_bootstrap_95_ci": [
-        0.37251623882748186,
-        0.3775529425703013
+        0.37323390560793057,
+        0.3767825758700004
       ],
       "paired_perm_p": 9.999000099990002e-05
     }
@@ -77,5 +119,6 @@
     "H3_p5_vs_haar": 0.00039996000399960006,
     "H3_p7_vs_haar": 0.00039996000399960006
   },
+  "raw_per_seed_csv": "data/preregistered_per_seed.csv",
   "tag": "[NUMERICAL]"
 }

@@ -1,18 +1,20 @@
-# Replication Guide
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Replication Guide (`v1.1.0`)
 
-This document provides exact, reproducible commands to replicate every formal proof, native verification binary, differential parity check, pre-registered study, white-paper PDF, arXiv tarball, and cryptographic timestamp from a clean clone.
+This document provides exact, reproducible commands to replicate every formal proof, native verification binary, CBMC bounded model check, differential parity sweep, 10-seed pre-registered study, white-paper PDF, arXiv tarball, and cryptographic timestamp from a clean clone.
 
 ## Prerequisites
 
 | Component | Tested Version | Required For |
 | :--- | :--- | :--- |
 | Lean 4 / Lake | `v4.35.0` (pinned in `lean/lean-toolchain`) | Six-kernel formal proof verification |
-| Python | `3.9+` (`requirements.lock.txt`) | Oracle, Eshkol AD, pytest, study, figures, Pages |
-| Rust / Cargo | `1.94+` | Zero-dep `K4=5/2` frontier & $2^{20}$ sweep |
-| GCC / G++ | `13+` / `16.1` | ISO C11 + fuzz + QGTL/QRNG + C++20 quasispin |
+| Python | `3.9+` / `3.11` (`requirements.lock.txt`) | Oracle, reference oracle, Eshkol AD, Hypothesis, pytest, study, figures, Pages |
+| Rust / Cargo | `1.94+` | Zero-dep `K4=5/2` frontier, $2^{20}$ sweep & 1,000-case digest |
+| GCC / G++ | `13+` / `16.1` | ISO C11 + fuzz + QGTL/QRNG + C++20 quasispin (`-O0` vs `-O3`) |
+| CBMC & `cppcheck` | Ubuntu apt / `2.x` | Bounded model checking (`B25`) & C/C++ static analysis |
 | NASM | `2.16+` | x86-64 in-place WHT assembly (`win64` / `elf64`) |
-| Zig | `0.17.0` | `u128` exact cross-verifier |
-| Node.js | `20+` / `25.8` | Pinned Moonlab 1.2.1 WASM driver |
+| Zig | `0.17.0` | `u128` exact cross-verifier & 1,000-case digest |
+| Node.js | `22+` / `25.8` | Pinned Moonlab 1.2.1 WASM driver |
 | Tectonic | `0.15+` | Zero-warning AMS-LaTeX PDF + arXiv tarball |
 | OpenSSL | `3.x` | RFC 3161 timestamp query/verify |
 
@@ -34,27 +36,34 @@ lake comparator --config comparator.json --paranoid
 lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox
 ```
 
-Verify axiom output against strict allowlist:
+Verify axiom output against strict allowlist AND verbatim `README.md` parity:
 ```bash
 python scripts/check_readme_axioms.py
 ```
 
-## 2. Build All Native & Quantum Engines
+## 2. Build & Verify All Native, CBMC & Quantum Engines
 
 ### Rust (zero dependencies)
 ```bash
-cd native/rust && cargo clippy --all-targets -- -D warnings && cargo test && cargo build --release
+cd native/rust && cargo clippy --all-targets -- -D warnings && cargo test --release && cargo build --release
 ./target/release/nonlocal-magic-verifier --json
 ```
 
-### ISO C11 + Fuzz Harness
+### ISO C11 + Fuzz + `cppcheck` + CBMC (`B25`)
 ```bash
-cd native/c
-mkdir -p build
+cppcheck --enable=warning,performance,portability --error-exitcode=1 \
+  native/c/magic_core.c native/c/magic_cli.c native/c/fuzz_magic.c \
+  native/c/cbmc_harness.c native/cpp/quasispin_verifier.cpp native/asm/asm_driver.c
+
+# Linux CBMC bounded model check:
+cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
+  --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 66
+
+cd native/c && mkdir -p build
 gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Wconversion -Werror magic_core.c magic_cli.c -o build/magic_cli
-gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Wconversion -Werror magic_core.c fuzz_magic.c -o build/fuzz_magic
+gcc -std=c11 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Wpedantic -Wconversion -Werror magic_core.c fuzz_magic.c -o build/fuzz_magic_asan
 ./build/magic_cli --json
-./build/fuzz_magic 10000
+./build/fuzz_magic_asan 100000
 ```
 
 ### x86-64 NASM Assembly (Linux ELF64 / Windows Win64)
@@ -64,17 +73,15 @@ cd native/asm && mkdir -p build
 nasm -f elf64 wht_xor_sysv.asm -o build/wht_xor.o
 gcc -std=c11 -O2 -Wall -Wextra -Werror asm_driver.c build/wht_xor.o -o build/asm_driver
 ./build/asm_driver --json
-
-# Windows x64 ABI:
-# nasm -f win64 wht_xor_win64.asm -o build/wht_xor.obj
-# gcc -std=c11 -O2 -Wall -Wextra -Werror asm_driver.c build/wht_xor.obj -o build/asm_driver.exe
 ```
 
-### C++20 Quasispin & Plücker Verifier
+### C++20 Quasispin & Plücker Verifier (`-O0` vs `-O3` stability)
 ```bash
 cd native/cpp && mkdir -p build
-g++ -std=c++20 -O2 -Wall -Wextra -Werror quasispin_verifier.cpp -o build/quasispin_verifier -lm
-./build/quasispin_verifier --json
+g++ -std=c++20 -O0 -Wall -Wextra -Werror quasispin_verifier.cpp -o build/quasispin_O0 -lm
+g++ -std=c++20 -O3 -Wall -Wextra -Werror quasispin_verifier.cpp -o build/quasispin_O3 -lm
+./build/quasispin_O0 --json
+./build/quasispin_O3 --json
 ```
 
 ### Zig 0.17.0
@@ -94,10 +101,12 @@ gcc -std=gnu11 -O2 -D_USE_MATH_DEFINES -I../third_party/qgtl/include -I../third_
 node moonlab_pauli_check.mjs
 ```
 
-## 3. Differential Parity, Pre-Registered Study, Tests, and Figures
+## 3. Linting, Strict Typing, Differential Parity, 10-Seed Study, Tests & Figures
 
 ```bash
 python -m pip install -r requirements.lock.txt
+ruff check python/ reference/ scripts/ tests/ examples/ paper/scripts/
+mypy python/nonlocal_magic/ reference/
 python examples/quickstart_demo.py
 python scripts/run_differential.py --require-all
 python scripts/run_preregistered_study.py
@@ -118,13 +127,13 @@ python ../scripts/check_citations.py --live
 
 ```bash
 sha256sum -c MANIFEST.sha256
-sha256sum -c data/MANIFEST.sha256
+(cd data && sha256sum -c MANIFEST.sha256)
 python scripts/stamp_timestamps.py --verify
 ```
 
 ## 6. Independent Replication Log
 
-| Date | Environment | Scope Verified | Result |
-| :--- | :--- | :--- | :--- |
-| 2026-11-27 | Windows 11 x64, Lean 4.35.0, Rust 1.94, GCC 16.1, Zig 0.17, NASM 2.16, Node 25.8, Python 3.9, Tectonic | Clean-clone test + 6-kernel Comparator + 9-engine parity + 16/16 pytest + clean-room arXiv tarball | **PASS** |
-| 2026-11-27 | GitHub Actions `ubuntu-latest` / `macos-latest` / `windows-latest` | Sandboxed `bwrap` 6-kernel `lake check --paranoid` & `lake comparator --paranoid`, ASan/UBSan + 100k fuzz, 3-OS matrices, Tectonic + SLSA | **CI-verified on push** |
+| Date | Release | Environment | Scope Verified | Result |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-11-27 | `v1.0.0` | Windows 11 x64 + GitHub Actions `ubuntu`/`macos`/`windows` | 6-kernel bubblewrap Comparator + tamper-rejection + 9-engine parity + SLSA (`gh attestation verify`) + SWHID | **PASS** (CI `46023868392`) |
+| 2026-11-27 | `v1.1.0` | Windows 11 x64 + GitHub Actions `ubuntu`/`macos`/`windows` | Cold clean-clone + 39-theorem verbatim axioms + 6-kernel bubblewrap Comparator + CBMC + 1k Hypothesis/Reference/Batch + 8/8 real source mutations + 10-seed `H0_null`–`H3` + SLSA | **Verified on `v1.1.0` push** |

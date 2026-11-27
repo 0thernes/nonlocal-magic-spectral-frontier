@@ -518,6 +518,50 @@ fn mul_u128_gt(a: u128, b: u128, c: u128, d: u128) -> bool {
     mul_u128_wide(a, b) > mul_u128_wide(c, d)
 }
 
+fn fnv1a_mix_u64(mut h: u64, v: u64) -> u64 {
+    for shift in (0..64).step_by(8) {
+        h ^= (v >> shift) & 0xFF;
+        h = h.wrapping_mul(1099511628211);
+    }
+    h
+}
+
+fn fnv1a_mix_u128(h: u64, v: u128) -> u64 {
+    let h = fnv1a_mix_u64(h, v as u64);
+    fnv1a_mix_u64(h, (v >> 64) as u64)
+}
+
+fn batch1000_parity_digest(f4: &Automaton, f123: &Automaton, ncb: &Automaton) -> u64 {
+    let mut rng: u64 = 0x2026112700000001;
+    let mut h: u64 = 14695981039346656037;
+    for _ in 0..1000 {
+        let mut r = [0u64; 4];
+        let mut s = [0u64; 4];
+        for ri in &mut r {
+            rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            *ri = ((rng >> 32) % 1024) + 1;
+        }
+        for si in &mut s {
+            rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            *si = ((rng >> 32) % 1024) + 1;
+        }
+        let b = b20(r, s);
+        let n = ncb.eval(&[r[0], r[1], r[2], r[3], s[0], s[1], s[2], s[3]]);
+        let mut a = r;
+        a.sort_unstable();
+        let fv4 = f4.eval(&a);
+        let fv123 = f123.eval(&[a[1], a[2], a[3]]);
+        assert!(b <= 3 * n);
+        assert!(2 * b <= 5 * n);
+        assert_eq!(fv123, f4.eval(&[1, a[1], a[2], a[3]]));
+        h = fnv1a_mix_u128(h, b);
+        h = fnv1a_mix_u128(h, n);
+        h = fnv1a_mix_u128(h, fv4);
+        h = fnv1a_mix_u128(h, fv123);
+    }
+    h
+}
+
 fn run_all(as_json: bool) {
     let f2 = Automaton::new(&F2_CVECS, &F2_IDX, 2);
     let f3 = Automaton::new(&F3_CVECS, &F3_IDX, 3);
@@ -565,9 +609,12 @@ fn run_all(as_json: bool) {
     let (n_primes, prime_pairs) = verify_pillar4_primes(61);
     assert_eq!(n_primes, 16);
 
+    // 1,000-case deterministic cross-language differential parity digest (Build Standard B11)
+    let batch_digest = batch1000_parity_digest(&f4, &f123, &ncb);
+
     if as_json {
         println!(
-            "{{\"engine\":\"rust-1.94-zero-dep\",\"f4_21\":{},\"f4_43\":{},\"f123_347\":{},\"f123_22\":{},\"sample_b20\":{},\"sample_ncb\":{},\"certs\":{{\"F2_3_2_D1\":{},\"F3_2_D3\":{},\"F123_21_10_D3\":{},\"F4_4_D3\":{},\"F4_3_D3\":{},\"F4_5_2_D5\":{}}},\"sweep_2pow20\":{{\"best_r\":{},\"best_r4\":{},\"best_n4\":{},\"best_ratio\":{:.12},\"best_bits\":{:.12}}},\"pillar4_primes_verified\":{},\"pillar4_max_p\":{}}}",
+            "{{\"engine\":\"rust-1.94-zero-dep\",\"f4_21\":{},\"f4_43\":{},\"f123_347\":{},\"f123_22\":{},\"sample_b20\":{},\"sample_ncb\":{},\"certs\":{{\"F2_3_2_D1\":{},\"F3_2_D3\":{},\"F123_21_10_D3\":{},\"F4_4_D3\":{},\"F4_3_D3\":{},\"F4_5_2_D5\":{}}},\"sweep_2pow20\":{{\"best_r\":{},\"best_r4\":{},\"best_n4\":{},\"best_ratio\":{:.12},\"best_bits\":{:.12}}},\"pillar4_primes_verified\":{},\"pillar4_max_p\":{},\"batch1000_digest\":\"{:016x}\"}}",
             f4_21,
             f4_43,
             f123_347,
@@ -586,7 +633,8 @@ fn run_all(as_json: bool) {
             best_ratio,
             best_ratio.log2(),
             n_primes,
-            prime_pairs.last().map(|x| x.0).unwrap_or(0)
+            prime_pairs.last().map(|x| x.0).unwrap_or(0),
+            batch_digest
         );
     } else {
         println!("Nonlocal Magic Spectral Frontier — Rust Zero-Dep Exact Verifier");

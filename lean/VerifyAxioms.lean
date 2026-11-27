@@ -50,6 +50,7 @@ Zero `sorryAx`, zero `Lean.ofReduceBool` / `native_decide`, zero custom axioms.
 
 #print axioms NonlocalMagic.NonVacuity.pillar1_nonvacuous_witness
 #print axioms NonlocalMagic.NonVacuity.pillar2_nonvacuous_witness
+#print axioms NonlocalMagic.NonVacuity.pillar2_nontrivial_nonvacuous_witness
 #print axioms NonlocalMagic.NonVacuity.pillar2_d8_closure_nonvacuous
 #print axioms NonlocalMagic.NonVacuity.pillar3_orth3_nonvacuous
 #print axioms NonlocalMagic.NonVacuity.pillar4_p5_nonvacuous

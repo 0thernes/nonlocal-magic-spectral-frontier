@@ -11,9 +11,10 @@ import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "python"))
@@ -22,6 +23,8 @@ from nonlocal_magic import n4_rec  # noqa: E402
 
 FIG_DIR = ROOT / "paper" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
+MEDIA_DIR = ROOT / "docs" / "media"
+MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "serif",
@@ -80,6 +83,7 @@ def fig1_universal_gap_frontier() -> None:
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig1_universal_gap_frontier.pdf")
+    fig.savefig(MEDIA_DIR / "fig1_universal_gap_frontier.png", dpi=220)
     plt.close(fig)
 
 
@@ -135,10 +139,10 @@ def fig3_rank2_lorenz_majorization() -> None:
     cb_lorenz = np.concatenate([[0.0], np.cumsum(cb)])
 
     # Exact 3-4-5 rational rotation from NonVacuity.lean
-    O = np.array([[0.6, -0.8, 0.0], [0.8, 0.6, 0.0], [0.0, 0.0, 1.0]])
-    T = O @ np.diag([1.0, 0.6, -0.6]) @ O.T
-    a = s2 * (O[:, 0] ** 2)
-    b = s2 * (O[:, 0] ** 2)
+    rot = np.array([[0.6, -0.8, 0.0], [0.8, 0.6, 0.0], [0.0, 0.0, 1.0]])
+    T = rot @ np.diag([1.0, 0.6, -0.6]) @ rot.T
+    a = s2 * (rot[:, 0] ** 2)
+    b = s2 * (rot[:, 0] ** 2)
     rot_vals = np.sort(np.concatenate([[1.0], a, b, (T * T).ravel()]))[::-1]
     rot_lorenz = np.concatenate([[0.0], np.cumsum(rot_vals)])
 
@@ -156,7 +160,7 @@ def fig3_rank2_lorenz_majorization() -> None:
     ax2.plot(k6, cb_h002, "o-", color="#2c3e50", linewidth=1.6, label=r"CB Lorenz ($M=2, m=0.6$)")
     ax2.plot(k6, x_h002, "^--", color="#d35400", linewidth=1.6, label=r"H-002 witness $(1,1,0.8,0.4,0.4,0.4)$")
     ax2.annotate("k=3 bulge\n2.8 > 2.6", xy=(3, 2.8), xytext=(3.55, 2.25),
-                 arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.2), fontsize=8.2, color="#c0392b", fontweight="bold")
+                 arrowprops={"arrowstyle": "->", "color": "#c0392b", "lw": 1.2}, fontsize=8.2, color="#c0392b", fontweight="bold")
     ax2.set_xlabel(r"Partial-sum index $k$")
     ax2.set_ylabel(r"Cumulative sum $S_k$")
     ax2.set_title("(b) Finding H-002: 3-Kink Concavity Counterexample")

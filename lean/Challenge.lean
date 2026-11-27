@@ -23,7 +23,7 @@ open NonlocalMagic.AdversarialTests
 @[expose] public section
 
 /-- **P1-Main (`c₁ ≤ log₂ 3 ≈ 1.58496` bits unconditionally for ALL `n`):**
-    Shatters Sierant's Theorem 3 (`arXiv:2609.13106v2`, `c₁ ≤ 4` bits) by 60.4% (5.33× factor). -/
+    Tightens Sierant's Theorem 3 (`arXiv:2609.13106v2`, `c₁ ≤ 4` bits) by 60.4% (5.33× factor). -/
 def T1_UniversalGapLog2Three : Prop :=
   ∀ (n r0 r1 r2 r3 s0 s1 s2 s3 : Nat),
     1 ≤ r0 → 1 ≤ r1 → 1 ≤ r2 → 1 ≤ r3 →

@@ -72,9 +72,9 @@ def emit_tree_module(mod_name: str, cert_file: str, check_fn: str, prefix: str) 
     ]
 
     for idx, r in enumerate(roots):
-        l = tuple(r["l"])
-        u = tuple(r["u"])
-        expr = emit_dtree(r["tree"], l, u)
+        lo_t = tuple(r["l"])
+        hi_t = tuple(r["u"])
+        expr = emit_dtree(r["tree"], lo_t, hi_t)
         lines.append(f"@[expose] public def {prefix}_tree_{idx} : DTree :=")
         lines.append(f"  {expr}")
         lines.append("")

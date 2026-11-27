@@ -2,11 +2,15 @@ cff-version: 1.2.0
 message: "If you use this research, formal Lean 4 proofs, native verifiers, or manuscript, please cite it as below."
 title: "Spectral Geometry of Nonlocal Stabilizer Entropy and Two-Qudit Magic: Machine-Checked All-N Bounds, Fano-7 Duality, Rank-2 Majorization, and Cubic-Trace Pareto Frontiers"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-11-27"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/nonlocal-magic-spectral-frontier"
 url: "https://0thernes.github.io/nonlocal-magic-spectral-frontier/"
+identifiers:
+  - type: swh
+    value: "swh:1:snp:2a1d3c3be3d538dff9d8f3227431c6f77fea070f"
+    description: "Software Heritage archival snapshot (v1.0.0 baseline; refreshed on v1.1.0 release)"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"
@@ -26,8 +30,8 @@ keywords:
   - "quantum information"
 abstract: >-
   A machine-checked (zero-Mathlib Lean 4.35.0, six independent proof kernels) and
-  nine-engine differentially verified research artifact resolving and sharpening
-  four interconnected 2026 open problems in nonlocal stabilizer Renyi entropy
+  nine-engine differentially verified research artifact addressing four
+  interconnected 2026 research problems in nonlocal stabilizer Renyi entropy
   (arXiv:2609.13106v2) and two-qudit maximal magic frontiers (arXiv:2607.07197v1):
   (I) an unconditional all-N theorem B20 <= 3 * N_CB (c_1 <= log_2(3) ~ 1.58496 bits)
   proved in Lean 4 via AG(3,2) 56-basis matroid elimination, Myhill-Nerode minimal
@@ -36,8 +40,9 @@ abstract: >-
   Rust and bracketed below by r = 175,629 (1.20109 bits) and exact Jacobsthal
   closed forms (85/37); (II) exact 210-monomial Fano-7 LP duality (119 rows, 640
   denominator-12 duals), strict cut necessity, and d = 8 fermionic quasispin CAR
-  closure; (III) exact two-qubit all-Renyi-index Pauli majorization over any
-  linearly ordered field plus the formalized Finding H-002 3-kink concavity
-  counterexample for M >= 2; and (IV) an explicit finite-field cubic-trace family
-  proving M_2 = ln(p^4/(2p^2-1)) and S_1 = log_2(p) - (p-1)/p for every prime
-  p >= 5, recovering Knipfer et al. Table 2 Max 1 at p = 5.
+  closure (with n >= 4 operator bounds explicitly open); (III) exact two-qubit
+  all-Renyi-index Pauli majorization over any linearly ordered field plus the
+  formalized Finding H-002 3-kink concavity counterexample for M >= 2; and (IV) an
+  explicit finite-field cubic-trace family proving M_2 = ln(p^4/(2p^2-1)) and
+  S_1 = log_2(p) - (p-1)/p for every prime p >= 5, recovering Knipfer et al.
+  Table 2 Max 1 at p = 5.

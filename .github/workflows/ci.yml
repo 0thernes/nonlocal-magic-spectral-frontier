@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-name: CI — Six-Kernel Lean 4.35.0, Nine-Engine Parity, PDF & Provenance
+name: CI — Six-Kernel Lean 4.35.0, Nine-Engine Parity, CBMC, PDF & Provenance
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
           lake build --wfail
           lake build PalomarChallenge
 
-      - name: Audit axioms & leanchecker (--fresh)
+      - name: Audit axioms (39 theorems + README verbatim match) & leanchecker (--fresh)
         run: |
           cd lean
           lake env lean VerifyAxioms.lean | tee ../results/lean_axioms.txt
@@ -79,7 +79,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
-      - name: Clippy, check, test, and live K4=5/2 + 2^20 sweep
+      - name: Clippy, check, test, and live K4=5/2 + 2^20 sweep + 1,000-case digest
         working-directory: native/rust
         run: |
           cargo clippy --all-targets -- -D warnings
@@ -88,17 +88,17 @@ jobs:
           cargo run --release -- --json
 
   native-c-cpp-asm-zig-quantum:
-    name: C11 ASan/UBSan + Fuzz + C++20 + NASM + Zig + QGTL/QRNG + Moonlab WASM
+    name: C11 ASan/UBSan + Fuzz + CBMC + C++20 (-O0/-O3) + NASM + Zig + QGTL/QRNG + Moonlab
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install NASM & Zig 0.17.0
+      - name: Install NASM, cppcheck, CBMC & Zig 0.17.0
         run: |
           sudo apt-get update
-          sudo apt-get install -y nasm xz-utils
+          sudo apt-get install -y nasm xz-utils cppcheck cbmc
           ZIG_VER="0.17.0"
           curl -fsSL "https://ziglang.org/download/${ZIG_VER}/zig-x86_64-linux-${ZIG_VER}.tar.xz" -o zig.tar.xz || \
             curl -fsSL "https://ziglang.org/download/${ZIG_VER}/zig-linux-x86_64-${ZIG_VER}.tar.xz" -o zig.tar.xz
@@ -106,6 +106,15 @@ jobs:
           mv zig-* "$HOME/zig"
           echo "$HOME/zig" >> "$GITHUB_PATH"
           "$HOME/zig/zig" version
+          cbmc --version
+
+      - name: Static analysis (cppcheck) & CBMC bounded model checking (B25)
+        run: |
+          cppcheck --enable=warning,performance,portability --error-exitcode=1 \
+            native/c/magic_core.c native/c/magic_cli.c native/c/fuzz_magic.c \
+            native/c/cbmc_harness.c native/cpp/quasispin_verifier.cpp native/asm/asm_driver.c
+          cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
+            --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 66
 
       - name: Build & verify ISO C11 (-Werror), ASan/UBSan, and 100k Fuzz
         run: |
@@ -115,11 +124,14 @@ jobs:
           gcc -std=c11 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Wpedantic -Wconversion -Werror native/c/magic_core.c native/c/fuzz_magic.c -o native/c/build/fuzz_magic_asan
           ./native/c/build/fuzz_magic_asan 100000
 
-      - name: Build & verify C++20 Quasispin & Plucker engine
+      - name: Build & verify C++20 Quasispin & Plucker engine (-O0 vs -O3 numerical stability B20)
         run: |
           mkdir -p native/cpp/build
-          g++ -std=c++20 -O2 -Wall -Wextra -Werror native/cpp/quasispin_verifier.cpp -o native/cpp/build/quasispin_verifier -lm
-          ./native/cpp/build/quasispin_verifier --json
+          g++ -std=c++20 -O0 -Wall -Wextra -Werror native/cpp/quasispin_verifier.cpp -o native/cpp/build/quasispin_O0 -lm
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror native/cpp/quasispin_verifier.cpp -o native/cpp/build/quasispin_O3 -lm
+          ./native/cpp/build/quasispin_O0 --json | tee /tmp/cpp_o0.json
+          ./native/cpp/build/quasispin_O3 --json | tee /tmp/cpp_o3.json
+          python3 -c 'import json; a=json.load(open("/tmp/cpp_o0.json")); b=json.load(open("/tmp/cpp_o3.json")); assert a["all_ok"] and b["all_ok"]; assert abs(a["d8_max_plucker_err"]-b["d8_max_plucker_err"]) < 1e-12; assert abs(a["d16_probe_max_pair5"]-b["d16_probe_max_pair5"]) < 1e-12; print("C++20 -O0 vs -O3 PASS")'
 
       - name: Assemble & verify x86-64 NASM SysV ELF64 WHT kernel
         run: |
@@ -148,7 +160,7 @@ jobs:
           node quantum/moonlab_pauli_check.mjs
 
   python-matrix:
-    name: Python Oracle, Eshkol AD, Pytest & Blueprint (${{ matrix.os }})
+    name: Python Oracle, Ruff, Mypy Strict, Hypothesis 1k & Mutation (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -162,9 +174,11 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy scipy mpmath sympy matplotlib pyyaml pytest hypothesis
-      - name: Run quickstart, pytest (B05-B21), axioms, citations, and Pages blueprint
+          python -m pip install numpy scipy mpmath sympy matplotlib pyyaml pytest hypothesis ruff mypy
+      - name: Run Ruff, Mypy --strict, quickstart, pytest (Hypothesis + Reference + Mutation), axioms & blueprint
         run: |
+          ruff check python/ reference/ scripts/ tests/ examples/ paper/scripts/
+          mypy python/nonlocal_magic/ reference/
           python examples/quickstart_demo.py
           pytest -v tests/test_all.py
           python scripts/check_readme_axioms.py
@@ -225,3 +239,7 @@ jobs:
         run: bash scripts/audit-repo.sh .
       - name: Verify manifests via Python helper
         run: python3 scripts/stamp_timestamps.py --verify
+      - name: Report-only Bandit static security scan (B35)
+        run: |
+          python3 -m pip install -q bandit
+          bandit -r python/ reference/ scripts/ -ll || true

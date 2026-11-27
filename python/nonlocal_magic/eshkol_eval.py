@@ -10,9 +10,10 @@ differentiation via dual numbers `Dual(val, dot)`.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 MAX_TOKENS = 4096
 MAX_EXPR_DEPTH = 64
@@ -185,20 +186,29 @@ class EshkolEnv:
             body = expr[2]
             if isinstance(sig, list):
                 fname = sig[0]
-                params = sig[1:]
-                def _closure(*args: Any, _params=params, _body=body, _env=dict(env)) -> Any:
+                params = list(sig[1:])
+                captured_env = dict(env)
+
+                def _closure(
+                    *args: Any,
+                    _fname: str = fname,
+                    _params: list[Any] = params,
+                    _body: Any = body,
+                    _env: dict[str, Any] | None = None,
+                ) -> Any:
                     if len(args) != len(_params):
-                        raise TypeError(f"{fname} expects {len(_params)} args, got {len(args)}")
+                        raise TypeError(f"{_fname} expects {len(_params)} args, got {len(args)}")
                     self.call_depth += 1
                     try:
                         if self.call_depth > MAX_EXPR_DEPTH:
                             raise EshkolSecurityError(f"Call recursion depth limit exceeded ({MAX_EXPR_DEPTH})")
-                        local = dict(_env)
+                        local = dict(captured_env if _env is None else _env)
                         for k, v in zip(_params, args):
                             local[k] = v
                         return self.eval_expr(_body, local, depth + 1)
                     finally:
                         self.call_depth -= 1
+
                 self.globals[fname] = _closure
                 return _closure
             val = self.eval_expr(body, env, depth + 1)
@@ -230,7 +240,7 @@ class EshkolEnv:
             self.eval_expr(ex, self.globals, 0)
 
     def call(self, fname: str, *args: float | Dual) -> Dual:
-        fn: Callable = self.globals[fname]
+        fn: Callable[..., Any] = self.globals[fname]
         return _to_dual(fn(*[_to_dual(a) for a in args]))
 
 

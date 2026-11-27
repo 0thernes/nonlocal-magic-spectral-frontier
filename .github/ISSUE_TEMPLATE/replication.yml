@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: Independent Replication Report
+description: Report a clean-clone replication run or discrepancy (Build Standard B43 / B44)
+title: "[Replication]: "
+labels: ["issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for independently attempting to replicate `nonlocal-magic-spectral-frontier`!
+        Both confirming replications and discrepancies/counterexamples are welcome and recorded in `REPLICATION.md` / `ERRATA.md`.
+  - type: input
+    id: env
+    attributes:
+      label: Operating System, CPU & Toolchain Versions
+      description: Output of `uname -a`, `lean --version`, `rustc --version`, `gcc --version`, `zig version`, `python --version`.
+      placeholder: "Ubuntu 24.04 x86_64, Lean 4.35.0, Rust 1.94.1, GCC 13.3, Zig 0.17.0, Python 3.11"
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Replication Scope
+      multiple: true
+      options:
+        - "Lean 4.35.0 six-kernel check & Palomar Comparator"
+        - "Nine-engine differential parity + 1,000-case batch digest"
+        - "Pre-registered 10-seed empirical study (PREREGISTRATION.md)"
+        - "Pytest suite (Hypothesis, brute-force oracle, mutation suite)"
+        - "CBMC bounded model checking & ASan/UBSan fuzzing"
+        - "AMS-LaTeX PDF & clean-room arXiv tarball"
+        - "SHA-256 / RFC 3161 / OpenTimestamps / SLSA verification"
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Overall Outcome
+      options:
+        - "Full match (PASS)"
+        - "Partial match (minor environment difference)"
+        - "Discrepancy / Failure / Potential Counterexample"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Commands Run, Exact Output & Any Discrepancies
+      description: Include the exact commit SHA or release tag tested (`git rev-parse HEAD`) and relevant logs.
+    validations:
+      required: true

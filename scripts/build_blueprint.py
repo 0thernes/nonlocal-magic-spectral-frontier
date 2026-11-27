@@ -9,7 +9,6 @@ Nonlocal Magic & Two-Qudit Cubic-Trace Pareto explorer, and SVG Lean theorem DAG
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -121,9 +120,9 @@ def build_index_html() -> str:
           <tr><th>Engine</th><th>Role</th><th>Verified Key Metric</th><th>Tag</th></tr>
         </thead>
         <tbody>
-          <tr><td>Lean 4.35.0 (6 Kernels)</td><td>Zero-Mathlib formal proofs + Palomar Comparator</td><td>38/38 theorems, 3,930 decls, 0 sorry, 0 native_decide</td><td><span class="tag t-lean">[LEAN-6K]</span></td></tr>
-          <tr><td>Rust 1.94 (zero-dep)</td><td>Exact u128 dyadic trees + 2&sup2;&#8304; sweep</td><td>K4=5/2 (41,522 leaves); r=175,629 (N4=413828458373169667113)</td><td><span class="tag t-comp">[EXACT-COMP]</span></td></tr>
-          <tr><td>ISO C11 (-Werror + Fuzz)</td><td>Independent exact verifier + 10k fuzz</td><td>B20=96577, N_CB=71227, 210/210 Fano-7 duals</td><td><span class="tag t-comp">[EXACT-COMP]</span></td></tr>
+          <tr><td>Lean 4.35.0 (6 Kernels)</td><td>Zero-Mathlib formal proofs + Palomar Comparator</td><td>39/39 theorems, 3,932+ decls, 0 sorry, 0 native_decide</td><td><span class="tag t-lean">[LEAN-6K]</span></td></tr>
+          <tr><td>Rust 1.94 (zero-dep)</td><td>Exact u128 dyadic trees + 2&sup2;&#8304; sweep + 1k parity</td><td>K4=5/2 (41,522 leaves); r=175,629 (N4=413828458373169667113)</td><td><span class="tag t-comp">[EXACT-COMP]</span></td></tr>
+          <tr><td>ISO C11 (-Werror + Fuzz + CBMC)</td><td>Independent exact verifier + 100k fuzz + CBMC</td><td>B20=96577, N_CB=71227, 210/210 Fano-7 duals, 1,000-case parity</td><td><span class="tag t-comp">[EXACT-COMP]</span></td></tr>
           <tr><td>x86-64 NASM Assembly</td><td>In-place WHT XOR-energy kernel (Win64 &amp; SysV)</td><td>E_xor(21)=6585, E_xor(43)=56965, F4(43)=1487389</td><td><span class="tag t-comp">[EXACT-COMP]</span></td></tr>
           <tr><td>Zig 0.17.0</td><td>u128 exact parity + 16 primes</td><td>Bit-for-bit parity on all 8 integer observables</td><td><span class="tag t-comp">[EXACT-COMP]</span></td></tr>
           <tr><td>C++20 Quasispin</td><td>&Lambda;&sup5;&Copf;&#8312; CAR &amp; Pl&uuml;cker verifier</td><td>CAR err 0.0, Pl&uuml;cker err 6.66e-16, d=16 max 0.027074</td><td><span class="tag t-num">[NUMERICAL]</span></td></tr>
@@ -136,7 +135,7 @@ def build_index_html() -> str:
   </main>
 
   <footer>
-    <p>Apache-2.0 (code) &middot; CC-BY-4.0 (text/figures/data) &middot; MIT (pinned third_party). Mega-Atlas disclosure: 0 / 1,900 historical grand problems retired; resolves active 2026 arXiv frontier problems.</p>
+    <p>Apache-2.0 (code) &middot; CC-BY-4.0 (text/figures/data) &middot; MIT (pinned third_party). Mega-Atlas disclosure: 0 / 1,900 historical grand problems retired; addresses active 2026 arXiv research problems (v1.1.0).</p>
   </footer>
 
   <script>
@@ -245,8 +244,8 @@ def build_blueprint_html() -> str:
 
           <rect x="735" y="140" width="205" height="90" rx="8" fill="#0f3d2e" stroke="#5eead4" stroke-width="2"/>
           <text x="837" y="170" text-anchor="middle">Solution.lean (18 thms)</text>
-          <text x="837" y="192" text-anchor="middle">NonVacuity (6) + AdvTests</text>
-          <text x="837" y="214" text-anchor="middle">VerifyAxioms (38/38 OK)</text>
+          <text x="837" y="192" text-anchor="middle">NonVacuity (7) + AdvTests</text>
+          <text x="837" y="214" text-anchor="middle">VerifyAxioms (39/39 OK)</text>
 
           <rect x="735" y="295" width="205" height="75" rx="8" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
           <text x="837" y="325" text-anchor="middle">PalomarSolution (14 thms)</text>
