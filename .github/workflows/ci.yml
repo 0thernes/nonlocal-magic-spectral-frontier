@@ -113,12 +113,12 @@ jobs:
           cppcheck --enable=warning,performance,portability --error-exitcode=1 \
             native/c/magic_core.c native/c/magic_cli.c native/c/fuzz_magic.c \
             native/c/cbmc_harness.c native/cpp/quasispin_verifier.cpp native/asm/asm_driver.c
-          cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
+          timeout 60 cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
             --function cbmc_u128_arith --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check
-          cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
-            --function cbmc_f2_bound --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
-          cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
-            --function cbmc_b20_sym --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
+          timeout 60 cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
+            --function cbmc_pillar4_sound --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 7
+          timeout 60 cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
+            --function cbmc_exor_and_b20 --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
 
       - name: Build & verify ISO C11 (-Werror), ASan/UBSan, and 100k Fuzz
         run: |

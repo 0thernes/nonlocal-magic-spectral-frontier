@@ -34,8 +34,8 @@ sanitize:
 
 cbmc:
     cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_u128_arith --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check
-    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_f2_bound --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
-    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_b20_sym --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
+    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_pillar4_sound --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 7
+    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_exor_and_b20 --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
 
 lint:
     ruff check python/ reference/ scripts/ tests/ examples/ paper/scripts/
