@@ -57,7 +57,7 @@ jobs:
         run: |
           cd lean
           cp PalomarChallenge.lean PalomarChallenge.lean.bak
-          python3 -c 'p = "PalomarChallenge.lean"; s = open(p).read(); assert "3 * N_CB" in s; open(p, "w").write(s.replace("3 * N_CB", "2 * N_CB", 1))'
+          python3 -c 'p = "PalomarChallenge.lean"; s = open(p).read(); target = "≤ 3 * N_CB n"; assert target in s; open(p, "w").write(s.replace(target, "≤ 2 * N_CB n"))'
           if lake comparator --config comparator.json; then
             echo "ERROR: comparator accepted a tampered challenge!" >&2
             mv PalomarChallenge.lean.bak PalomarChallenge.lean
