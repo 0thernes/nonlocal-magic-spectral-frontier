@@ -1,0 +1,21 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;; Eshkol dual-number AD module for Pillar IV:
+;; Continuous Pareto-curve sensitivity of the cubic-trace two-qudit family
+;;   M2(p) = ln(p^4 / (2*p^2 - 1))
+;;   S1(p) = ln(p) - ((p - 1) / p) * ln(2)   (in nats; divide by ln(2) for bits)
+;;   Purity(p) = (2*p - 1) / p^2.
+
+(define (qudit-m2-nats p)
+  (let ((p2 (* p p)))
+    (- (log (* p2 p2)) (log (- (* 2.0 p2) 1.0)))))
+
+(define (qudit-schmidt-purity p)
+  (/ (- (* 2.0 p) 1.0) (* p p)))
+
+(define (qudit-s1-nats p)
+  (- (log p) (* (/ (- p 1.0) p) (log 2.0))))
+
+;; Pareto frontier slope d(M2)/d(S1) = (dM2/dp) / (dS1/dp)
+(define (pareto-slope-at p)
+  (/ (deriv qudit-m2-nats p) (deriv qudit-s1-nats p)))

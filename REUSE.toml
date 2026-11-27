@@ -1,0 +1,22 @@
+version = 1
+SPDX-PackageName = "nonlocal-magic-spectral-frontier"
+SPDX-PackageSupplier = "Alexander Stephen Donahue <0_0@0thernes.art>"
+SPDX-PackageDownloadLocation = "https://github.com/0thernes/nonlocal-magic-spectral-frontier"
+
+[[annotations]]
+path = ["lean/**", "native/**", "eshkol/**", "quantum/**", "python/**", "tests/**", "scripts/**", "examples/**", ".github/**", "justfile", "pyproject.toml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["paper/**", "docs/**", "dist/**", "data/**", "*.md", "CITATION.cff", "VERSION", "repo.yaml", "MANIFEST.sha256"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["third_party/moonlab/**", "third_party/qgtl/**", "third_party/quantum_rng/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Tsotchke contributors (see third_party/*/LICENSE)"
+SPDX-License-Identifier = "MIT"

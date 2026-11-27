@@ -1,0 +1,17 @@
+# nonlocal-magic-spectral-frontier
+
+> Machine-checked (zero-Mathlib Lean 4.35.0, 6 independent kernels) and multi-language differentially verified breakthroughs on nonlocal stabilizer Renyi entropy (arXiv:2609.13106v2) and two-qudit maximal magic frontiers (arXiv:2607.07197v1).
+
+Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648), Independent Researcher, Spokane, WA, USA
+License: Apache-2.0 (code) / CC-BY-4.0 (manuscript, docs, data) / MIT (vendored third_party)
+Repository: https://github.com/0thernes/nonlocal-magic-spectral-frontier
+
+## Core Files
+- [README.md](README.md): Overview, verified results table, quickstart, and architecture.
+- [AGENTS.md](AGENTS.md): Canonical instructions for AI coding agents and Build Standard v1.2.0 rules.
+- [CLAIMS.md](CLAIMS.md): Numbered claims ledger with epistemic tags and falsifiable evidence links.
+- [LIMITATIONS.md](LIMITATIONS.md): Honest verification boundaries, open problems, and real-vs-metaphor scope.
+- [REPLICATION.md](REPLICATION.md): Step-by-step clean-clone replication protocol.
+- [lean/formalization.yaml](lean/formalization.yaml): Palomar-compliant formalization metadata and axiom manifest.
+- [paper/main.tex](paper/main.tex): Publication-grade AMS-LaTeX white paper.
+- [docs/statement-fidelity.md](docs/statement-fidelity.md): Line-by-line mapping between Lean statements, paper theorems, and source arXiv definitions.

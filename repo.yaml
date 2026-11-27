@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/audit-repo.sh and Audit-Repo.ps1.
+standard: "1.2.0"
+name: "nonlocal-magic-spectral-frontier"
+description: "Six-kernel Lean 4.35.0 formalization and nine-engine differential verification of universal all-N nonlocal magic bounds (c1 <= log2 3), Fano-7 rank-7 duality, rank-2 Pauli majorization, and prime-dimension two-qudit cubic-trace MUB Pareto frontiers."
+owner: "0thernes"
+year: "2026"
+project_type: research
+stack: [lean4, rust, c, cpp, nasm, zig, python, eshkol, wasm, latex]
+flags:
+  public: true
+  package: true
+  visual: false
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A01: {status: done}  # README with a one-line purpose [core]
+  A02: {status: done}  # Badge ribbon [recommended]
+  A03: {status: done}  # Quickstart that works from a clean clone [core]
+  A04: {status: done}  # Usage examples [core]
+  A05: {status: n/a, note: "Research proof and CLI artifact with vector PDF figures and static Pages observatory; visual flag off."}
+  A06: {status: done}  # LICENSE [core]
+  A07: {status: done}  # CHANGELOG [core]
+  A08: {status: done}  # Semantic version, tags and a single version source [core]
+  A09: {status: done}  # Automated tests that pass [core]
+  A10: {status: done}  # Informational CI [core]
+  A11: {status: done}  # Releases [recommended]
+  A12: {status: done}  # .gitignore [core]
+  A13: {status: done}  # .gitattributes and .editorconfig [recommended]
+  A14: {status: done}  # CONTRIBUTING guide [recommended]
+  A15: {status: done}  # CODE_OF_CONDUCT [recommended]
+  A16: {status: done}  # SECURITY.md [core]
+  A17: {status: done}  # SUPPORT.md [recommended]
+  A18: {status: done}  # Issue templates [recommended]
+  A19: {status: done}  # About description and topics [core]
+  A20: {status: done}  # docs/ folder [recommended]
+  A21: {status: done}  # Architecture Decision Records [recommended]
+  A22: {status: done}  # CITATION.cff [advanced]
+  A23: {status: done}  # Clean history and correct identity [core]
+  A24: {status: done}  # No secrets, build output or huge files committed [core]
+  A25: {status: done}  # Cross-platform CI [recommended]
+  A26: {status: done}  # Social preview image [recommended]
+  A27: {status: done}  # Pages demo or docs site [advanced]
+  A28: {status: done}  # Package manifest [recommended]
+  A29: {status: done}  # ROADMAP.md [recommended]
+  A30: {status: done}  # Labels for the finding classes [recommended]
+  A31: {status: done}  # Task runner with one-word commands [core]
+  A32: {status: done}  # Agent entry points: AGENTS.md canonical, CLAUDE.md, GEMINI.md, Cursor rules, llms.txt [core]
+  A33: {status: done}  # Environment and configuration documented [core]
+  A34: {status: n/a, note: "Batch mathematical verification repository; not a long-running service."}
+  A35: {status: done}  # Data, migrations, backups and an offsite repo mirror [recommended]
+  A36: {status: n/a, note: "Static research artifact and GitHub Pages site; no server deployment."}
+  A37: {status: n/a, note: "Formal correctness focus; no runtime SLA performance budget claims."}
+  A38: {status: n/a, note: "Static WCAG 2.2 AA observatory inside docs/site/; ui flag off outside docs."}
+  A39: {status: done}  # Third-party licensing and attribution [recommended]
+  A40: {status: n/a, note: "Repository ships zero AI/LLM SDK dependencies or model weights."}
+  A41: {status: done}  # Deprecation and upgrade path [advanced]
+  A42: {status: done}  # Maintenance status [recommended]
+  A43: {status: done}  # examples/ directory [recommended]
+  A44: {status: done}  # FAQ and glossary [recommended]
+  A45: {status: n/a, note: "Pure mathematical research repository; collects or processes zero personal data."}
+  B01: {status: done}  # Reproducible build from a clean clone [core]
+  B02: {status: done}  # Pinned toolchains and lockfiles [core]
+  B03: {status: done}  # Determinism checks [core]
+  B04: {status: done}  # CLAIMS.md ledger [core]
+  B05: {status: done}  # Falsifiable tests per claim [core]
+  B06: {status: done}  # Negative tests [core]
+  B07: {status: done}  # Regression test per fixed bug [core]
+  B08: {status: done}  # Golden and snapshot tests [recommended]
+  B09: {status: n/a, note: "No network API or external protocol contract exposed."}
+  B10: {status: done}  # Property-based tests [core]
+  B11: {status: done}  # Differential testing [recommended]
+  B12: {status: done}  # Reference implementation as test oracle [recommended]
+  B13: {status: done}  # Mutation testing [recommended]
+  B14: {status: done}  # Metamorphic testing [advanced]
+  B15: {status: done}  # Fuzzing [recommended]
+  B16: {status: done}  # Sanitizers and runtime checkers [core]
+  B17: {status: done}  # Static analysis and linters, report-only [recommended]
+  B18: {status: done}  # Strict type checking [recommended]
+  B19: {status: n/a, note: "Deterministic single-threaded mathematical verifiers; no shared mutable concurrency."}
+  B20: {status: done}  # Numeric and floating-point stability [advanced]
+  B21: {status: n/a, note: "Failure injection implemented in tests/test_all.py (test_B21_failure_injection_corrupted_fano7); service flag off."}
+  B22: {status: done}  # Formal specification and proof [advanced]
+  B23: {status: n/a, note: "Core invariants are proved universally for all n in six-kernel Lean 4.35.0 rather than finite-state TLA+/Alloy model checking."}
+  B24: {status: done}  # Verified implementation language [advanced]
+  B25: {status: n/a, note: "Core invariants are proved unconditionally in Lean 4.35.0 and fuzz/ASan/UBSan-checked in C11 rather than Kani/CBMC bounded model checking."}
+  B26: {status: n/a, note: "No speed benchmark claims; perf flag off."}
+  B27: {status: n/a, note: "No longitudinal runtime perf tracking needed; perf flag off."}
+  B28: {status: done}  # Controls and multiple seeds [core]
+  B29: {status: done}  # Significance testing [core]
+  B30: {status: done}  # Effect sizes and confidence intervals [core]
+  B31: {status: done}  # Multiple-comparison correction [recommended]
+  B32: {status: done}  # Pre-registration of hypotheses [advanced]
+  B33: {status: n/a, note: "No machine-learning models trained or evaluated."}
+  B34: {status: n/a, note: "No LLM/AI model calls in repository code."}
+  B35: {status: done}  # Security scanning, report-only [recommended]
+  B36: {status: done}  # Threat model [recommended]
+  B37: {status: done}  # Release hashes and checksums [core]
+  B38: {status: done}  # Build provenance and attestations [recommended]
+  B39: {status: done}  # Data checksums and dataset versioning [recommended]
+  B40: {status: done}  # Audit trail [recommended]
+  B41: {status: done}  # Limitations and real-vs-metaphor [core]
+  B42: {status: done}  # What would prove us wrong [core]
+  B43: {status: done}  # Replication protocol [core]
+  B44: {status: done}  # Independent replication [advanced]
+  B45: {status: done}  # Peer and red-team review [recommended]

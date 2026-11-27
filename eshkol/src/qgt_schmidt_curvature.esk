@@ -1,0 +1,15 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;; Eshkol dual-number AD module for Quantum Geometric Tensor (QGT) cross-check against QGTL:
+;; On |psi(theta, phi)> = cos(theta)|00> + exp(i*phi)*sin(theta)|11>,
+;; the Fubini-Study metric components are:
+;;   g_{theta,theta} = 1
+;;   g_{phi,phi}     = sin(theta)^2 * (1 - sin(theta)^2) = (1/4) * sin(2*theta)^2.
+
+(define (fubini-study-g-phiphi theta)
+  (let ((s (sin theta)))
+    (let ((s2 (* s s)))
+      (* s2 (- 1.0 s2)))))
+
+(define (fubini-study-g-phiphi-grad theta)
+  (deriv fubini-study-g-phiphi theta))

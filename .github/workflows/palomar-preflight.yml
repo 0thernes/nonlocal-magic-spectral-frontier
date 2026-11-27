@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Palomar Registry Preflight Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bubblewrap & elan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Validate formalization.yaml & run six-kernel Palomar Comparator
+        run: |
+          python3 -c 'import yaml; d = yaml.safe_load(open("lean/formalization.yaml")); assert d; print("formalization.yaml valid:", list(d.keys()))'
+          cd lean
+          lake build --wfail
+          lake build PalomarChallenge
+          lake comparator --config palomar_comparator.json --paranoid

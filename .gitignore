@@ -1,0 +1,34 @@
+# Build outputs & tool caches (Build Standard A12, A24)
+lean/.lake/
+native/c/build/
+native/cpp/build/
+native/asm/build/
+native/zig/.zig-cache/
+native/zig/zig-out/
+native/rust/target/
+paper/build/
+quantum/build/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local environment secrets (never commit .env!)
+.env
+.env.local
+*.pem
+*.key

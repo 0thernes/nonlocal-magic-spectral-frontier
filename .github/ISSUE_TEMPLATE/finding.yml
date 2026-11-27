@@ -1,0 +1,22 @@
+name: Mathematical Audit / Replication Report
+description: Submit an independent replication result, counterexample, or statement-fidelity audit
+labels: ["issue"]
+body:
+  - type: dropdown
+    id: pillar
+    attributes:
+      label: Affected Pillar
+      options:
+        - "Pillar I — Universal Gap c_1 < 4 & Jacobsthal 85/37"
+        - "Pillar II — Fano-7 Duality & Rank-7 Quasispin"
+        - "Pillar III — Rank-2 Pauli Majorization"
+        - "Pillar IV — Finite-Field Cubic Two-Qudit Magic"
+        - "Cross-cutting / Infrastructure / Paper"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Audit / Replication Findings
+    validations:
+      required: true

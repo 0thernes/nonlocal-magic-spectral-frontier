@@ -1,0 +1,10 @@
+---
+description: Canonical Build Standard v1.2.0 and Lean 4.35.0 rules for nonlocal-magic-spectral-frontier
+globs: "**/*"
+alwaysApply: true
+---
+Follow `AGENTS.md` at the repository root.
+- Direct push to `main`; never add branch protection, PR templates, git hooks, commit/tag signing, or bot configs.
+- Zero `sorry` in proof modules, zero `native_decide`, zero custom axioms; every `.lean` file begins with `module`.
+- Classify every finding into the 10 classes (`bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot`) in `HARDENING_LOG.md`.
+- Maintain strict epistemic tags (`[LEAN-6K]`, `[PAPER-PROOF]`, `[EXACT-COMP]`, `[NUMERICAL]`, `[OPEN]`).

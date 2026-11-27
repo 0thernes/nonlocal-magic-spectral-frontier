@@ -1,0 +1,37 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;; Eshkol forward-mode dual-number automatic differentiation module for Pillar III:
+;; Analytical Renyi-alpha stabilizer entropy & tangent gradient along the 2-qubit
+;; Schmidt-rank-2 manifold |psi(theta)> = cos(theta)|00> + sin(theta)|11>.
+;;
+;; For |psi(theta)>:
+;;   s = cos(2*theta), t = sin(2*theta), s^2 + t^2 = 1.
+;;   Nonzero squared Pauli expectations (multiplicity 2 each): {1, s^2, t^2}.
+;;   Stabilizer Renyi-alpha purity: Xi_alpha(theta) = (2/4) * (1 + (s^2)^alpha + (t^2)^alpha) / 2^(alpha-1)
+;;   Unnormalized stabilizer sum: Z_alpha(theta) = 2 * (1 + (cos(2*theta)^2)^alpha + (sin(2*theta)^2)^alpha).
+
+(define (two-qubit-s2 theta)
+  (let ((c (cos (* 2.0 theta))))
+    (* c c)))
+
+(define (two-qubit-t2 theta)
+  (let ((s (sin (* 2.0 theta))))
+    (* s s)))
+
+(define (stabilizer-sum-alpha2 theta)
+  (let ((s2 (two-qubit-s2 theta))
+        (t2 (two-qubit-t2 theta)))
+    (* 2.0 (+ 1.0 (+ (* s2 s2) (* t2 t2))))))
+
+(define (stabilizer-m2 theta)
+  (- (log 4.0) (log (/ (stabilizer-sum-alpha2 theta) 4.0))))
+
+(define (stabilizer-sum-alpha3 theta)
+  (let ((s2 (two-qubit-s2 theta))
+        (t2 (two-qubit-t2 theta)))
+    (* 2.0 (+ 1.0 (+ (* s2 (* s2 s2)) (* t2 (* t2 t2)))))))
+
+;; Exact tangent d(M2)/d(theta) evaluated by forward-mode dual numbers in eshkol_eval.py
+;; At theta = pi/8 (where s^2 = t^2 = 1/2), d(M2)/d(theta) = 0 (maximal magic stationary point!).
+(define (m2-grad-at theta)
+  (deriv stabilizer-m2 theta))

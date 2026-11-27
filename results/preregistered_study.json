@@ -1,0 +1,81 @@
+{
+  "seeds": [
+    202601,
+    202602,
+    202603,
+    202604,
+    202605
+  ],
+  "H1_universal_gap_random_ranks": {
+    "n_trials": 5000,
+    "violations_gt_3": 0,
+    "violations_gt_2_5": 0,
+    "clopper_pearson_95_upper_violation": 0.0005989670023148763,
+    "mean_ratio": 1.0808074317870364,
+    "bootstrap_95_ci_mean": [
+      1.077866259006927,
+      1.0838036449459165
+    ],
+    "max_observed_ratio": 1.7740848910665703,
+    "per_seed_max": [
+      1.5767847436412747,
+      1.6584248662846057,
+      1.5862363156638475,
+      1.646273637374861,
+      1.7740848910665703
+    ],
+    "paired_perm_p_vs_sierant16": 9.999000099990002e-05
+  },
+  "H2_rank2_haar_majorization": {
+    "n_trials": 2500,
+    "max_majorization_violation": 2.6645352591003757e-15,
+    "clopper_pearson_95_upper_violation": 0.0011975752431599984,
+    "m2_excess_mean": 0.3754769794487768,
+    "m2_excess_bootstrap_95_ci": [
+      0.3706097416692838,
+      0.3803192837180816
+    ],
+    "m3_excess_mean": 0.28345807314444343,
+    "m4_excess_mean": 0.22352358343056275,
+    "paired_perm_p_m2_excess": 9.999000099990002e-05
+  },
+  "H3_two_qudit_cubic_vs_haar": {
+    "p=5": {
+      "m2_cubic_numeric": 2.545931351625774,
+      "m2_cubic_exact": 2.545931351625775,
+      "m2_exact_err": 8.881784197001252e-16,
+      "haar_n": 500,
+      "haar_mean": 2.2022841218746017,
+      "haar_max": 2.3131535843320803,
+      "cubic_beats_all_haar": true,
+      "margin_over_haar_mean": 0.3436472297511722,
+      "margin_bootstrap_95_ci": [
+        0.33916755969204604,
+        0.3481460320723473
+      ],
+      "paired_perm_p": 9.999000099990002e-05
+    },
+    "p=7": {
+      "m2_cubic_numeric": 3.20892961771787,
+      "m2_cubic_exact": 3.2089296177178706,
+      "m2_exact_err": 4.440892098500626e-16,
+      "haar_n": 500,
+      "haar_mean": 2.833885615049936,
+      "haar_max": 2.9044324538589876,
+      "cubic_beats_all_haar": true,
+      "margin_over_haar_mean": 0.37504400266793436,
+      "margin_bootstrap_95_ci": [
+        0.37251623882748186,
+        0.3775529425703013
+      ],
+      "paired_perm_p": 9.999000099990002e-05
+    }
+  },
+  "holm_bonferroni_adjusted_p": {
+    "H1_vs_sierant16": 0.00039996000399960006,
+    "H2_rank2_m2_excess": 0.00039996000399960006,
+    "H3_p5_vs_haar": 0.00039996000399960006,
+    "H3_p7_vs_haar": 0.00039996000399960006
+  },
+  "tag": "[NUMERICAL]"
+}
