@@ -10,14 +10,14 @@ Every defect discovered across **three full hardening cycles for `v1.0.0`** (`H-
 | `bug` | 7 | 2 | 9 | 9 | 0 | `H-001`, `H-003`, `H-005`, `H-006`, `H-008`, `H-023`, `H-024`, `R2-003`, `R2-004` |
 | `error` | 1 | 2 | 3 | 3 | 0 | `H-018`, `R1-007`, `R2-002` |
 | `issue` | 4 | 4 | 8 | 8 | 0 | `H-010`, `H-011`, `H-013`, `H-016`, `R1-006`, `R1-008`, `R2-001`, `R2-005` |
-| `problem` | 1 | 0 | 1 | 1 | 0 | `H-021` |
+| `problem` | 1 | 1 | 2 | 2 | 0 | `H-021`, `R3-001` |
 | `concern` | 1 | 0 | 1 | 1 | 0 | `H-019` |
 | `dilemma` | 1 | 0 | 1 | 1 | 0 | `H-020` |
 | `conflict` | 5 | 1 | 6 | 6 | 0 | `H-009`, `H-012`, `H-014`, `H-015`, `H-022`, `R1-001` |
 | `gap` | 1 | 3 | 4 | 4 | 0 | `H-017`, `R1-005`, `R1-009`, `R1-010` |
 | `hole` | 2 | 3 | 5 | 5 | 0 | `H-002`, `H-004`, `R1-002`, `R1-003`, `R1-004` |
 | `blindspot` | 1 | 0 | 1 | 1 | 0 | `H-007` |
-| **Total** | **24** | **15** | **39** | **39** | **0** | **100% closed across all hardening cycles + live CI** |
+| **Total** | **24** | **16** | **40** | **40** | **0** | **100% closed across all hardening cycles + live CI** |
 
 ## `v1.1.0` Hostile Anti-Gaming Hardening Ledger (`R1-001` – `R2-005`)
 
@@ -38,6 +38,7 @@ Every defect discovered across **three full hardening cycles for `v1.0.0`** (`H-
 | `R2-003` | `v1.1` C2 | `bug` | `.github/workflows/ci.yml` | C++20 `-O0` vs `-O3` CI assertion referenced `plucker_err` / `d16_probe_max` instead of actual JSON keys `d8_max_plucker_err` / `d16_probe_max_pair5` | Caught live during local `-O0`/`-O3` execution before pushing; fixed to exact JSON keys |
 | `R2-004` | `v1.1` C2 | `bug` | `tests/test_all.py` (`test_B13_*`) | Initial Mutant 4 (`[4,5,6,7] -> [7,6,5,4]`) was an exact `AGL(3,2)` symmetry (`y -> y^u^v` equivalent mutant), and Mutant 8 used syntactically non-callable `(((1)))` | Replaced with non-symmetric `H-005` permutation (`[5,4,6,7]`), unique-minimum `b20_exact` witness `[100,1,5,2]`, and valid depth-80 expression `(+ 0 ... 1)`; verified **8/8 (100%) mutants killed** |
 | `R2-005` | `v1.1` C2 | `issue` | `lean/Challenge.lean`, `Pillar1_Theory.lean`, `Pillar1_UniversalGap.lean`, `emit_lean_universal.py` | Hostile Cycle 2 scan caught 6 residual `Shatter`/`BREAKTHROUGH` tokens in Lean docstrings & emitter | Replaced with sober wording and re-verified `lake build --wfail`; hostile scan reports **0 hits** |
+| `R3-001` | `v1.1` C3 CI | `problem` | `native/c/cbmc_harness.c`, `.github/workflows/ci.yml` | Monolithic `--unwind 66` + arbitrary 64×64-bit symbolic multiplier commutativity triggered SAT CNF OOM on Ubuntu CI runner | Split into 3 focused `--function` entrypoints (`cbmc_u128_arith`, `cbmc_f2_bound`, `cbmc_b20_sym`) with exact bounds (`--unwind 10`), eliminating OOM while preserving symbolic verification |
 
 ## `v1.0.0` Original Three-Cycle Hardening Ledger (`H-001` – `H-024`)
 

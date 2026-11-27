@@ -33,7 +33,9 @@ sanitize:
     ./native/c/build/fuzz_magic_asan 100000
 
 cbmc:
-    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check
+    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_u128_arith --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check
+    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_f2_bound --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
+    cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_b20_sym --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
 
 lint:
     ruff check python/ reference/ scripts/ tests/ examples/ paper/scripts/

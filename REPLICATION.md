@@ -55,9 +55,10 @@ cppcheck --enable=warning,performance,portability --error-exitcode=1 \
   native/c/magic_core.c native/c/magic_cli.c native/c/fuzz_magic.c \
   native/c/cbmc_harness.c native/cpp/quasispin_verifier.cpp native/asm/asm_driver.c
 
-# Linux CBMC bounded model check:
-cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c \
-  --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 66
+# Linux CBMC bounded model check (3 focused symbolic entrypoints):
+cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_u128_arith --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check
+cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_f2_bound --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
+cbmc native/c/cbmc_harness.c native/c/magic_core.c -Inative/c --function cbmc_b20_sym --bounds-check --pointer-check --signed-overflow-check --div-by-zero-check --unwind 10
 
 cd native/c && mkdir -p build
 gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Wconversion -Werror magic_core.c magic_cli.c -o build/magic_cli
