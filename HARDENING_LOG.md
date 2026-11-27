@@ -7,7 +7,7 @@ Every defect discovered across **three full hardening cycles** (inspecting every
 
 | Class | Count Found | Resolved | Open | Examples |
 | :--- | :---: | :---: | :---: | :--- |
-| `bug` | 5 | 5 | 0 | `H-001`, `H-003`, `H-005`, `H-006`, `H-008` |
+| `bug` | 6 | 6 | 0 | `H-001`, `H-003`, `H-005`, `H-006`, `H-008`, `H-023` |
 | `error` | 1 | 1 | 0 | `H-018` |
 | `issue` | 4 | 4 | 0 | `H-010`, `H-011`, `H-013`, `H-016` |
 | `problem` | 1 | 1 | 0 | `H-021` |
@@ -17,7 +17,7 @@ Every defect discovered across **three full hardening cycles** (inspecting every
 | `gap` | 1 | 1 | 0 | `H-017` |
 | `hole` | 2 | 2 | 0 | `H-002`, `H-004` |
 | `blindspot` | 1 | 1 | 0 | `H-007` |
-| **Total** | **22** | **22** | **0** | **100% closed across 3 full cycles** |
+| **Total** | **23** | **23** | **0** | **100% closed across 3 full cycles + live CI audit** |
 
 ## Complete Finding Ledger (`H-001` – `H-022`)
 
@@ -45,5 +45,6 @@ Every defect discovered across **three full hardening cycles** (inspecting every
 | `H-020` | 2 | `dilemma` | `lean/lakefile.toml` vs `PalomarChallenge.lean` | `lake check --paranoid` bans `sorry` in `defaultTargets` while Comparator needs `sorry` challenge | Kept `PalomarChallenge` outside `defaultTargets` as explicit `[[lean_lib]]` |
 | `H-021` | 2 | `problem` | `paper/scripts/generate_figures.py` | Matplotlib mathtext rejected `\le`/`\ge` | Replaced with `\leq`/`\geq`; all 4 vector PDF figures generated cleanly |
 | `H-022` | 3 | `conflict` | `DEVIATIONS.md`, `docs/adr/README.md` | `DEVIATIONS.md` out of sync with `repo.yaml` `n/a` list (`A35` is `done`, missing `A05,A34,A37,A38,B09,B21,B23,B25-B27`) | Synced `DEVIATIONS.md` 1-to-1 with all 16 `n/a` items in `repo.yaml`; updated `docs/adr/README.md` |
+| `H-023` | CI | `bug` | `.github/workflows/ci.yml`, `justfile`, `REPLICATION.md` | Wrong `third_party/qgtl` & `quantum_rng` source paths broke CI step `Build & verify pinned QGTL + QRNG` | Corrected to exact `third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c`, `-Ithird_party/qgtl/stub`, and `third_party/quantum_rng/src/quantum_rng/quantum_rng.c` |
 
 Detailed per-cycle review transcripts live in [`docs/reviews/cycle1_audit.md`](docs/reviews/cycle1_audit.md), [`docs/reviews/cycle2_audit.md`](docs/reviews/cycle2_audit.md), and [`docs/reviews/cycle3_audit.md`](docs/reviews/cycle3_audit.md).

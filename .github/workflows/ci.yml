@@ -138,8 +138,11 @@ jobs:
       - name: Build & verify pinned QGTL + QRNG & Moonlab 1.2.1 WASM
         run: |
           mkdir -p quantum/build
-          gcc -std=gnu11 -O2 -D_USE_MATH_DEFINES -Ithird_party/qgtl/include -Ithird_party/quantum_rng/src \
-            quantum/qgtl_qrng_driver.c third_party/qgtl/src/qgtl_geometry.c third_party/quantum_rng/src/quantum_rng.c \
+          gcc -std=gnu11 -O2 -D_USE_MATH_DEFINES \
+            -Ithird_party/qgtl/include -Ithird_party/qgtl/stub -Ithird_party/quantum_rng/src \
+            quantum/qgtl_qrng_driver.c \
+            third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c \
+            third_party/quantum_rng/src/quantum_rng/quantum_rng.c \
             -o quantum/build/qgtl_qrng_driver -lm
           ./quantum/build/qgtl_qrng_driver --json
           node quantum/moonlab_pauli_check.mjs

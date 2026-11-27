@@ -25,7 +25,7 @@ c:
     g++ -std=c++20 -O2 -Wall -Wextra -Werror native/cpp/quasispin_verifier.cpp -o native/cpp/build/quasispin_verifier -lm
     nasm -f elf64 native/asm/wht_xor_sysv.asm -o native/asm/build/wht_xor.o
     gcc -std=c11 -O2 -Wall -Wextra -Werror native/asm/asm_driver.c native/asm/build/wht_xor.o -o native/asm/build/asm_driver
-    gcc -std=gnu11 -O2 -D_USE_MATH_DEFINES -Ithird_party/qgtl/include -Ithird_party/quantum_rng/src quantum/qgtl_qrng_driver.c third_party/qgtl/src/qgtl_geometry.c third_party/quantum_rng/src/quantum_rng.c -o quantum/build/qgtl_qrng_driver -lm
+    gcc -std=gnu11 -O2 -D_USE_MATH_DEFINES -Ithird_party/qgtl/include -Ithird_party/qgtl/stub -Ithird_party/quantum_rng/src quantum/qgtl_qrng_driver.c third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c third_party/quantum_rng/src/quantum_rng/quantum_rng.c -o quantum/build/qgtl_qrng_driver -lm
 
 sanitize:
     mkdir -p native/c/build

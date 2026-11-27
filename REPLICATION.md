@@ -86,8 +86,9 @@ cd native/zig && zig build test && zig build -Doptimize=ReleaseFast
 ### Pinned QGTL + QRNG & Moonlab 1.2.1 WASM
 ```bash
 cd quantum && mkdir -p build
-gcc -std=gnu11 -O2 -D_USE_MATH_DEFINES -I../third_party/qgtl/include -I../third_party/quantum_rng/src \
-  qgtl_qrng_driver.c ../third_party/qgtl/src/qgtl_geometry.c ../third_party/quantum_rng/src/quantum_rng.c \
+gcc -std=gnu11 -O2 -D_USE_MATH_DEFINES -I../third_party/qgtl/include -I../third_party/qgtl/stub -I../third_party/quantum_rng/src \
+  qgtl_qrng_driver.c ../third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c \
+  ../third_party/quantum_rng/src/quantum_rng/quantum_rng.c \
   -o build/qgtl_qrng_driver -lm
 ./build/qgtl_qrng_driver --json
 node moonlab_pauli_check.mjs
