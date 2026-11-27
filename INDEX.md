@@ -1,14 +1,13 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Index & Table of Contents
 
-Complete inventory of all **196 tracked repository files** grouped by top-level directory (excluding build artifacts and git internals).
+Complete inventory of all **192 tracked repository files** grouped by top-level directory (excluding build artifacts and git internals).
 
 ## Table of Contents
 
 - [(root)](#root) (35 files)
 - [.cursor](#cursor) (1 files)
 - [.github](#github) (11 files)
-- [.hypothesis](#hypothesis) (4 files)
 - [data](#data) (14 files)
 - [dist](#dist) (2 files)
 - [docs](#docs) (30 files)
@@ -31,7 +30,7 @@ Complete inventory of all **196 tracked repository files** grouped by top-level 
 | :--- | ---: |
 | [.editorconfig](.editorconfig) | 399 |
 | [.gitattributes](.gitattributes) | 574 |
-| [.gitignore](.gitignore) | 484 |
+| [.gitignore](.gitignore) | 497 |
 | [AGENTS.md](AGENTS.md) | 3,647 |
 | [CHANGELOG.md](CHANGELOG.md) | 5,401 |
 | [CITATION.cff](CITATION.cff) | 2,533 |
@@ -86,15 +85,6 @@ Complete inventory of all **196 tracked repository files** grouped by top-level 
 | [.github/workflows/pages.yml](.github/workflows/pages.yml) | 898 |
 | [.github/workflows/palomar-preflight.yml](.github/workflows/palomar-preflight.yml) | 1,022 |
 | [.github/workflows/release.yml](.github/workflows/release.yml) | 1,615 |
-
-## .hypothesis
-
-| File | Size (bytes) |
-| :--- | ---: |
-| [.hypothesis/constants/34964d04f19d94bc](.hypothesis/constants/34964d04f19d94bc) | 358 |
-| [.hypothesis/constants/5c5dd7861f3c1c6e](.hypothesis/constants/5c5dd7861f3c1c6e) | 832 |
-| [.hypothesis/constants/a3b86a6fe5860977](.hypothesis/constants/a3b86a6fe5860977) | 139 |
-| [.hypothesis/constants/bb46328331393ab8](.hypothesis/constants/bb46328331393ab8) | 360 |
 
 ## data
 

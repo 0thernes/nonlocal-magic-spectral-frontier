@@ -1,4 +1,0 @@
-# file: Z:\[Vibe Coded (AI)]\ANTIGRAVITY\nonlocal-magic-spectral-frontier\python\nonlocal_magic\eshkol_eval.py
-# hypothesis_version: 6.141.1
-
-[0.0, 1.0, 2.0, 4096, 50000, ' \t\r\n();', '(', '()', ')', '*', '+', '-', '/', ';', 'call_depth', 'cos', 'define', 'deriv', 'exp', 'let', 'log', 'log domain error', 'pi', 'sin', 'sqrt', 'sqrt domain error', 'utf-8']
