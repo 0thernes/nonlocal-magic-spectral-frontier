@@ -962,5 +962,308 @@ public theorem two_qubit_all_16_majorization_bounds (s t : F) (hst : fadd (fsq s
         fadd_assoc m m n, hmn, fadd_comm m fone,
         ← fadd_assoc (fadd fone fone) fone m]
 
+/-! ## v2.0 Extension: Universal Integer-Power Convexity, Kronecker-Product Karamata Majorization & Arbitrary `M`-Copy Parallel Rank-2 Optimality -/
+
+/-- Exact natural-number powers `x^k` over ANY linearly ordered field `F`. -/
+@[expose] public def fpow (x : F) : Nat → F
+  | 0 => fone
+  | k + 1 => fmul (fpow x k) x
+
+public theorem fpow_nonneg (x : F) (hx : fle fzero x) : ∀ k, fle fzero (fpow x k)
+  | 0 => LinOrdField.zero_lt_one.1
+  | k + 1 => fmul_nonneg (fpow x k) x (fpow_nonneg x hx k) hx
+
+public theorem fmul_le_mul_nonneg {a b c d : F} (ha : fle fzero a) (hc : fle fzero c)
+    (hab : fle a b) (hcd : fle c d) : fle (fmul a c) (fmul b d) := by
+  have h1 : fle (fmul a c) (fmul a d) := fmul_le_mul_of_nonneg_left ha hcd
+  have hd : fle fzero d := fle_trans hc hcd
+  have h2 : fle (fmul a d) (fmul b d) := by
+    rw [fmul_comm a d, fmul_comm b d]
+    exact fmul_le_mul_of_nonneg_left hd hab
+  exact fle_trans h1 h2
+
+public theorem fpow_mono {a b : F} (ha : fle fzero a) (hab : fle a b) :
+    ∀ k, fle (fpow a k) (fpow b k)
+  | 0 => fle_refl fone
+  | k + 1 => fmul_le_mul_nonneg (fpow_nonneg a ha k) ha (fpow_mono ha hab k) hab
+
+public theorem fpow_add (x : F) (a : Nat) : ∀ b, fpow x (a + b) = fmul (fpow x a) (fpow x b)
+  | 0 => by simp only [Nat.add_zero, fpow, fmul_one]
+  | b + 1 => by
+    rw [Nat.add_succ, fpow, fpow, fpow_add x a b, fmul_assoc]
+
+public theorem fsumRange_add (n : Nat) (f g : Nat → F) :
+    fsumRange n (fun i => fadd (f i) (g i)) = fadd (fsumRange n f) (fsumRange n g) := by
+  induction n with
+  | zero => simp only [fsumRange, fzero_add]
+  | succ k ih =>
+    simp only [fsumRange, ih]
+    exact fadd_swap4 _ _ _ _
+
+public theorem fsumRange_mul_left (c : F) (n : Nat) (f : Nat → F) :
+    fmul c (fsumRange n f) = fsumRange n (fun i => fmul c (f i)) := by
+  induction n with
+  | zero => simp only [fsumRange, fmul_zero]
+  | succ k ih =>
+    simp only [fsumRange, fleft_distrib, ih]
+
+public theorem fsumRange_const (n : Nat) (c : F) :
+    fsumRange n (fun _ => c) = fnatMul n c := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [fsumRange, fnatMul, ih]
+
+public theorem fsumRange_congr (n : Nat) (f g : Nat → F) (h : ∀ i, i < n → f i = g i) :
+    fsumRange n f = fsumRange n g := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    simp only [fsumRange, ih (fun i hi => h i (Nat.lt_succ_of_lt hi)), h k (Nat.lt_succ_self k)]
+
+public theorem fsumRange_zero (n : Nat) : fsumRange n (fun _ => (fzero : F)) = fzero := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [fsumRange, ih, fzero_add]
+
+public theorem fsumRange_swap (n m : Nat) (f : Nat → Nat → F) :
+    fsumRange n (fun i => fsumRange m (fun j => f i j)) =
+      fsumRange m (fun j => fsumRange n (fun i => f i j)) := by
+  induction n with
+  | zero => simp only [fsumRange, fsumRange_zero]
+  | succ k ih =>
+    simp only [fsumRange, ih, ← fsumRange_add]
+
+/-- Exact algebraic factorization `b^k - a^k = (b - a) * ∑_{j < k} b^j a^{k - 1 - j}` over ANY `LinOrdField F`. -/
+public theorem fpow_sub_factor (a b : F) :
+    ∀ k, fsub (fpow b k) (fpow a k) =
+      fmul (fsub b a) (fsumRange k (fun j => fmul (fpow b j) (fpow a (k - 1 - j))))
+  | 0 => by
+    simp only [fpow, fsumRange, fmul_zero]
+    exact fadd_neg fone
+  | k + 1 => by
+    have ih := fpow_sub_factor a b k
+    have hsplit : fsub (fpow b (k + 1)) (fpow a (k + 1)) =
+        fadd (fmul (fsub (fpow b k) (fpow a k)) a) (fmul (fpow b k) (fsub b a)) := by
+      change fsub (fmul (fpow b k) b) (fmul (fpow a k) a) = _
+      unfold fsub
+      rw [fright_distrib, fleft_distrib, fneg_mul, fmul_neg]
+      rw [fadd_assoc (fmul (fpow b k) a) (fneg (fmul (fpow a k) a)),
+          fadd_comm (fneg (fmul (fpow a k) a)),
+          ← fadd_assoc (fmul (fpow b k) a),
+          fadd_comm (fmul (fpow b k) b) (fneg (fmul (fpow b k) a)),
+          ← fadd_assoc (fmul (fpow b k) a) (fneg (fmul (fpow b k) a)),
+          fadd_neg, fzero_add]
+    rw [hsplit, ih]
+    have hmul_a : fmul (fmul (fsub b a) (fsumRange k (fun j => fmul (fpow b j) (fpow a (k - 1 - j))))) a =
+        fmul (fsub b a) (fsumRange k (fun j => fmul (fpow b j) (fpow a (k - j)))) := by
+      rw [fmul_assoc]; congr 1
+      rw [fmul_comm, fsumRange_mul_left]
+      apply fsumRange_congr
+      intro j hj
+      have hexp : k - 1 - j + 1 = k - j := by omega
+      rw [fmul_comm a, fmul_assoc]
+      change fmul (fpow b j) (fpow a (k - 1 - j + 1)) = fmul (fpow b j) (fpow a (k - j))
+      rw [hexp]
+    rw [hmul_a, fmul_comm (fpow b k) (fsub b a), ← fleft_distrib]
+    congr 1
+    simp only [fsumRange, Nat.add_sub_cancel]
+    have hlast : fmul (fpow b k) (fpow a (k - k)) = fpow b k := by
+      rw [Nat.sub_self, fpow, fmul_one]
+    rw [hlast]
+
+/-- **THEOREM (Exact Convexity of `φ(x) = x^α` for EVERY integer Rényi order `α ≥ 1`):**
+    Constructs `ConvexWithSubgrad F` with `φ(x) = x^α` and `g(x) = α · x^(α - 1)`
+    over ANY linearly ordered field `F`. -/
+@[expose] public def powerConvex (α : Nat) (hα : 1 ≤ α) : ConvexWithSubgrad F where
+  phi := fun x => fpow x α
+  subgrad := fun x => fnatMul α (fpow x (α - 1))
+  subgrad_mono := fun a b ha hab => fnatMul_le_of_le α (fpow_mono ha hab (α - 1))
+  subgrad_ineq := fun a b ha hb => by
+    rw [fpow_sub_factor a b α]
+    cases LinOrdField.le_total a b with
+    | inl hab =>
+      have hterm : ∀ j, j < α → fle (fpow a (α - 1)) (fmul (fpow b j) (fpow a (α - 1 - j))) := by
+        intro j hj
+        have hsum_eq : j + (α - 1 - j) = α - 1 := by omega
+        have heq : fpow a (α - 1) = fmul (fpow a j) (fpow a (α - 1 - j)) := by rw [← fpow_add, hsum_eq]
+        rw [heq]
+        exact fmul_le_mul_nonneg (fpow_nonneg a ha j) (fpow_nonneg a ha (α - 1 - j))
+          (fpow_mono ha hab j) (fle_refl _)
+      have hsum := fsumRange_le α (fun _ => fpow a (α - 1))
+        (fun j => fmul (fpow b j) (fpow a (α - 1 - j))) hterm
+      rw [fsumRange_const] at hsum
+      have hdiff_nn : fle fzero (fsub b a) := fsub_nonneg_of_le hab
+      have hm := fmul_le_mul_of_nonneg_left hdiff_nn hsum
+      rw [fmul_comm (fsub b a) (fnatMul α (fpow a (α - 1)))] at hm
+      exact hm
+    | inr hba =>
+      have hterm : ∀ j, j < α → fle (fmul (fpow b j) (fpow a (α - 1 - j))) (fpow a (α - 1)) := by
+        intro j hj
+        have hsum_eq : j + (α - 1 - j) = α - 1 := by omega
+        have heq : fpow a (α - 1) = fmul (fpow a j) (fpow a (α - 1 - j)) := by rw [← fpow_add, hsum_eq]
+        rw [heq]
+        exact fmul_le_mul_nonneg (fpow_nonneg b hb j) (fpow_nonneg a ha (α - 1 - j))
+          (fpow_mono hb hba j) (fle_refl _)
+      have hsum := fsumRange_le α (fun j => fmul (fpow b j) (fpow a (α - 1 - j)))
+        (fun _ => fpow a (α - 1)) hterm
+      rw [fsumRange_const] at hsum
+      have hdiff_nn : fle fzero (fsub a b) := fsub_nonneg_of_le hba
+      have hm := fmul_le_mul_of_nonneg_left hdiff_nn hsum
+      have hneg_sub : fsub a b = fneg (fsub b a) := by
+        unfold fsub; rw [fneg_add, fneg_neg, fadd_comm]
+      rw [hneg_sub, fneg_mul, fneg_mul] at hm
+      have hsub_nn := fsub_nonneg_of_le hm
+      unfold fsub at hsub_nn
+      rw [fneg_neg, fadd_comm (fneg (fmul (fsub b a) (fnatMul α (fpow a (α - 1)))))] at hsub_nn
+      have hle := fle_of_sub_nonneg hsub_nn
+      rw [fmul_comm (fsub b a) (fnatMul α (fpow a (α - 1)))] at hle
+      exact hle
+
+/-- Scaling a convex function by ANY nonnegative scalar `c ≥ 0` preserves convexity:
+    `φ_c(x) = φ(c · x)` with subgradient `g_c(x) = c · g(c · x)`. -/
+@[expose] public def scaleConvex (C : ConvexWithSubgrad F) (c : F) (hc : fle fzero c) :
+    ConvexWithSubgrad F where
+  phi := fun x => C.phi (fmul c x)
+  subgrad := fun x => fmul c (C.subgrad (fmul c x))
+  subgrad_mono := fun a b ha hab =>
+    fmul_le_mul_of_nonneg_left hc
+      (C.subgrad_mono (fmul c a) (fmul c b) (fmul_nonneg c a hc ha) (fmul_le_mul_of_nonneg_left hc hab))
+  subgrad_ineq := fun a b ha hb => by
+    have h := C.subgrad_ineq (fmul c a) (fmul c b) (fmul_nonneg c a hc ha) (fmul_nonneg c b hc hb)
+    have hl : fmul (fmul c (C.subgrad (fmul c a))) (fsub b a) =
+        fmul (C.subgrad (fmul c a)) (fsub (fmul c b) (fmul c a)) := by
+      unfold fsub
+      rw [fleft_distrib, fmul_neg, fmul_comm c (C.subgrad (fmul c a)), fmul_assoc,
+          fleft_distrib, fmul_neg, fmul_assoc]
+    rw [hl]; exact h
+
+/-- **THEOREM (Universal Kronecker-Product Karamata Majorization, v2.0):**
+    Over ANY linearly ordered field `F` and for EVERY convex function `φ` (NOT restricted to
+    multiplicative powers — holds for ALL non-multiplicative convex/hinge/Lorenz functionals!),
+    if `x ≺ y` (length `n`, nonneg, `x` sorted non-increasing) and `a ≺ b` (length `m`, nonneg,
+    `a` sorted non-increasing), then the Kronecker product `x ⊗ a` is dominated by `y ⊗ b`:
+      `∑_{i < n} ∑_{j < m} φ(x_i · a_j) ≤ ∑_{i < n} ∑_{j < m} φ(y_i · b_j)`. -/
+public theorem thm_kronecker_karamata_majorization (C : ConvexWithSubgrad F)
+    (n m : Nat) (x y a b : Nat → F)
+    (hx_nn : ∀ i, i < n → fle fzero (x i))
+    (hy_nn : ∀ i, i < n → fle fzero (y i))
+    (hx_anti : ∀ i, i + 1 < n → fle (x (i + 1)) (x i))
+    (hpart_xy : ∀ k, k ≤ n → fle (fsumRange k x) (fsumRange k y))
+    (heq_xy : fsumRange n x = fsumRange n y)
+    (ha_nn : ∀ j, j < m → fle fzero (a j))
+    (hb_nn : ∀ j, j < m → fle fzero (b j))
+    (ha_anti : ∀ j, j + 1 < m → fle (a (j + 1)) (a j))
+    (hpart_ab : ∀ k, k ≤ m → fle (fsumRange k a) (fsumRange k b))
+    (heq_ab : fsumRange m a = fsumRange m b) :
+    fle (fsumRange n (fun i => fsumRange m (fun j => C.phi (fmul (x i) (a j)))))
+        (fsumRange n (fun i => fsumRange m (fun j => C.phi (fmul (y i) (b j))))) := by
+  -- Step 1: swap sums and apply Karamata in `x ≺ y` for each fixed `j < m` via `scaleConvex C (a j)`.
+  have h1 : fle (fsumRange m (fun j => fsumRange n (fun i => C.phi (fmul (x i) (a j)))))
+                (fsumRange m (fun j => fsumRange n (fun i => C.phi (fmul (y i) (a j))))) := by
+    apply fsumRange_le
+    intro j hj
+    have hkj := thm_karamata_convex (scaleConvex C (a j) (ha_nn j hj)) n x y hx_nn hy_nn hx_anti hpart_xy heq_xy
+    have hL : fsumRange n (fun i => C.phi (fmul (x i) (a j))) =
+        fsumRange n (fun i => (scaleConvex C (a j) (ha_nn j hj)).phi (x i)) :=
+      fsumRange_congr n _ _ (fun i _ => by simp only [scaleConvex]; rw [fmul_comm])
+    have hR : fsumRange n (fun i => C.phi (fmul (y i) (a j))) =
+        fsumRange n (fun i => (scaleConvex C (a j) (ha_nn j hj)).phi (y i)) :=
+      fsumRange_congr n _ _ (fun i _ => by simp only [scaleConvex]; rw [fmul_comm])
+    rw [hL, hR]; exact hkj
+  rw [← fsumRange_swap n m, ← fsumRange_swap n m] at h1
+  -- Step 2: apply Karamata in `a ≺ b` for each fixed `i < n` via `scaleConvex C (y i)`.
+  have h2 : fle (fsumRange n (fun i => fsumRange m (fun j => C.phi (fmul (y i) (a j)))))
+                (fsumRange n (fun i => fsumRange m (fun j => C.phi (fmul (y i) (b j))))) := by
+    apply fsumRange_le
+    intro i hi
+    exact thm_karamata_convex (scaleConvex C (y i) (hy_nn i hi)) m a b ha_nn hb_nn ha_anti hpart_ab heq_ab
+  exact fle_trans h1 h2
+
+/-- Multi-copy Kronecker spectrum functional `∑_{i_1, …, i_M} φ(x_1(i_1) · … · x_M(i_M))`. -/
+@[expose] public def kronSum : List (Nat × (Nat → F)) → (F → F) → F
+  | [], phi => phi fone
+  | (n, x) :: rest, phi => fsumRange n (fun i => kronSum rest (fun u => phi (fmul (x i) u)))
+
+public theorem kronSum_mono (L : List (Nat × (Nat → F))) (g h : F → F)
+    (hL_nn : ∀ p ∈ L, ∀ i, i < p.1 → fle fzero (p.2 i))
+    (hgh : ∀ u, fle fzero u → fle (g u) (h u)) :
+    fle (kronSum L g) (kronSum L h) := by
+  induction L generalizing g h with
+  | nil => exact hgh fone LinOrdField.zero_lt_one.1
+  | cons hd tl ih =>
+    simp only [kronSum]
+    apply fsumRange_le
+    intro i hi
+    have hhd_nn : fle fzero (hd.2 i) := hL_nn hd (List.mem_cons_self ..) i hi
+    have htl_nn : ∀ p ∈ tl, ∀ j, j < p.1 → fle fzero (p.2 j) :=
+      fun p hp => hL_nn p (List.mem_cons_of_mem hd hp)
+    exact ih (fun u => g (fmul (hd.2 i) u)) (fun u => h (fmul (hd.2 i) u)) htl_nn
+      (fun u hu => hgh (fmul (hd.2 i) u) (fmul_nonneg (hd.2 i) u hhd_nn hu))
+
+public theorem kronSum_fsumRange_swap (L : List (Nat × (Nat → F))) (n : Nat) (g : Nat → F → F) :
+    fsumRange n (fun i => kronSum L (fun u => g i u)) =
+      kronSum L (fun u => fsumRange n (fun i => g i u)) := by
+  induction L generalizing g with
+  | nil => rfl
+  | cons hd tl ih =>
+    simp only [kronSum]
+    rw [fsumRange_swap n hd.1]
+    apply fsumRange_congr
+    intro j _
+    exact ih (fun i u => g i (fmul (hd.2 j) u))
+
+/-- Valid majorization pair `(n, x, y)` representing a single bipartite factor with `x ≺ y`. -/
+public structure MajPair (F : Type) [LinOrdField F] where
+  len : Nat
+  x : Nat → F
+  y : Nat → F
+  x_nn : ∀ i, i < len → fle fzero (x i)
+  y_nn : ∀ i, i < len → fle fzero (y i)
+  x_anti : ∀ i, i + 1 < len → fle (x (i + 1)) (x i)
+  part_le : ∀ k, k ≤ len → fle (fsumRange k x) (fsumRange k y)
+  tot_eq : fsumRange len x = fsumRange len y
+
+/-- **THEOREM (Arbitrary `M`-Copy Parallel Rank-2 Karamata Majorization, v2.0):**
+    For EVERY `M ≥ 0` parallel bipartite copies `(n_r, x_r, y_r)` satisfying `x_r ≺ y_r`
+    (in particular, `M` copies of arbitrary rank-2 two-qubit states `⨂_{r=1}^M |ψ_{θ_r}⟩`
+    under arbitrary per-pair local unitaries `⨂_{r=1}^M (U_{A,r} ⊗ U_{B,r})`) and EVERY
+    convex functional `φ` (including `powerConvex α` for EVERY integer Rényi order `α ≥ 2`,
+    and all non-multiplicative convex/hinge functionals determining the full `16^M`-point
+    Lorenz curve), the `M`-copy product spectrum is majorized by the `M`-copy CB spectrum! -/
+public theorem thm_multi_copy_kronecker_karamata (C : ConvexWithSubgrad F) (pairs : List (MajPair F)) :
+    fle (kronSum (pairs.map fun p => (p.len, p.x)) C.phi)
+        (kronSum (pairs.map fun p => (p.len, p.y)) C.phi) := by
+  induction pairs generalizing C with
+  | nil => exact fle_refl (C.phi fone)
+  | cons p rest ih =>
+    simp only [List.map_cons, kronSum]
+    -- Step 1: apply IH inside the outer sum over `i < p.len` using `scaleConvex C (p.x i)`.
+    have hstep1 :
+        fle (fsumRange p.len (fun i => kronSum (rest.map fun q => (q.len, q.x)) (fun u => C.phi (fmul (p.x i) u))))
+            (fsumRange p.len (fun i => kronSum (rest.map fun q => (q.len, q.y)) (fun u => C.phi (fmul (p.x i) u)))) := by
+      apply fsumRange_le
+      intro i hi
+      exact ih (scaleConvex C (p.x i) (p.x_nn i hi))
+    -- Step 2: swap outer sum inside `kronSum (rest.y)` and apply Karamata to `p.x ≺ p.y`.
+    have hstep2 :
+        fle (fsumRange p.len (fun i => kronSum (rest.map fun q => (q.len, q.y)) (fun u => C.phi (fmul (p.x i) u))))
+            (fsumRange p.len (fun i => kronSum (rest.map fun q => (q.len, q.y)) (fun u => C.phi (fmul (p.y i) u)))) := by
+      rw [kronSum_fsumRange_swap, kronSum_fsumRange_swap]
+      apply kronSum_mono
+      · intro pr hpr j hj
+        rw [List.mem_map] at hpr
+        obtain ⟨q, _, rfl⟩ := hpr
+        exact q.y_nn j hj
+      · intro u hu
+        have hku := thm_karamata_convex (scaleConvex C u hu) p.len p.x p.y p.x_nn p.y_nn p.x_anti p.part_le p.tot_eq
+        have hL : fsumRange p.len (fun i => C.phi (fmul (p.x i) u)) =
+            fsumRange p.len (fun i => (scaleConvex C u hu).phi (p.x i)) :=
+          fsumRange_congr p.len _ _ (fun i _ => by simp only [scaleConvex]; rw [fmul_comm])
+        have hR : fsumRange p.len (fun i => C.phi (fmul (p.y i) u)) =
+            fsumRange p.len (fun i => (scaleConvex C u hu).phi (p.y i)) :=
+          fsumRange_congr p.len _ _ (fun i _ => by simp only [scaleConvex]; rw [fmul_comm])
+        rw [hL, hR]; exact hku
+    exact fle_trans hstep1 hstep2
+
 end FieldLemmas
 end NonlocalMagic.Pillar3

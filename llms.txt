@@ -1,14 +1,14 @@
 # nonlocal-magic-spectral-frontier
 
-> Machine-checked (zero-Mathlib Lean 4.35.0, 6 independent kernels) and nine-engine differentially verified results on nonlocal stabilizer Renyi entropy (arXiv:2609.13106v2) and two-qudit maximal magic frontiers (arXiv:2607.07197v1).
+> Machine-checked (zero-Mathlib Lean 4.35.0, 53 audited declarations across 6 independent kernels) and nine-engine differentially verified results on nonlocal stabilizer Renyi entropy (arXiv:2609.13106v2) and two-qudit maximal magic frontiers (arXiv:2607.07197v1).
 
-Version: v1.1.0
+Version: v2.0.0
 Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648), Independent Researcher, Spokane, WA, USA
 License: Apache-2.0 (code) / CC-BY-4.0 (manuscript, docs, data) / MIT (vendored third_party)
 Repository: https://github.com/0thernes/nonlocal-magic-spectral-frontier
 
 ## Core Files
-- [README.md](README.md): Overview, verified results table, verbatim `#print axioms` proof block, quickstart, and limitations.
+- [README.md](README.md): Overview, verified v2.0.0 four-pillar results table, verbatim 53-theorem `#print axioms` proof block, quickstart, and limitations.
 - [AGENTS.md](AGENTS.md): Canonical instructions for AI coding agents and Build Standard v1.2.0 rules.
 - [CLAIMS.md](CLAIMS.md): Numbered claims ledger with epistemic tags, falsification conditions, and exact verification receipts.
 - [LIMITATIONS.md](LIMITATIONS.md): Honest verification boundaries, open problems, and real-vs-metaphor scope.
@@ -16,7 +16,7 @@ Repository: https://github.com/0thernes/nonlocal-magic-spectral-frontier
 - [REPLICATION.md](REPLICATION.md): Step-by-step clean-clone replication protocol.
 - [reference/naive_oracle.py](reference/naive_oracle.py): Literal brute-force reference oracle for differential verification (`B12`).
 - [lean/formalization.yaml](lean/formalization.yaml): Palomar-compliant formalization metadata and axiom manifest.
-- [paper/main.tex](paper/main.tex): Publication-grade AMS-LaTeX white paper.
-- [docs/statement-fidelity.md](docs/statement-fidelity.md): Line-by-line mapping between Lean statements, paper theorems, and source arXiv definitions.
+- [paper/main.tex](paper/main.tex): Publication-grade AMS-LaTeX white paper (v2.0.0).
+- [docs/statement-fidelity.md](docs/statement-fidelity.md): Line-by-line mapping between all 53 Lean declarations, paper theorems, and source arXiv definitions.
 - [docs/literature-search.md](docs/literature-search.md): Dated literature & prior-art novelty audit log.
 - [docs/reviews/ten_pass_review.md](docs/reviews/ten_pass_review.md): Complete 10-pass self-review and Aaronson's 8 Signs check.

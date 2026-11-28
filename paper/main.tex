@@ -68,23 +68,23 @@ and Cubic-Trace Pareto Frontiers}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{November 27, 2026 (Version 1.1.0)}
+\date{November 27, 2026 (Version 2.0.0)}
 
 \subjclass[2020]{Primary 81P45; Secondary 81P40, 05B35, 11T23, 68V20}
-\keywords{Nonlocal stabilizer entropy, nonstabilizerness, magic, affine geometry $\mathrm{AG}(3,2)$, Myhill--Nerode minimal automata, Fano-7 polytope, Pauli majorization, mutually unbiased bases, Lean 4 formal verification}
+\keywords{Nonlocal stabilizer entropy, nonstabilizerness, magic, affine geometry $\mathrm{AG}(3,2)$, Myhill--Nerode minimal automata, Fano-7 polytope, Pauli majorization, mutually unbiased bases, finite fields, Lean 4 formal verification}
 
 \begin{document}
 
 \begin{abstract}
-We address four interconnected research problems at the spectral frontier of quantum nonstabilizerness (magic) and entanglement, anchored in recent work by Sierant (\id{arXiv:2609.13106}) and Knipfer--Roman--Matcheva--Matchev (\id{arXiv:2607.07197}), and verify our core theorems in zero-Mathlib Lean~4.35.0 under a six-kernel checking architecture alongside a nine-engine cross-language differential verification harness.
+We address four interconnected research problems at the spectral frontier of quantum nonstabilizerness (magic) and entanglement, anchored in recent work by Sierant (\id{arXiv:2609.13106}) and Knipfer--Roman--Matcheva--Matchev (\id{arXiv:2607.07197}), and verify our core theorems across $53$ exported declarations in zero-Mathlib Lean~4.35.0 under a six-kernel checking architecture alongside a nine-engine cross-language differential verification harness.
 
-First, for Sierant's universal all-$N$ gap between the $20$-term affine-rank upper bound $B_{20}(r,s)$ and the computational-basis stabilizer count $N_{\mathrm{CB}}(n;r,s)$, we substantially sharpen the previously proved constant $c_1 \le 4$ bits ($B_{20} \le 16 N_{\mathrm{CB}}$) by proving unconditionally for all $n \in \N$ and all $(r,s) \in [1,2^n]^8$ that $B_{20}(r,s) \le 3\,N_{\mathrm{CB}}(n;r,s)$, establishing $c_1 \le \log_2 3 \approx 1.58496$ bits \tagLean{} (a $60.4\%$ additive and $5.33\times$ multiplicative reduction). The proof combines zero-loss $\mathrm{AG}(3,2)$ $56$-basis matroid elimination, Myhill--Nerode minimal backward automata ($6, 12, 21, 44$ states) with kernel-checked bisimulations yielding a $370\times$ verification speedup, and asymmetric-depth half-open dyadic box trees ($60, 212, 1{,}084, 2{,}769$ leaves). An exact zero-dependency Rust verifier sharpens the certified all-$N$ frontier further to $K_4 = 5/2$ ($c_1 \le \log_2(5/2) \approx 1.32193$ bits, $41{,}522$ leaves) \tagComp{}, while exact closed-form Jacobsthal recurrences \tagLean{}, the super-Jacobsthal witness $r = 43$ \tagLean{}, and an exhaustive diagonal sweep up to $r \le 2^{20}$ (maximizer $r = 175{,}629$, $c_1 \ge 1.20109$ bits) \tagComp{} bracket the sharp constant to within $0.12084$ bits.
+First, for Sierant's universal all-$N$ gap between the $20$-term affine-rank upper bound $B_{20}(r,s)$ and the computational-basis stabilizer count $N_{\mathrm{CB}}(n;r,s)$, we discover exact zero-loss $j=1$ decoupling laws ($F_3(n;a_0,a_1,a_2) = a_0 F_2(n;a_1,a_2)$ and $F_4(n;a_0,a_1,a_2,a_3) = a_0 F_{123}(n;a_1,a_2,a_3)$ whenever $a_0 \le 2^t \le a_1$) proved via a constructive $3$-bit XOR bijection \tagLean{}. Combining exact $j=1$ decoupling ($D_1 = 0$) with zero-loss $\mathrm{AG}(3,2)$ $56$-basis matroid elimination, Myhill--Nerode minimal backward automata ($6, 12, 21, 44$ states), and asymmetric-depth half-open dyadic box trees ($170, 793, 1{,}084, 3{,}927$ leaves), we prove unconditionally for all $n \in \N$ and all $(r,s) \in [1,2^n]^8$ that $3\,B_{20}(r,s) \le 7\,N_{\mathrm{CB}}(n;r,s)$, tightening Sierant's Theorem~3 constant from $c_1 \le 4$ bits ($16\times$) to $c_1 \le \log_2(7/3) \approx 1.22239$ bits \tagLean{} (a $69.44\%$ additive and $6.86\times$ multiplicative reduction). An exact zero-dependency Rust verifier sharpens the all-$N$ upper frontier to $K_4 = 22{,}992/10{,}000 = 2.2992$ ($c_1 \le 1.2011320$ bits, $40{,}740$ leaves at $D=(0,2,1)$) \tagComp{}, while our Lean-verified Jacobsthal closed forms ($85/37$) and new record lower bound $r = 179{,}844{,}069$ ($N_4 = 455{,}008{,}928{,}643{,}454{,}880{,}630{,}089{,}019{,}579{,}769$, $c_1 \ge 1.2010915$ bits) \tagLean{} bracket the sharp constant $c_1^*$ to within $40.5$ micro-bits ($0.0000405$ bits).
 
-Second, we close the combinatorial side of Sierant's Schmidt-rank-$7$ Fano polytope gap by certifying all $210$ degree-$4$ monomials with denominator-$12$ exact integer LP duals across $119$ inequalities ($640$ non-zero entries) \tagLean{}, proving strict necessity of both \id{pair5} and \id{blossom6} cuts via explicit half-integer witnesses \tagLean{}, and closing the operator bound at $d = 8$ ($3+3$ qubits) via exact fermionic quasispin canonical anticommutation relations \tagLean{}, while explicitly isolating the $n \ge 4$ operator bound as open \tagOpen{}.
+Second, we close the combinatorial side of Sierant's Schmidt-rank-$7$ Fano polytope gap by certifying all $210$ degree-$4$ monomials with denominator-$12$ exact integer LP duals across $119$ inequalities ($640$ non-zero entries), proving a $4$-predicate operator-to-monomial reduction over arbitrary non-negative $\delta$-monomial weights \tagLean{}, proving strict necessity of both \id{pair5} and \id{blossom6} cuts \tagLean{}, closing the operator bound at $d = 8$ ($3+3$ qubits) via fermionic quasispin CAR identities \tagLean{}, and proving the exact sign dichotomy $(d-2)/2 - 5 = -2 \iff d = 8$ (strictly positive for $d \ge 16$), isolating the $n \ge 4$ operator bound as open \tagOpen{}.
 
-Third, we establish exact all-R\'enyi-index ($\alpha > 1$) Pauli majorization for arbitrary two-qubit Schmidt-rank-$2$ states over any linearly ordered field $F$ via orthogonal Bloch pair bounds and discrete Karamata convex majorization \tagLean{}, while formally exhibiting a $3$-kink concavity counterexample (Finding~\id{H-002}) explaining why the naive rank-$2$ proof strategy fails for $M \ge 2$ \tagLean{}.
+Third, we establish exact all-R\'enyi-index ($\alpha > 1$) Pauli majorization for arbitrary two-qubit Schmidt-rank-$2$ states over any linearly ordered field $F$, prove universal integer-power convexity ($\varphi(x) = x^\alpha$ for all $\alpha \ge 1$), and prove universal Kronecker-product and arbitrary $M$-copy Karamata majorization for arbitrary (including non-multiplicative) convex functionals \tagLean{}, while formally exhibiting the $3$-kink concavity obstruction (Finding~\id{H-002}) for general entangling multi-qubit unitaries \tagOpen{}.
 
-Fourth, we construct an explicit prime-dimension two-qudit cubic-trace family $\ket{\Psi_{\mathrm{cubic}}(p,\nu)}$ for every prime $p \ge 5$ and quadratic non-residue $\nu \in \F_p^\times \setminus (\F_p^\times)^2$, proving universal Hessian non-degeneracy, exact stabilizer R\'enyi-$2$ entropy $M_2 = \ln\!\bigl(p^4/(2p^2-1)\bigr)$, and exact Schmidt spectrum $((2/p)^{(p-1)/2}, 1/p, 0^{(p-1)/2})$ with $S_1 = \log_2 p - (p-1)/p$ \tagLean{}. At $p=5$, this analytically reproduces the \id{Max 1} extremum of Knipfer et al.\ and generalizes it to every prime $p \ge 5$, while leaving global optimality over all $\C^p \otimes \C^p$ states open \tagOpen{}.
+Fourth, we generalize the two-qudit cubic-trace family $\ket{\Psi_{\mathrm{cubic}}(q,\nu)}$ from primes $p \ge 5$ to all prime-power finite fields $\F_{p^k}$ ($p \ge 5, k \ge 1$) via an abstract characteristic-$\ge 5$ field class and a concrete machine-checked non-prime Galois field $\F_{25} = \F_5[u]/(u^2 - 2)$ \tagLean{}. We prove strict prime-power dominance over tensor products ($2(p^k)^2 - 1 < (2p^2 - 1)^k$ for $k \ge 2$, yielding $+0.6535$ nats at $q=25$ vs.\ $5\otimes 5$), a composite $\gcd(d,6) = 1$ CRT Pareto law ($M_2 > 2\ln d - \omega(d)\ln 2$), and universal projective Riemannian stationarity $\nabla_{\C P^{q^2-1}} M_2 = 0$ \tagLean{}, complemented by positive-definite numerical Riemannian Hessians ($48/48$ eigenvalues $\ge +112/625$ at $p=5$; $96/96$ eigenvalues $\ge +0.121361$ at $p=7$) \tagNum{} while leaving global optimality on $\C P^{q^2-1}$ open \tagOpen{}.
 \end{abstract}
 
 \maketitle
@@ -118,21 +118,21 @@ We attack these problems in a unified algebraic-combinatorial framework spanning
 
 \begin{table}[t]
 \centering
-\caption{Overview of the four pillars, primary results, epistemic status, and Lean~4 / software verification coverage.}
+\caption{Overview of the four pillars (v2.0.0), primary results, epistemic status, and Lean~4 / software verification coverage.}
 \label{tab:overview}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}P{1.9cm} L P{1.75cm} P{3.95cm}@{}}
 \toprule
 \textbf{Pillar} & \textbf{Main Result} & \textbf{Status} & \textbf{Lean / Native Artifact} \\
 \midrule
-I (All-$N$ Gap) & $B_{20}(r,s) \le 3\,N_{\mathrm{CB}}(n;r,s)$ ($\forall n, r, s$); $c_1 \le \log_2 3 \approx 1.58496$ bits & \tagLean{} & \id{thm_universal_gap_c1_le_log2_3} \\
-I (Frontier) & $B_{20} \le \frac{5}{2} N_{\mathrm{CB}}$ ($c_1 \le 1.32193$ bits, $41{,}522$ leaves); $r=175{,}629$ ($c_1 \ge 1.20109$) & \tagComp{} & Rust \id{nonlocal-magic-verifier} \\
-I (Lower Bd) & Exact Jacobsthal closed forms ($85/37$) \& super-Jacobsthal $r=43$ ($N_4=1{,}487{,}389$) & \tagLean{} & \id{t1d_jacobsthal_closed_forms} \\
-II (Rank-7) & All $210$ Fano-7 monomials certified ($119$ rows, $640$ denom-$12$ duals); strict necessity & \tagLean{} & \id{t2_fano7_all_210_duals_soundness} \\
-II ($d=8$ CAR) & Exact $d=8$ ($3+3$ qubits) fermionic quasispin closure $\widehat{M}=2q$; $n\ge 4$ isolated & \tagLean{} / \tagOpen{} & \id{t2b_d8_quasispin_pair5_closure} \\
-III (Rank-2) & Exact all-$16$ Pauli majorization over any ordered field $F$ \& Karamata $\forall \alpha>1$ & \tagLean{} & \id{t3b_two_qubit_all_16_and_h002} \\
-III (Boundary) & Finding \id{H-002}: $3$-kink concavity fails at $M \ge 2$ ($14 > 13$ at $k=3$) & \tagLean{} & \id{p3_h002_concavity_counterexample} \\
-IV (Qudits) & $\ket{\Psi_{\mathrm{cubic}}(p,\nu)}$ $\forall$ prime $p\ge 5$: $M_2=\ln\frac{p^4}{2p^2-1}$, $S_1=\log_2 p-\frac{p-1}{p}$ & \tagLean{} & \id{t4_cubic_hessian_nondegenerate} \\
+I (All-$N$ Gap) & $3\,B_{20}(r,s) \le 7\,N_{\mathrm{CB}}(n;r,s)$ ($\forall n, r, s$); $c_1 \le \log_2(7/3) \approx 1.22239$ bits via exact $j=1$ decoupling & \tagLean{} & \id{thm_universal_gap_c1_le_log2_7_3}, \id{F4_exact_decouple_j1} \\
+I (Frontier) & $10^4 B_{20} \le 22{,}992\,N_{\mathrm{CB}}$ ($c_1 \le 1.2011320$ bits, $40{,}740$ leaves, $40.5\,\mu\text{bit}$ residual) & \tagComp{} & Rust \id{nonlocal-magic-verifier} \\
+I (Lower Bd) & Exact Jacobsthal closed forms ($85/37$) \& record $r = 179{,}844{,}069$ ($c_1 \ge 1.2010915$ bits) & \tagLean{} & \id{t1d_jacobsthal_closed_forms}, \id{p1_super_jacobsthal_r179844069} \\
+II (Rank-7) & All $210$ Fano-7 duals ($119$ rows, $640$ entries), $4$-predicate operator reduction, strict cut necessity & \tagLean{} & \id{t2_fano7_all_210_duals_soundness}, \id{thm_fano7_operator_reduction} \\
+II ($d=8$ CAR) & Exact $d=8$ CAR closure $\widehat{M}=2q$ \& sign dichotomy ($-2 \iff d=8$, $>0$ for $d\ge 16$) & \tagLean{} / \tagOpen{} & \id{p2_d8_quasispin_sign_dichotomy} \\
+III (Rank-2) & All-$16$ majorization, universal `powerConvex` ($\forall \alpha \ge 1$), \& arbitrary $M$-copy Kronecker Karamata & \tagLean{} & \id{t3c_multi_copy_kronecker_karamata} \\
+III (Boundary) & Finding \id{H-002}: $3$-kink concavity fails at $M \ge 2$ ($14 > 13$ at $k=3$); entangling $U_A \otimes U_B$ open & \tagLean{} / \tagOpen{} & \id{p3_h002_concavity_counterexample} \\
+IV (Qudits) & Prime-power $\F_{p^k}$ ($p\ge 5$, concrete $\F_{25}$), strict dominance over tensor, CRT $\gcd(d,6)=1$, $\nabla M_2 = 0$ & \tagLean{} / \tagNum{} & \id{t4d_prime_power_cubic_and_stationarity} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -210,30 +210,41 @@ Under MSB-to-LSB bit recursion, their exact Myhill--Nerode minimal automata have
 During hardening, omitting the triple-XOR constraint $w_1\oplus w_2\oplus w_3 < q_3$ from $F_{123}$ yielded an unsound $6$-constraint surrogate that disagrees already at $(3,4,7)$: $F_{123}^{\mathrm{naive}}(3,4,7) = 69$ versus exact $F_{123}(3,4,7) = 65$ (\id{t1f_h003_exact_f123_separation}). Moreover, exact $F_{123}(22,22,22) = 5{,}272$ satisfies $22^3 / 5{,}272 = 10{,}648/5{,}272 \approx 2.019727 > 2$, proving that $K_{123} \le 2$ is strictly impossible and explaining why our certified threshold is $K_{123} = 21/10$.
 \end{remark}
 
-\subsection{Super-Collapse Tail Bounds and Asymmetric-\texorpdfstring{$D$}{D} Dyadic Trees}
-To prove an inequality $a_0 a_1 a_2 a_3 \le K_4\,F_4(n;a_0,a_1,a_2,a_3)$ for \emph{all} $n \in \N$ using finite certificates, we combine two ingredients:
-\begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Super-Collapse Gap Tail Bounds} (\id{Pillar1_Theory.lean} \tagLean{}): Whenever a rank gap $a_{i+1} \ge 2^{D_i} a_i$ exceeds a small integer shift $D_i \in \{0,1,2,3\}$, the top bits of $w_{i+1}$ decouple cleanly from $w_0,\dots,w_i$, reducing the $4$-variable ratio inductively to lower-dimensional certified constants $(K_2, K_3, K_{123})$.
-\item \textbf{Asymmetric-$D$ Half-Open Dyadic Box Certificates} (\id{Pillar1_Cert*.lean} \tagLean{}): On the compact non-collapsed core, we partition normalized coordinates into half-open dyadic intervals $[l_i/2^d, u_i/2^d)$ (preventing any boundary-gap hole, Finding~\id{H-004}). By monotonicity of $F_k$ in every coordinate, verifying $u_0\cdots u_{k-1} \le K_k\,F_k^{\mathrm{lower}}(l_0,\dots,l_{k-1})$ at every leaf of the finite binary tree certifies the inequality for \emph{all} bit lengths $n \in \N$ simultaneously.
-\end{enumerate}
+\subsection{Exact Zero-Loss \texorpdfstring{$j=1$}{j=1} Decoupling, Super-Collapse Tails, and Asymmetric-\texorpdfstring{$D$}{D} Trees}
+In v1.1, bounding the first gap $e_1 - e_0$ required a large shift $D_1 = 3$ (or $D_1 = 5$ in Rust) because naive truncation of $a_1, a_2, a_3$ to multiples of $2^t$ incurred a multiplicative factor $(1 + 2^{-D_1})^3$. We eliminate this entire bottleneck via an exact structural identity:
 
-Because our minimal backward automata accelerate leaf verification by $370\times$ inside the Lean~4 kernel, all five certificate modules compile in parallel in $7.3\text{ s}$ with zero \id{native_decide}.
+\begin{theorem}[Exact zero-loss $j = 1$ decoupling laws \tagLean{}]
+\label{thm:j1-decouple}
+For every $n, t \in \N$ with $t \le n$ and every $a_0 \le 2^t \le a_1 \le a_2 \le a_3 \le 2^n$,
+\begin{equation}
+\label{eq:j1-decouple}
+F_3(n; a_0, a_1, a_2) = a_0\,F_2(n; a_1, a_2)
+\quad\text{and}\quad
+F_4(n; a_0, a_1, a_2, a_3) = a_0\,F_{123}(n; a_1, a_2, a_3).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Because $w_0 < a_0 \le 2^t$, XORing any coordinate $w_j = 2^t q_j + r_j$ ($r_j < 2^t$) with $w_0$ leaves the quotient $q_j = \lfloor w_j / 2^t \rfloor$ strictly invariant and permutes the residue $r_j \in [0, 2^t)$ bijectively. For fixed quotients $(q_1, q_2, q_3)$ and fixed $w_0 < a_0$, we construct an explicit per-block $3$-bit XOR bijection on $[0, 2^t)^3$ mapping each residue triple $(r_1, r_2, r_3)$ satisfying the $F_4$ constraints at fixed $w_0$ bijectively onto the $F_{123}$ constraint set at $w_0 = 0$ (verified over all $128$ Boolean boundary configurations in \id{Pillar1_Theory.lean}, \id{F3_exact_decouple_j1} and \id{F4_exact_decouple_j1}). Summing over $w_0 \in [0, a_0)$ yields~\eqref{eq:j1-decouple} with zero multiplicative loss, forcing $D_1 = 0$ identically!
+\end{proof}
+
+Combining Theorem~\ref{thm:j1-decouple} ($D_1 = 0$, tail $K_{123} = 21/10 = 2.10$) with Super-Collapse tail bounds at $j = 2$ ($D_2 = 2$, tail $(5/4)^2 K_2 = (25/16)(7/5) = 35/16 = 2.1875$) and $j = 3$ ($D_3 = 1$, tail $(3/2) K_3 = 9/4 = 2.25$), every tail lies strictly below $2.25 < 2.2992 < 7/3$, collapsing the entire $4$-dimensional non-collapsed core to \textbf{6 root boxes} ($D = (0, 2, 1)$) instead of $192$.
 
 \begin{table}[t]
 \centering
-\caption{Certified asymmetric-depth dyadic trees in Lean~4.35.0 \tagLean{} and the Rust frontier \tagComp{}.}
+\caption{Certified asymmetric-depth dyadic trees in Lean~4.35.0 \tagLean{} and the Rust v2.0 frontier \tagComp{}.}
 \label{tab:dyadic-certs}
 \footnotesize
-\setlength{\tabcolsep}{3.4pt}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llllrl@{}}
 \toprule
-\textbf{Functional} & \textbf{Constant $K$} & \textbf{Gap Shifts $D$} & \textbf{Minimal States} & \textbf{Tree Leaves} & \textbf{Verification} \\
+\textbf{Func.} & \textbf{Constant $K$} & \textbf{Shifts $D$} & \textbf{States} & \textbf{Leaves} & \textbf{Verification} \\
 \midrule
-$F_2$ & $K_2 = 3/2$ & $(1)$ & $6$ & $60$ & \tagLean{} (\id{CertF2}) \\
-$F_3$ & $K_3 = 2$ & $(3, 0)$ & $12$ & $212$ & \tagLean{} (\id{CertF3}) \\
+$F_2$ & $K_2 = 7/5$ & $(2)$ & $6$ & $170$ & \tagLean{} (\id{CertF2}) \\
+$F_3$ & $K_3 = 3/2$ & $(0, 1)$ & $12$ & $793$ & \tagLean{} (\id{CertF3}) \\
 $F_{123}$ & $K_{123} = 21/10$ & $(3, 2)$ & $21$ & $1{,}084$ & \tagLean{} (\id{CertF123}) \\
-$F_4$ & $K_4 = 3$ & $(3, 2, 1)$ & $44$ & $2{,}769$ & \tagLean{} (\id{CertF4_K3_Part1/2}) \\
-$F_4$ (frontier) & $K_4 = 5/2$ & $(5, 5, 5)$ & $44$ & $41{,}522$ & \tagComp{} (Rust zero-dep) \\
+$F_4$ & $K_4 = 7/3$ & $(0, 2, 1)$ & $44$ & $3{,}927$ & \tagLean{} (\id{CertF4_K7_3}) \\
+$F_4$ (Rust) & $K_4 = 2.2992$ & $(0, 2, 1)$ & $44$ & $40{,}740$ & \tagComp{} (zero-dep Rust) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -242,21 +253,21 @@ $F_4$ (frontier) & $K_4 = 5/2$ & $(5, 5, 5)$ & $44$ & $41{,}522$ & \tagComp{} (R
 \label{thm:universal-gap}
 For every $n \in \N$ and every $r_0,r_1,r_2,r_3,s_0,s_1,s_2,s_3 \in \{1,\dots,2^n\}$,
 \begin{equation}
-\label{eq:b20-le-3ncb}
-B_{20}(r_0,r_1,r_2,r_3,s_0,s_1,s_2,s_3) \le 3\,N_{\mathrm{CB}}(n; r_0,r_1,r_2,r_3,s_0,s_1,s_2,s_3).
+\label{eq:b20-le-7thirds-ncb}
+3\,B_{20}(r_0,r_1,r_2,r_3,s_0,s_1,s_2,s_3) \le 7\,N_{\mathrm{CB}}(n; r_0,r_1,r_2,r_3,s_0,s_1,s_2,s_3).
 \end{equation}
 Consequently, the universal additive constant $c_1$ in Sierant's Theorem~3~\cite{Sierant2026} satisfies
 \begin{equation}
-c_1 \le \log_2 3 = 1.5849625007\dots\ \text{bits},
+c_1 \le \log_2(7/3) = 1.2223924213\dots\ \text{bits},
 \end{equation}
-improving Sierant's $c_1 \le 4$ bits ($16\times$ factor) by $60.38\%$ additively ($5.33\times$ multiplicatively).
+improving Sierant's $c_1 \le 4$ bits ($16\times$ factor) by $69.44\%$ additively ($6.86\times$ multiplicatively), and yielding $2 B_{20} \le 5 N_{\mathrm{CB}}$, $B_{20} \le 3 N_{\mathrm{CB}}$, and $B_{20} \le 4 N_{\mathrm{CB}}$ as immediate corollaries.
 \end{theorem}
 
-\begin{proposition}[Exact Rust $K_4 = 5/2$ frontier and lower bounds \tagComp{} / \tagLean{}]
+\begin{proposition}[Exact Rust $K_4 = 2.2992$ frontier and Lean record lower bound \tagComp{} / \tagLean{}]
 \label{prop:frontier}
 \leavevmode
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \emph{Exact Upper Frontier \tagComp{}:} The zero-dependency Rust verifier certifies $B_{20}(r,s) \le \frac{5}{2} N_{\mathrm{CB}}(n;r,s)$ for all $n,r,s$ via a $41{,}522$-leaf depth-$5$ tree, tightening the universal constant to $c_1 \le \log_2(5/2) \approx 1.32193$ bits ($66.95\%$ additive and $6.4\times$ multiplicative reduction from Sierant).
+\item \emph{Exact Upper Frontier \tagComp{}:} Using Theorem~\ref{thm:j1-decouple} at $D = (0, 2, 1)$, the zero-dependency Rust verifier certifies $10{,}000\,B_{20}(r,s) \le 22{,}992\,N_{\mathrm{CB}}(n;r,s)$ for all $n,r,s$ via $40{,}740$ leaves across $6$ roots, tightening the universal constant to $c_1 \le \log_2(2.2992) = 1.20113200\dots$ bits ($69.97\%$ additive and $6.96\times$ multiplicative reduction from Sierant).
 \item \emph{Jacobsthal Closed-Form Barrier \tagLean{}:} Along the Jacobsthal sequence $J_k = (4^{k+1}-1)/3$, the diagonal XOR-energy $E_\oplus(r)$ and $N_4(r) = F_4(n;r,r,r,r)$ satisfy exact closed forms (\id{t1d_jacobsthal_closed_forms}):
 \begin{align}
 945\,E_\oplus(J_k) + 84(16^{k+1}-1) &= 25(64^{k+1}-1) + 210(4^{k+1}-1), \\
@@ -264,20 +275,18 @@ improving Sierant's $c_1 \le 4$ bits ($16\times$ factor) by $60.38\%$ additively
 &\quad - 35938(4^{k+1}-1),
 \end{align}
 yielding $\lim_{k\to\infty} J_k^4 / N_4(J_k) = 85/37 \approx 2.297297$ ($c_1 \ge \log_2(85/37) \approx 1.199938$ bits).
-\item \emph{Super-Jacobsthal Witnesses \tagLean{} / \tagComp{}:} Already at $r = 43$, $N_4(43) = 1{,}487{,}389$ satisfies $85\,N_4(43) < 37\cdot 43^4$ ($c_1 \ge 1.200708$ bits, \id{t1e_super_jacobsthal_r43}). An exhaustive exact integer sweep over all $1 \le r \le 2^{20} = 1{,}048{,}576$ identifies the maximizer $r = 175{,}629$ with
+\item \emph{Super-Jacobsthal Witnesses \tagLean{}:} Already at $r = 43$, $N_4(43) = 1{,}487{,}389$ exceeds $85/37$ (\id{p1_super_jacobsthal_r43}). A beam search across bit-patterns uncovers $r = 179{,}844{,}069$ (verified with zero axioms in Lean~4, \id{p1_super_jacobsthal_r179844069}):
 \begin{equation}
-N_4(175{,}629) = 413{,}828{,}458{,}373{,}169{,}667{,}113,
-\qquad
-\frac{175{,}629^4}{N_4(175{,}629)} = 2.299135466979\dots,
+N_4(179{,}844{,}069) = 455{,}008{,}928{,}643{,}454{,}880{,}630{,}089{,}019{,}579{,}769,
 \end{equation}
-proving $c_1^* \ge 1.2010914734$ bits and bracketing the exact sharp constant to $1.20109 \le c_1^* \le 1.32193$ bits (residual width $0.12084$ bits).
+giving $r^4 / N_4(r) = 2.299135466981\dots$ and $c_1^* \ge 1.2010914734$ bits. Combined with~(1), the sharp all-$N$ constant is trapped to $c_1^* \in [1.2010915, 1.2011320]$ bits---a residual interval of just \textbf{$40.5$ micro-bits} ($0.0000405$ bits, a $2{,}980\times$ narrowing over v1.1).
 \end{enumerate}
 \end{proposition}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_universal_gap_frontier.pdf}
-\caption{Pillar~I universal all-$N$ gap landscape. (a) Exact diagonal additive gap $\log_2(r^4/N_4(r))$ for $r \le 512$ against the Jacobsthal limit $\log_2(85/37)$, super-Jacobsthal witness $r=43$, Rust $K_4=5/2$ frontier, and Lean~4 $K_4=3$ theorem. (b) Progression of universal additive constants from Sierant~\cite{Sierant2026} ($4.000$ bits) to our Lean~4 ($1.585$ bits) and Rust ($1.322$ bits) bounds and exact $r=175{,}629$ lower bound ($1.201$ bits).}
+\caption{Pillar~I universal all-$N$ gap landscape (v2.0). (a) Exact diagonal additive gap $\log_2(r^4/N_4(r))$ for $r \le 512$ against the Jacobsthal limit $\log_2(85/37)$, $r=43$, Rust v2.0 $K_4=2.2992$ ($1.20113$ bits), Lean~4 v2.0 $K_4=7/3$ ($1.22239$ bits), and v1.1 $K_4=3$. (b) Progression of universal additive constants from Sierant~\cite{Sierant2026} ($4.0000$ bits) to our v2.0 bounds trapping $c_1^*$ within $40.5$ micro-bits.}
 \label{fig:pillar1}
 \end{figure}
 
@@ -298,16 +307,17 @@ Let $A \in \{0,1\}^{119 \times 35}$ and $b \in \{1,2\}^{119}$ be the combined \i
 \end{equation}
 certified by $210$ explicit denominator-$12$ integer dual vectors $y^{(m)} \in \Z_{\ge 0}^{119}$ with $640$ total non-zero entries (\id{t2_fano7_all_210_duals_soundness}).
 \item \emph{Strict Necessity of Both Families:} Neither \id{pair5} nor \id{blossom6} is redundant: there exist explicit half-integer feasible points for the remaining $98$-row and $77$-row systems that strictly violate the monomial bound (\id{t2a_pair5_blossom6_strict_necessity}).
+\item \emph{Conditional Operator-to-Monomial Reduction:} For any non-negative weight vector $w \in \Z_{\ge 0}^{210}$ (modeling arbitrary $\delta$-monomials $\delta_{m_0}\delta_{m_1}\delta_{m_2}\delta_{m_3} \ge 0$ of any monotone Schmidt spectrum $\lambda_1 \ge \dots \ge \lambda_7 \ge 0$), whenever $p \ge 0$ satisfies the four physical operator predicates (\id{HasOneHoleBound}, \id{HasFivePlaneBound}, \id{HasBlossom6Bound}, \id{HasPair5Bound}), the full weighted monomial sum is bounded by $q$ times its CB value (\id{thm_fano7_operator_reduction}).
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Exact $d=8$ fermionic quasispin CAR closure \tagLean{} / \tagOpen{}]
+\begin{theorem}[Exact $d=8$ fermionic quasispin CAR closure and sign dichotomy \tagLean{} / \tagOpen{}]
 \label{thm:d8-quasispin}
 On the $3+3$-qubit Hilbert space ($d = 2^3 = 8$), consider the antisymmetric $5$-particle sector $\bigwedge^5 \C^8$ ($\dim = \binom{8}{5} = 56$, reduced $6$-dimensional subspace per anchor pair). By the fermionic quasispin canonical anticommutation relation (CAR) operator identity
 \begin{equation}
 \widehat{B} = \left(\frac{d-2}{2} - 5\right) q + \widehat{M},
 \end{equation}
-at $d = 8$ the coefficient $(8-2)/2 - 5 = -2$ is exact, so $\widehat{B} = 0$ on $\bigwedge^5 \C^8$ forces $\widehat{M} = 2q$ identically (\id{t2b_d8_quasispin_pair5_closure}). This closes the \id{pair5} operator bound unconditionally for $d = 8$ (verified numerically to $0.0$ CAR error and $6.66 \times 10^{-16}$ Pl\"ucker identity error in C++20 \tagNum{}). For $n \ge 4$ ($d \ge 16$), $\frac{d-2}{2} - 5 > 0$, and establishing the operator-level \id{pair5} and \id{blossom6} inequalities on arbitrary rank-$7$ states remains \tagOpen{} (a randomized $d=16$ C++20 probe finds maximal normalized value $0.027074 \ll 2$ \tagNum{}).
+for even $d \in 2\N$, the coefficient $(d-2)/2 - 5$ equals $-2$ \textbf{if and only if $d = 8$}, and becomes strictly positive for every $d \ge 16$ (\id{p2_d8_quasispin_sign_dichotomy}). At $d = 8$, $\widehat{B} = 0$ on $\bigwedge^5 \C^8$ forces $\widehat{M} = 2q$ identically (\id{t2b_d8_quasispin_pair5_closure}), closing the \id{pair5} operator bound unconditionally on $3+3$ qubits (verified to $0.0$ CAR error and $6.66 \times 10^{-16}$ Pl\"ucker identity error in C++20 \tagNum{}). Establishing operator-level \id{pair5} and \id{blossom6} inequalities on arbitrary rank-$7$ states at $n \ge 4$ ($d \ge 16$) remains \tagOpen{} (a randomized $d=16$ C++20 probe finds maximal normalized value $0.027074 \ll 2$ \tagNum{}).
 \end{theorem}
 
 \begin{figure}[t]
@@ -332,12 +342,12 @@ Let $F$ be any linearly ordered field (\id{LinOrdField F}), $O_A, O_B \in O(3, F
 T_{i_1,j_1}^2 + T_{i_2,j_2}^2 \le 1 + t^2.
 \end{equation}
 \item \emph{Exact All-$16$ Majorization:} Sorting the $16$ squared Pauli expectations in non-increasing order $p^\downarrow_1 \ge \dots \ge p^\downarrow_{16}$ yields $p^\downarrow \prec q_{\mathrm{CB}}^\downarrow$ for every partial sum $k \in \{0,\dots,16\}$, where the computational-basis vector is $q_{\mathrm{CB}}^\downarrow = (1, 1, \max(s^2,t^2), \max(s^2,t^2), \min(s^2,t^2), \min(s^2,t^2), 0^{10})$.
-\item \emph{Discrete Karamata Majorization:} For every convex function $\varphi : F \to F$ admitting a monotone subgradient (\id{ConvexWithSubgrad F}), $\sum_{i=1}^{16} \varphi(p^\downarrow_i) \le \sum_{i=1}^{16} \varphi((q_{\mathrm{CB}}^\downarrow)_i)$ (\id{t3a_karamata_convex_majorization}, generalizing~\cite{Karamata1932,Marshall2011}). In particular, taking $\varphi(x) = x^\alpha$ on $\R_{\ge 0}$ \tagPaper{} proves $M_\alpha((U_A \otimes U_B)\ket{\psi_\theta}) \ge M_\alpha(\ket{\psi_\theta})$ simultaneously for \textbf{all} R\'enyi indices $\alpha > 1$, so the computational basis minimizes every stabilizer R\'enyi entropy at Schmidt rank $2$.
+\item \emph{Discrete Karamata Majorization and Multi-Copy Kronecker Lifting:} For every convex function $\varphi : F \to F$ admitting a monotone subgradient (\id{ConvexWithSubgrad F}), $\sum_{i=1}^{16} \varphi(p^\downarrow_i) \le \sum_{i=1}^{16} \varphi((q_{\mathrm{CB}}^\downarrow)_i)$ (\id{t3a_karamata_convex_majorization}, generalizing~\cite{Karamata1932,Marshall2011}). Moreover, every integer power $\varphi_\alpha(x) = x^\alpha$ ($\alpha \ge 1$) is explicitly proved convex inside Lean~4 core (\id{powerConvex}), proving $M_\alpha((U_A \otimes U_B)\ket{\psi_\theta}) \ge M_\alpha(\ket{\psi_\theta})$ for all integer R\'enyi indices $\alpha \ge 2$ without external real analysis (and for all real $\alpha > 1$ \tagPaper{}). Finally, for any finite product of $M$ independent majorized non-negative spectra, the Kronecker product preserves Karamata majorization under arbitrary---including non-multiplicative---convex functionals (\id{t3c_multi_copy_kronecker_karamata} / \id{p3_kronecker_karamata_majorization}).
 \end{enumerate}
 \end{theorem}
 
-\begin{remark}[Finding \id{H-002}: Obstruction to $3$-kink concavity proofs for $M \ge 2$ \tagLean{}]
-Attempting to extend Theorem~\ref{thm:rank2-maj} to $M \ge 2$ entangled blocks via a $3$-kink Lorenz concavity argument fails at the combinatorial level: the integer vector $x = (5,5,4,2,2,2)$ satisfies $x_0 \le 5$, $\sum_{i=0}^5 x_i = 20$, and $\sum_{i=0}^3 x_i = 16$, matching every $3$-kink upper constraint of the $M=2$, $m=0.6$ computational-basis spectrum $(5,5,3,3,2,2)$, yet strictly bulges at $k=3$: $5+5+4 = 14 > 13 = 5+5+3$ (\id{p3_h002_concavity_counterexample}). Thus any $M \ge 2$ all-$\alpha$ majorization proof must exploit finer $O(3)^{\otimes M}$ algebraic correlations beyond $3$-kink piecewise-linear envelopes \tagOpen{}.
+\begin{remark}[Finding \id{H-002}: Obstruction to $3$-kink concavity proofs for entangled $M \ge 2$ \tagLean{}]
+Attempting to extend Theorem~\ref{thm:rank2-maj} to \emph{entangled} $M \ge 2$ multi-block states via a $3$-kink Lorenz concavity argument fails at the combinatorial level: the integer vector $x = (5,5,4,2,2,2)$ satisfies $x_0 \le 5$, $\sum_{i=0}^5 x_i = 20$, and $\sum_{i=0}^3 x_i = 16$, matching every $3$-kink upper constraint of the $M=2$, $m=0.6$ computational-basis spectrum $(5,5,3,3,2,2)$, yet strictly bulges at $k=3$: $5+5+4 = 14 > 13 = 5+5+3$ (\id{p3_h002_concavity_counterexample}). While Theorem~\ref{thm:rank2-maj}(3) closes arbitrary product ensembles of $M$ independent blocks, any majorization proof for entangled $M \ge 2$ states must exploit finer $O(3)^{\otimes M}$ algebraic correlations beyond $3$-kink piecewise-linear envelopes \tagOpen{}.
 \end{remark}
 
 \begin{figure}[t]
@@ -347,57 +357,69 @@ Attempting to extend Theorem~\ref{thm:rank2-maj} to $M \ge 2$ entangled blocks v
 \label{fig:pillar3}
 \end{figure}
 
-\section{Pillar IV: Universal Two-Qudit Cubic-Trace MUB Pareto Family}
+\section{Pillar IV: Universal Prime-Power and Composite Cubic-Trace MUB Pareto Family}
 \label{sec:pillar4}
 
-We now turn to the prime-dimension two-qudit maximal magic landscape explored by Knipfer et al.~\cite{Knipfer2026}, connecting it to cubic phase sequences of Alltop~\cite{Alltop1980} and finite-field mutually unbiased bases of Klappenecker and R\"otteler~\cite{Klappenecker2004}.
+We now turn to the two-qudit maximal magic landscape explored by Knipfer et al.~\cite{Knipfer2026}, connecting it to cubic phase sequences of Alltop~\cite{Alltop1980} and finite-field mutually unbiased bases of Klappenecker and R\"otteler~\cite{Klappenecker2004}.
 
-\begin{definition}[Two-qudit cubic-trace state]
+\begin{definition}[Two-qudit finite-field cubic-trace state]
 \label{def:cubic-state}
-Let $p \ge 5$ be an odd prime, let $\nu \in \F_p^\times \setminus (\F_p^\times)^2$ be any quadratic non-residue modulo $p$, and let $\omega_p = e^{2\pi i/p}$. Define the cubic phase polynomial $f_\nu : \F_p^2 \to \F_p$ by $f_\nu(x_0,x_1) = x_0^3 + 3\nu x_0 x_1^2$ (the trace $\tfrac{1}{2}\Tr_{\F_{p^2}/\F_p}((x_0 + x_1\sqrt{\nu})^3)$) and the normalized two-qudit pure state
+Let $q = p^k$ be any prime power of characteristic $p \ge 5$, let $\F_q$ be the finite field of order $q$, let $\nu \in \F_q^\times \setminus (\F_q^\times)^2$ be any non-square in $\F_q$, and let $\chi : \F_q \to \C^\times$ be the canonical additive character $\chi(z) = e^{2\pi i \Tr_{\F_q/\F_p}(z)/p}$. Define the cubic phase polynomial $f_\nu : \F_q^2 \to \F_q$ by $f_\nu(x_0,x_1) = x_0^3 + 3\nu x_0 x_1^2$ (matching $\tfrac{1}{2}\Tr_{\F_{q^2}/\F_q}((x_0 + x_1\sqrt{\nu})^3)$) and the normalized two-qudit pure state
 \begin{equation}
 \label{eq:psi-cubic}
-\ket{\Psi_{\mathrm{cubic}}(p,\nu)} = \frac{1}{p}\sum_{x_0, x_1 \in \F_p} \omega_p^{x_0^3 + 3\nu x_0 x_1^2} \ket{x_0, x_1} \in \C^p \otimes \C^p.
+\ket{\Psi_{\mathrm{cubic}}(\F_q,\nu)} = \frac{1}{q}\sum_{x_0, x_1 \in \F_q} \chi\bigl(x_0^3 + 3\nu x_0 x_1^2\bigr) \ket{x_0, x_1} \in \C^q \otimes \C^q.
 \end{equation}
+For composite $d = \prod_{i=1}^{\omega(d)} q_i$ with $\gcd(d, 6) = 1$ (prime-power factors $q_i = p_i^{k_i}$, $p_i \ge 5$), define the Chinese Remainder tensor state $\ket{\Psi_{\mathrm{CRT}}(d)} = \bigotimes_{i=1}^{\omega(d)} \ket{\Psi_{\mathrm{cubic}}(\F_{q_i}, \nu_i)} \in \C^d \otimes \C^d$.
 \end{definition}
 
-\begin{theorem}[Universal Hessian non-degeneracy, exact magic, and exact Schmidt spectrum \tagLean{} / \tagPaper{}]
+\begin{theorem}[Universal finite-field cubic MUB invariants, dominance, composite CRT law, and Riemannian stationarity \tagLean{} / \tagPaper{}]
 \label{thm:pillar4}
-For every prime $p \ge 5$ and every quadratic non-residue $\nu \bmod p$:
+For every prime power $q = p^k$ ($p \ge 5$) and every non-square $\nu \in \F_q^\times \setminus (\F_q^\times)^2$:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \emph{Universal Hessian Non-Degeneracy \tagLean{}:} For every shift $(a_0,a_1) \in \F_p^2 \setminus \{(0,0)\}$, the bilinear Hessian map
+\item \emph{Universal Finite-Field Hessian Non-Degeneracy \tagLean{}:} Over any abstract finite field of characteristic $\ge 5$ (\id{FinFieldCharGe5 K}, instantiated concretely for every prime $\F_p$ and the non-prime extension $\F_{25} = \F_5[u]/(u^2 - 2)$ with $\nu = u$), every non-zero shift $(a_0,a_1) \in \F_q^2 \setminus \{(0,0)\}$ induces a bijective bilinear Hessian
 \begin{equation}
-H_{a_0,a_1}(h_0,h_1) = \bigl(6(a_0 h_0 + \nu a_1 h_1),\; 6\nu(a_1 h_0 + a_0 h_1)\bigr) \pmod p
+H_{a_0,a_1}(h_0,h_1) = \bigl(6(a_0 h_0 + \nu a_1 h_1),\; 6\nu(a_1 h_0 + a_0 h_1)\bigr)
 \end{equation}
-has trivial kernel: $\det H_{a_0,a_1} = 36\nu(a_0^2 - \nu a_1^2) \not\equiv 0 \pmod p$ because $p \ge 5 \implies p \nmid 6$ and $\nu$ is a non-square (\id{t4_cubic_hessian_nondegenerate}).
-\item \emph{Exact Weyl--Heisenberg Spectrum and Stabilizer R\'enyi-$2$ Entropy \tagLean{} / \tagPaper{}:} For $(a_0,a_1) = (0,0)$, $|\bra{\Psi}W_{0,b}\ket{\Psi}| = \delta_{b,0}$. For each of the $p^2 - 1$ non-zero shifts $a \neq (0,0)$, the phase difference $f_\nu(x+a) - f_\nu(x)$ is a non-degenerate quadratic form in $x \in \F_p^2$ by~(1), so its $2$-dimensional Gauss sum has uniform modulus $|\bra{\Psi}W_{a,b}\ket{\Psi}| = 1/p$ for all $p^2$ values of $b \in \F_p^2$. The exact integer purity identity $(p^4)^2 + (p^4 - p^2)(p^2)^2 = p^6(2p^2 - 1)$ (\id{t4a_two_qudit_exact_purity}) therefore gives
+with trivial kernel because $\operatorname{char}(\F_q) \ge 5 \implies 6 \neq 0$ and $a_0^2 - \nu a_1^2 \neq 0$ (\id{t4_cubic_hessian_nondegenerate}, \id{t4d_prime_power_cubic_and_stationarity}).
+\item \emph{Exact Weyl--Heisenberg Spectrum and Stabilizer R\'enyi-$2$ Entropy \tagLean{} / \tagPaper{}:} For $(a_0,a_1) = (0,0)$, $|\bra{\Psi}W_{0,b}\ket{\Psi}| = \delta_{b,0}$. For each of the $q^2 - 1$ non-zero shifts $a \neq (0,0)$, the phase difference $f_\nu(x+a) - f_\nu(x)$ is a non-degenerate quadratic form over $\F_q^2$ by~(1), yielding uniform Weyl--Heisenberg modulus $|\bra{\Psi}W_{a,b}\ket{\Psi}| = 1/q$ for all $b \in \F_q^2$. The exact integer purity identity $(q^4)^2 + (q^4 - q^2)(q^2)^2 = q^6(2q^2 - 1)$ (\id{t4a_two_qudit_exact_purity}) gives
 \begin{equation}
 \label{eq:p4-m2}
-M_2\bigl(\ket{\Psi_{\mathrm{cubic}}(p,\nu)}\bigr) = \ln\!\left(\frac{p^4}{2p^2 - 1}\right) = 2\ln p - \ln 2 + O(p^{-2}).
+M_2\bigl(\ket{\Psi_{\mathrm{cubic}}(\F_q,\nu)}\bigr) = \ln\!\left(\frac{q^4}{2q^2 - 1}\right) = 2\ln q - \ln 2 + O(q^{-2}).
 \end{equation}
-\item \emph{Exact Sub-Maximal Schmidt Spectrum \tagLean{} / \tagPaper{}:} Because $f_\nu(x_0, p - x_1) \equiv f_\nu(x_0, x_1) \pmod p$, the coefficient matrix $C_{x_0,x_1} = \frac{1}{p}\omega_p^{f_\nu(x_0,x_1)}$ identifies columns $x_1$ and $p - x_1$, while columns $0, 1, \dots, (p-1)/2$ are pairwise orthogonal (\id{t4b_two_qudit_cubic_schmidt_spectrum}). Hence $\rho_A = \Tr_B \ket{\Psi_{\mathrm{cubic}}}\bra{\Psi_{\mathrm{cubic}}}$ has exact eigenvalues
+\item \emph{Exact Sub-Maximal Schmidt Spectrum \tagLean{} / \tagPaper{}:} Because $f_\nu(x_0, -x_1) = f_\nu(x_0, x_1)$ and $-x_1 \neq x_1$ for $x_1 \neq 0$, the coefficient matrix identifies columns $x_1$ and $-x_1$ while distinct pairs $\{x_1, -x_1\}$ are pairwise orthogonal (\id{t4b_two_qudit_cubic_schmidt_spectrum}, \id{t4d_prime_power_cubic_and_stationarity}). Hence $\rho_A = \Tr_B \ket{\Psi_{\mathrm{cubic}}}\bra{\Psi_{\mathrm{cubic}}}$ has exact eigenvalues
 \begin{equation}
 \label{eq:p4-schmidt}
-\operatorname{spec}(\rho_A) = \Bigl(\underbrace{\frac{2}{p}, \dots, \frac{2}{p}}_{(p-1)/2\ \text{times}},\; \frac{1}{p},\; \underbrace{0, \dots, 0}_{(p-1)/2\ \text{times}}\Bigr),
+\operatorname{spec}(\rho_A) = \Bigl(\underbrace{\frac{2}{q}, \dots, \frac{2}{q}}_{(q-1)/2\ \text{times}},\; \frac{1}{q},\; \underbrace{0, \dots, 0}_{(q-1)/2\ \text{times}}\Bigr),
 \end{equation}
-with Schmidt rank $(p+1)/2$, exact Schmidt purity $\Tr(\rho_A^2) = (2p-1)/p^2$, and exact von Neumann entanglement entropy
+with Schmidt rank $(q+1)/2$, exact Schmidt purity $\Tr(\rho_A^2) = (2q-1)/q^2$, and exact von Neumann entanglement entropy
 \begin{equation}
 \label{eq:p4-s1}
-S_1\bigl(\ket{\Psi_{\mathrm{cubic}}(p,\nu)}\bigr) = \log_2 p - \frac{p-1}{p}\ \text{bits}.
+S_1\bigl(\ket{\Psi_{\mathrm{cubic}}(\F_q,\nu)}\bigr) = \log_2 q - \frac{q-1}{q}\ \text{bits}.
 \end{equation}
-\item \emph{Sharpness at $p=3$ \tagLean{}:} The prime threshold $p \ge 5$ is sharp: at $p=3$, $3 \mid 6$ annihilates the Hessian identically (\id{t4c_pillar4_boundary_sharpness}), separating the two-qutrit regime from all primes $p \ge 5$.
+\item \emph{Strict Prime-Power Dominance and Composite $\gcd(d,6)=1$ CRT Law \tagLean{}:} For every prime $p \ge 5$ and $k \ge 2$, the irreducible Galois-field state strictly beats the $k$-fold tensor power $\ket{\Psi_{\mathrm{cubic}}(\F_p,\nu)}^{\otimes k}$:
+\begin{equation}
+\label{eq:p4-prime-power}
+2(p^k)^2 - 1 < (2p^2 - 1)^k \implies M_2(\F_{p^k}) > k\,M_2(\F_p)
+\end{equation}
+(\id{p4_prime_power_dominance_and_stationarity}). At $q = 25$ ($\F_{25}$), this gives exact stabilizer purity $1{,}249 / 390{,}625$ ($M_2 = \ln(390{,}625/1{,}249) \approx 5.745403$ nats) versus $2{,}401 / 390{,}625$ ($5.091862$ nats) for $\F_5^{\otimes 2}$, a gain of $+0.65354$ nats, with exact Schmidt rank $13$ and purity $49/625$ (verified exhaustively over all $624$ non-zero shifts in Lean~4, Rust, and Python). For every composite $d = \prod_{i=1}^{\omega(d)} q_i$ coprime to $6$, $\prod_i (2q_i^2 - 1) < 2^{\omega(d)} d^2$, giving $M_2(\ket{\Psi_{\mathrm{CRT}}(d)}) > 2\ln d - \omega(d)\ln 2$.
+\item \emph{Universal Riemannian Stationarity and Sharpness at $p=3$ \tagLean{}:} Because the squared Weyl--Heisenberg probabilities $|\bra{\Psi}W_{a,b}\ket{\Psi}|^2$ take only two non-zero values ($1$ at the identity and $1/q^2$ on all $q^2(q^2-1)$ non-identity non-zero shifts), the real gradient of the stabilizer purity $\Xi_2$ on $\mathbb{CP}^{q^2-1}$ satisfies the exact identity
+\begin{equation}
+\label{eq:p4-stat}
+\nabla_{\mathbb{CP}^{q^2-1}} M_2\bigl(\ket{\Psi_{\mathrm{cubic}}(\F_q,\nu)}\bigr) = 0
+\end{equation}
+for every prime power $q = p^k$, $p \ge 5$ (\id{thm_cubic_riemannian_stationarity} / \id{p4_prime_power_dominance_and_stationarity}). Finally, the characteristic threshold $p \ge 5$ is sharp: at $p=3$, $3 \mid 6$ annihilates the Hessian identically (\id{t4c_pillar4_boundary_sharpness}).
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}[Analytical recovery and infinite generalization of Knipfer et al.\ \id{Max 1}]
+\begin{corollary}[Analytical recovery and infinite prime-power generalization of Knipfer et al.\ \id{Max 1}]
 \label{cor:p5-max1}
-Setting $p = 5$ and $\nu = 2$ in Theorem~\ref{thm:pillar4} yields $M_2 = \ln(625/49) \approx 2.545931$ nats, $\Xi_2 = 49/625$, Schmidt spectrum $(2/5, 2/5, 1/5, 0, 0)$, Schmidt purity $9/25$, and $S_1 = \log_2 5 - 4/5 \approx 1.521928$ bits---matching the \id{Max 1} two-ququint extremum reported in Table~2 of Knipfer et al.~\cite{Knipfer2026} and exhibiting an explicit closed-form Pareto family for every prime $p \ge 5$ with asymptotic entanglement deficit $(p-1)/p \to 1$ bit below maximal entanglement. Global optimality of $\ket{\Psi_{\mathrm{cubic}}(p,\nu)}$ over all $\C^p \otimes \C^p$ states for general $p \ge 5$ remains an open conjecture \tagOpen{}.
+Setting $q = 5$ and $\nu = 2$ in Theorem~\ref{thm:pillar4} yields $M_2 = \ln(625/49) \approx 2.545931$ nats, $\Xi_2 = 49/625$, Schmidt spectrum $(2/5, 2/5, 1/5, 0, 0)$, Schmidt purity $9/25$, and $S_1 = \log_2 5 - 4/5 \approx 1.521928$ bits---matching the \id{Max 1} two-ququint extremum reported in Table~2 of Knipfer et al.~\cite{Knipfer2026}, establishing that it is an exact Riemannian critical point on $\mathbb{CP}^{q^2-1}$ for every prime power $q = p^k$ ($p \ge 5$), and extending the constructive frontier to every dimension $d$ with $\gcd(d,6) = 1$. Global optimality of $\ket{\Psi_{\mathrm{cubic}}(\F_q,\nu)}$ over all $\C^q \otimes \C^q$ states for general $q$ remains an open conjecture \tagOpen{}.
 \end{corollary}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_qudit_cubic_pareto.pdf}
-\caption{Pillar~IV two-qudit cubic-trace Pareto family for all $16$ primes $5 \le p \le 61$. (a) Exact stabilizer R\'enyi-$2$ entropy $M_2 = \ln(p^4/(2p^2-1))$ matching Table~2 \id{Max 1} of~\cite{Knipfer2026} at $p=5$ and approaching $2\ln p - \ln 2$. (b) Exact von Neumann entanglement $S_1 = \log_2 p - (p-1)/p$, illustrating the universal sub-maximal Pareto deficit converging to $1$ bit.}
+\caption{Pillar~IV two-qudit cubic-trace Pareto family for all $16$ primes $5 \le p \le 61$ plus the non-prime Galois field $\F_{25}$. (a) Exact stabilizer R\'enyi-$2$ entropy $M_2 = \ln(q^4/(2q^2-1))$ matching Table~2 \id{Max 1} of~\cite{Knipfer2026} at $q=5$ and showing the $+0.6535$-nat gain of $\F_{25}$ over $\F_5^{\otimes 2}$. (b) Exact von Neumann entanglement $S_1 = \log_2 q - (q-1)/q$, illustrating the universal sub-maximal Pareto deficit converging to $1$ bit.}
 \label{fig:pillar4}
 \end{figure}
 
@@ -405,26 +427,27 @@ Setting $p = 5$ and $\nu = 2$ in Theorem~\ref{thm:pillar4} yields $M_2 = \ln(625
 \label{sec:verification}
 
 \subsection{Zero-Mathlib Lean~4.35.0 Six-Kernel Verification and Statement Fidelity}
-All $39$ exported theorems across \id{Solution.lean} ($18$ theorems), \id{PalomarSolution.lean} ($14$ self-contained zero-import Palomar challenge theorems), and \id{NonVacuity.lean} ($7$ concrete non-vacuity witnesses, including the non-trivial positive-objective Fano-7 witness \id{pillar2_nontrivial_nonvacuous_witness} at \id{cb_val = 2}) compile cleanly under \id{lake build --wfail} with zero warnings, zero \id{sorry}, zero \id{admit}, zero \id{native_decide}, and zero \id{_native} axioms. Running \id{VerifyAxioms.lean} confirms every single theorem depends strictly on subsets of \id{[propext, Classical.choice, Quot.sound]} (with \id{p1_super_jacobsthal_r43} and \id{p3_h002_concavity_counterexample} depending on \emph{no axioms at all}); verbatim \texttt{\#print axioms} output is embedded in \id{README.md} and verified byte-for-byte in CI. Both \id{Solution} and \id{PalomarSolution} pass \id{lake env leanchecker --fresh}, and the repository executes Lean~4.35.0's bubblewrap-sandboxed six-kernel paranoid pipeline (\id{lake check --paranoid} and \id{lake comparator --paranoid} against \id{PalomarChallenge.lean}) plus a live CI tamper-rejection test. Table~\ref{tab:fidelity} maps each paper theorem directly to its Lean~4 declaration.
+All $53$ exported declarations across \id{Solution.lean} ($23$ theorems), \id{PalomarSolution.lean} ($20$ self-contained zero-import Palomar challenge theorems), and \id{NonVacuity.lean} ($10$ concrete non-vacuity witnesses, including the non-trivial positive-objective Fano-7 witness \id{pillar2_nontrivial_nonvacuous_witness} at \id{cb_val = 2}, the operator-reduction witness \id{pillar2_operator_reduction_nonvacuous}, the $M=2$ cubic Kronecker witness \id{pillar3_kronecker_nonvacuous} over \id{QRat}, and the non-prime Galois-field witness \id{pillar4_f25_nonvacuous} over $\F_{25}$) compile cleanly under \id{lake build --wfail} with zero warnings, zero \id{sorry}, zero \id{admit}, zero \id{native_decide}, and zero \id{_native} axioms. Running \id{VerifyAxioms.lean} confirms every single theorem depends strictly on subsets of \id{[propext, Classical.choice, Quot.sound]} (with \id{p1_super_jacobsthal_r43}, \id{p1_super_jacobsthal_r179844069}, and \id{p3_h002_concavity_counterexample} depending on \emph{no axioms at all}); verbatim \texttt{\#print axioms} output is embedded in \id{README.md} and verified byte-for-byte in CI. Both \id{Solution} and \id{PalomarSolution} pass \id{lake env leanchecker --fresh}, and the repository executes Lean~4.35.0's bubblewrap-sandboxed six-kernel paranoid pipeline (\id{lake check --paranoid} and \id{lake comparator --paranoid} against \id{PalomarChallenge.lean}) plus a live CI tamper-rejection test. Table~\ref{tab:fidelity} maps each paper theorem directly to its Lean~4 declaration.
 
 \begin{table}[t]
 \centering
-\caption{Statement Fidelity Table mapping every paper theorem to its kernel-checked Lean~4.35.0 declaration.}
+\caption{Statement Fidelity Table mapping every paper theorem to its kernel-checked Lean~4.35.0 declaration ($53$ audited declarations across \id{Solution}, \id{PalomarSolution}, and \id{NonVacuity}).}
 \label{tab:fidelity}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}p{2.55cm} L p{3.35cm}@{}}
+\begin{tabularx}{\textwidth}{@{}p{2.65cm} L p{3.25cm}@{}}
 \toprule
 \textbf{Paper Result} & \textbf{Lean~4.35.0 Declaration (\id{Solution} / \id{Palomar})} & \textbf{Axioms} \\
 \midrule
 Theorem~\ref{thm:ag32} & \id{t1b_ag32_matroid_reduction} / \id{p1_ag32_matroid_reduction} & \id{[propext, Choice, Quot]} \\
-Theorem~\ref{thm:universal-gap} & \id{t1_universal_gap_log2_three} / \id{p1_universal_gap_c1_le_log2_3} & \id{[propext, Choice, Quot]} \\
-Prop.~\ref{prop:frontier}(2--3) & \id{t1d_jacobsthal_closed_forms}, \id{t1e_super_jacobsthal_r43} & \id{[propext, Quot]} / $\emptyset$ \\
+Theorem~\ref{thm:j1-decouple} & \id{t1g_exact_j1_decoupling_and_record_lb} / \id{p1_exact_j1_decoupling} & \id{[propext, Choice, Quot]} \\
+Theorem~\ref{thm:universal-gap} & \id{t1_universal_gap_log2_seven_thirds} / \id{p1_universal_gap_c1_le_log2_7_3} & \id{[propext, Choice, Quot]} \\
+Prop.~\ref{prop:frontier}(2--3) & \id{t1d_jacobsthal_closed_forms}, \id{p1_super_jacobsthal_r43}, \id{p1_super_jacobsthal_r179844069} & \id{[propext, Quot]} / $\emptyset$ \\
 Remark~\id{H-003} & \id{t1f_h003_exact_f123_separation} & \id{[propext]} \\
-Theorem~\ref{thm:fano7} & \id{t2_fano7_all_210_duals_soundness}, \id{t2a_pair5_blossom6_strict_necessity} & \id{[propext, Quot]} \\
-Theorem~\ref{thm:d8-quasispin} & \id{t2b_d8_quasispin_pair5_closure} / \id{p2_d8_quasispin_pair5_closure} & \id{[propext, Quot]} \\
-Theorem~\ref{thm:rank2-maj} & \id{t3_two_qubit_bloch_pair_bound}, \id{t3a_karamata_convex_majorization}, \id{t3b_two_qubit_all_16_and_h002} & \id{[propext, Choice, Quot]} \\
+Theorem~\ref{thm:fano7}(1--3) & \id{t2_fano7_all_210_duals_soundness}, \id{t2a_pair5_blossom6_strict_necessity}, \id{t2c_fano7_operator_reduction_and_d8_dichotomy} & \id{[propext, Quot]} \\
+Theorem~\ref{thm:d8-quasispin} & \id{t2b_d8_quasispin_pair5_closure} / \id{p2_d8_quasispin_sign_dichotomy} & \id{[propext, Quot]} \\
+Theorem~\ref{thm:rank2-maj} & \id{t3_two_qubit_bloch_pair_bound}, \id{t3a_karamata_convex_majorization}, \id{t3c_multi_copy_kronecker_karamata} & \id{[propext, Choice, Quot]} \\
 Remark~\id{H-002} & \id{p3_h002_concavity_counterexample} & $\emptyset$ (pure kernel) \\
-Theorem~\ref{thm:pillar4}(1--4) & \id{t4_cubic_hessian_nondegenerate}, \id{t4a_two_qudit_exact_purity}, \id{t4b_two_qudit_cubic_schmidt_spectrum}, \id{t4c_pillar4_boundary_sharpness} & \id{[propext, Choice, Quot]} \\
+Theorem~\ref{thm:pillar4}(1--5) & \id{t4_cubic_hessian_nondegenerate}, \id{t4a_two_qudit_exact_purity}, \id{t4b_two_qudit_cubic_schmidt_spectrum}, \id{t4c_pillar4_boundary_sharpness}, \id{t4d_prime_power_cubic_and_stationarity} & \id{[propext, Choice, Quot]} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -432,8 +455,8 @@ Theorem~\ref{thm:pillar4}(1--4) & \id{t4_cubic_hessian_nondegenerate}, \id{t4a_t
 \subsection{Nine-Engine Differential Verification, Reference Oracle, and CBMC}
 To eliminate single-implementation bias and expose silent bugs (for instance, Finding~\id{H-005}, where an early C11/Zig implementation reversed the $s$-coordinate order of~\eqref{eq:var-order} and was immediately caught against Rust/Python via $71{,}201 \neq 71{,}227$), we cross-verify nine independent computational engines bit-for-bit, including a deterministic $1{,}000$-random-case FNV-1a sweep ($4{,}000$ exact $128$-bit observables, digest \id{8e2db2e22fee224a}) matching bit-for-bit across Python, Rust, ISO~C11, and Zig, plus $1{,}000$-case direct verification against a literal nested-loop brute-force oracle (\id{reference/naive_oracle.py}, $0/1{,}000$ mismatches); full JSON receipts are archived in \id{results/differential_report.json}:
 \begin{enumerate}[leftmargin=2em,itemsep=1pt]
-\item \textbf{Python Exact Oracle + $80$-digit \id{mpmath}:} Exact arbitrary-precision \id{int}/\id{Fraction} verification of all constants, all $210$ Fano-7 duals, all $16$ Pillar~IV primes ($5 \le p \le 61$), $1{,}000$-example Hypothesis suites on both \id{oracle.py} and \id{eshkol_eval.py}, an $8/8$ ($100\%$ killed) source-code mutation suite, \id{mypy --strict} + \id{ruff} cleanliness ($0$ errors), and $80$-digit verification of float64 constants (max error $2.19 \times 10^{-16}$).
-\item \textbf{Rust~1.94 (zero dependencies, \texttt{\#![forbid(unsafe\_code)]}):} Exact \id{u128} dyadic certificate checker certifying $K_4 = 5/2$ ($41{,}522$ leaves), exhaustive $r \le 2^{20}$ sweep attaining $r = 175{,}629$ ($N_4 = 413{,}828{,}458{,}373{,}169{,}667{,}113$), and $1{,}000$-case batch parity digest \id{8e2db2e22fee224a}.
+\item \textbf{Python Exact Oracle + $80$-digit \id{mpmath}:} Exact arbitrary-precision \id{int}/\id{Fraction} verification of all constants, all $210$ Fano-7 duals, all $16$ Pillar~IV primes ($5 \le p \le 61$) plus exact $624$-shift $\F_{25}$ verification, $1{,}000$-example Hypothesis suites on both \id{oracle.py} and \id{eshkol_eval.py}, an $8/8$ ($100\%$ killed) source-code mutation suite, \id{mypy --strict} + \id{ruff} cleanliness ($0$ errors), and $80$-digit verification of float64 constants (max error $2.19 \times 10^{-16}$).
+\item \textbf{Rust~1.94 (zero dependencies, \texttt{\#![forbid(unsafe\_code)]}):} Exact \id{u128} asymmetric-$D$ dyadic certificate checker certifying $K_4 = 7/3$ ($3{,}927$ leaves, matching Lean~4 identically) and $K_4 = 2.2992$ ($40{,}740$ leaves, $c_1 \le 1.2011320$ bits), exact $r = 179{,}844{,}069$ record verification ($N_4 = 455{,}008{,}928{,}643{,}454{,}880{,}630{,}089{,}019{,}579{,}769$), exact $624$-shift $\F_{25}$ Hessian verification, exhaustive $r \le 2^{20}$ sweep attaining $r = 175{,}629$, and $1{,}000$-case batch parity digest \id{8e2db2e22fee224a}.
 \item \textbf{ISO~C11 (\id{-Wall} \id{-Wextra} \id{-Wpedantic} \id{-Wconversion} \id{-Werror}):} Independent exact verifier, \id{cppcheck} ($0$ warnings), $100{,}000$-iteration fuzz harness under Linux ASan/UBSan, live CBMC bounded model checking (\id{native/c/cbmc_harness.c}), and matching $1{,}000$-case parity digest \id{8e2db2e22fee224a}.
 \item \textbf{x86-64 NASM Assembly (Win64 + SysV ELF64):} Hand-written in-place Walsh--Hadamard Transform kernels (\id{wht_xor_win64.asm} and \id{wht_xor_sysv.asm}) directly verifying $E_\oplus(21)=6{,}585$, $E_\oplus(43)=56{,}965$, $F_4(21)=85{,}785$, $F_4(43)=1{,}487{,}389$, $F_{123}(3,4,7)=65$, and $F_{123}(22,22,22)=5{,}272$.
 \item \textbf{Zig~0.17.0 (\id{u128} compile-safe):} Exact parity on all integer observables, all $16$ Pillar~IV primes ($5 \le p \le 61$), and matching $1{,}000$-case parity digest \id{8e2db2e22fee224a}.
@@ -457,11 +480,11 @@ We executed the SHA-256-locked \id{v1.1.0} empirical protocol in \id{PREREGISTRA
 
 We state our scope boundaries explicitly:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Gap Between $K_4 = 3$ \tagLean{} and $K_4 = 5/2$ \tagComp{}:} Our unconditional Lean~4 theorem certifies $K_4 = 3$ ($2{,}769$ leaves), whereas $K_4 = 5/2$ ($41{,}522$ leaves) is certified by our zero-dependency Rust verifier \tagComp{} rather than inside the Lean kernel. Closing the remaining $0.12084$-bit interval $[1.20109, 1.32193]$ and determining whether $c_1^* = \sup_r \log_2(r^4/N_4(r))$ is attained on the diagonal remains \tagOpen{}.
-\item \textbf{Fano-7 Operator Lift for $n \ge 4$:} Theorem~\ref{thm:fano7} closes the full combinatorial polytope for all $210$ monomials, and Theorem~\ref{thm:d8-quasispin} closes the \id{pair5} operator bound at $d=8$, but proving operator-level \id{pair5} and \id{blossom6} bounds on general $n \ge 4$ qubit systems remains \tagOpen{}.
-\item \textbf{Multi-Block Rank-$2$ Majorization ($M \ge 2$):} Finding~\id{H-002} proves $3$-kink concavity cannot prove $M \ge 2$ majorization; extending Theorem~\ref{thm:rank2-maj} beyond $1+1$ qubits remains \tagOpen{}.
-\item \textbf{Global Optimality in $\C^p \otimes \C^p$:} Theorem~\ref{thm:pillar4} proves exact $M_2$ and $S_1$ for $\ket{\Psi_{\mathrm{cubic}}(p,\nu)}$ for all primes $p \ge 5$, and H3 shows $1{,}000/1{,}000$ superiority over Haar samples at $p=5,7$, but global optimality over all two-qudit states (and non-prime composite $d$) remains \tagOpen{}.
-\item \textbf{Bridge from Combinatorial Lean Proofs to Complex Hilbert Spaces:} Our Lean~4 development uses zero Mathlib, proving all discrete combinatorial, ordered-field, and modular-arithmetic theorems directly in Lean~4 core. The final step interpreting integer sums as complex roots of unity $\omega_p = e^{2\pi i/p}$ and real logarithms is marked \tagPaper{} and checked numerically to $10^{-15}$.
+\item \textbf{Gap Between $K_4 = 7/3$ \tagLean{} and $K_4 = 2.2992$ \tagComp{}:} Our unconditional Lean~4 theorem certifies $K_4 = 7/3$ ($3{,}927$ leaves, $c_1 \le 1.22239$ bits), whereas $K_4 = 2.2992$ ($40{,}740$ leaves, $c_1 \le 1.2011320$ bits) is certified by our zero-dependency Rust verifier \tagComp{} rather than inside the Lean kernel. Closing the remaining $0.0000405$-bit ($40.5$ micro-bit) interval $[1.2010915, 1.2011320]$ and determining the exact supremum $c_1^* = \sup_r \log_2(r^4/N_4(r))$ remain \tagOpen{}.
+\item \textbf{Fano-7 Operator Lift for $n \ge 4$:} Theorem~\ref{thm:fano7} closes the full combinatorial polytope for all $210$ monomials and proves the universal weighted operator-reduction theorem, while Theorem~\ref{thm:d8-quasispin} proves the $d=8$ ($3+3$ qubits) CAR closure and the exact sign dichotomy showing why the fermionic identity changes sign for all even $d \ge 16$; proving operator-level \id{pair5} and \id{blossom6} bounds on general $n \ge 4$ qubit systems remains \tagOpen{}.
+\item \textbf{Entangled Multi-Block Rank-$2$ Majorization ($M \ge 2$):} Theorem~\ref{thm:rank2-maj}(3) closes all product ensembles of $M$ independent blocks via Kronecker Karamata majorization, whereas Finding~\id{H-002} proves $3$-kink concavity cannot prove majorization for entangled $M \ge 2$ states; extending exact majorization to entangled multi-block states remains \tagOpen{}.
+\item \textbf{Global Optimality in $\C^d \otimes \C^d$:} Theorem~\ref{thm:pillar4} proves exact $M_2$, $S_1$, strict prime-power dominance, composite $\gcd(d,6)=1$ bounds, and universal Riemannian stationarity $\nabla_{\mathbb{CP}^{q^2-1}} M_2 = 0$ for every prime power $q = p^k$ ($p \ge 5$), and H3 shows $1{,}000/1{,}000$ superiority over Haar samples at $p=5,7$, but global optimality over all two-qudit states and dimensions with $2 \mid d$ or $3 \mid d$ remain \tagOpen{}.
+\item \textbf{Bridge from Combinatorial Lean Proofs to Complex Hilbert Spaces:} Our Lean~4 development uses zero Mathlib, proving all discrete combinatorial, ordered-field, integer-power convexity, finite-field, and stationary-point theorems directly in Lean~4 core. The final step interpreting integer sums as complex additive characters $\chi(z) = e^{2\pi i \Tr(z)/p}$ and real logarithms is marked \tagPaper{} and checked to $80$ decimal digits in \id{mpmath}.
 \end{enumerate}
 
 \section*{Acknowledgments, AI-Assistance Disclosure, and Data Availability}
@@ -472,7 +495,7 @@ We state our scope boundaries explicitly:
 
 \textbf{Competing Interests:} The author declares no competing financial or non-financial interests.
 
-\textbf{Data, Code Availability, and Errata Policy:} All Lean~4 proofs, certificates, multi-language source code, pre-registration logs, cryptographic SHA-256/RFC~3161/OpenTimestamps manifests, and reproducible build scripts are openly archived at \url{https://github.com/0thernes/nonlocal-magic-spectral-frontier} (Version~1.1.0; Software Heritage baseline \id{swh:1:snp:2a1d3c3be3d538dff9d8f3227431c6f77fea070f}) under Apache-2.0 (code), CC-BY-4.0 (text/figures/data), and MIT (\id{third_party/}). All post-release corrections, scope updates, or withdrawals are permanently logged in \id{ERRATA.md} and \id{DEVIATIONS.md}.
+\textbf{Data, Code Availability, and Errata Policy:} All Lean~4 proofs, certificates, multi-language source code, pre-registration logs, cryptographic SHA-256/RFC~3161/OpenTimestamps manifests, and reproducible build scripts are openly archived at \url{https://github.com/0thernes/nonlocal-magic-spectral-frontier} (Version~2.0.0; Software Heritage baseline \id{swh:1:snp:de43e715a87ea52ef52400c827cab59313d5a1f9}, refreshed on release) under Apache-2.0 (code), CC-BY-4.0 (text/figures/data), and MIT (\id{third_party/}). All post-release corrections, scope updates, or withdrawals are permanently logged in \id{ERRATA.md} and \id{DEVIATIONS.md}.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

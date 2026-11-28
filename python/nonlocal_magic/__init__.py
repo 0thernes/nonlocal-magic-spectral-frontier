@@ -18,6 +18,7 @@ from .oracle import (
     n4_rec,
     n_cb_auto,
     verify_fano7_duals,
+    verify_pillar4_f25_exact,
     verify_pillar4_prime_exact,
 )
 
@@ -39,5 +40,6 @@ __all__ = [
     "n4_rec",
     "n_cb_auto",
     "verify_fano7_duals",
+    "verify_pillar4_f25_exact",
     "verify_pillar4_prime_exact",
 ]

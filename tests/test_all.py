@@ -43,6 +43,7 @@ from nonlocal_magic import (  # noqa: E402
     n4_rec,
     n_cb_auto,
     verify_fano7_duals,
+    verify_pillar4_f25_exact,
     verify_pillar4_prime_exact,
 )
 from nonlocal_magic.eshkol_eval import EshkolEnv  # noqa: E402
@@ -113,6 +114,11 @@ def test_B05_pillar1_exact_identities() -> None:
     assert 85 * n4_rec(43) < 37 * (43**4)
     assert n4_rec(175629) == 413828458373169667113
     assert 85 * n4_rec(175629) < 37 * (175629**4)
+    assert n4_rec(179844069) == 455008928643454880630089019579769
+    assert 2299135466980 * n4_rec(179844069) < 1000000000000 * (179844069**4)
+    # Exact j=1 decoupling spot checks: F3(a0, a1, a2) == a0 * F2(a1, a2) and F4(a0, a1, a2, a3) == a0 * F123(a1, a2, a3)
+    assert f3_auto(3, 5, 7) == 3 * f2_auto(5, 7)
+    assert f4_auto(3, 5, 6, 7) == 3 * f123_auto(5, 6, 7)
     for k in range(9):
         jk = jacobsthal_odd(k)
         ek = e_xor_rec(jk)
@@ -139,6 +145,11 @@ def test_B05_pillar4_all_16_primes() -> None:
         assert res["schmidt_rank"] == (p + 1) // 2
         assert res["stabilizer_purity_frac"] == Fraction(2 * p * p - 1, p**4)
         assert res["schmidt_purity_frac"] == Fraction(2 * p - 1, p * p)
+    f25 = verify_pillar4_f25_exact()
+    assert f25["schmidt_rank"] == 13
+    assert f25["stabilizer_purity_frac"] == Fraction(1249, 390625)
+    assert f25["schmidt_purity_frac"] == Fraction(49, 625)
+    assert f25["stabilizer_purity_frac"] < f25["tensor5_purity_frac"]
 
 
 # ---------------------------------------------------------------------------
@@ -239,6 +250,7 @@ def test_B08_golden_certificates_observables_and_axioms() -> None:
     assert f4_auto(21, 21, 21, 21) == golden["f4_21"]
     assert f4_auto(43, 43, 43, 43) == golden["f4_43"]
     assert n4_rec(175629) == golden["f4_175629"]
+    assert n4_rec(179844069) == golden["f4_179844069"]
     assert e_xor_rec(21) == golden["e_xor_21"]
     assert e_xor_rec(43) == golden["e_xor_43"]
     assert f123_auto(3, 4, 7) == golden["f123_347"]
@@ -256,9 +268,11 @@ def test_B08_golden_certificates_observables_and_axioms() -> None:
     txt = ax_file.read_text(encoding="utf-8")
     for forbidden in ("sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler", "_native"):
         assert forbidden not in txt
+    assert "NonlocalMagic.Solution.t1_universal_gap_log2_seven_thirds" in txt
     assert "NonlocalMagic.Solution.t1_universal_gap_log2_three" in txt
-    assert "NonlocalMagic.Palomar.p1_universal_gap_c1_le_log2_3" in txt
-    assert "NonlocalMagic.NonVacuity.pillar2_nontrivial_nonvacuous_witness" in txt
+    assert "NonlocalMagic.Palomar.p1_universal_gap_c1_le_log2_7_3" in txt
+    assert "NonlocalMagic.Palomar.p1_exact_j1_decoupling" in txt
+    assert "NonlocalMagic.NonVacuity.pillar4_f25_nonvacuous" in txt
 
 
 # ---------------------------------------------------------------------------
@@ -464,7 +478,7 @@ def test_B14_metamorphic_symmetries_and_scaling() -> None:
 # ---------------------------------------------------------------------------
 def test_B20_mpmath_80_digit_and_edge_values() -> None:
     hp = high_precision_constants(80)
-    assert len(hp) == 9
+    assert len(hp) == 13
     for name, info in hp.items():
         assert info["float64_abs_err"] < 1e-15, f"{name} exceeded float64 ulp tolerance: {info}"
 

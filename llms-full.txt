@@ -1,7 +1,7 @@
 # nonlocal-magic-spectral-frontier — Full Machine-Readable Context (llms-full.txt)
 
 ## Identity & Provenance
-- Project: nonlocal-magic-spectral-frontier (v1.1.0)
+- Project: nonlocal-magic-spectral-frontier (v2.0.0)
 - Author: Alexander Stephen Donahue (Alexander S. Donahue)
 - ORCID: 0009-0006-8168-9648
 - Affiliation: Independent Researcher, Spokane, WA, USA
@@ -11,31 +11,31 @@
 - Vendored Dependencies License: MIT (see third_party/*/LICENSE and THIRD_PARTY_NOTICES.md)
 - Mega-Atlas Disclosure: 0 / 1,900 historical grand open problems retired; addresses 4 active 2026 arXiv research problems.
 
-## Research Scope (4 Interconnected Pillars)
+## Research Scope (4 Interconnected Pillars — v2.0.0)
 1. Pillar I (Universal Additive Gap c_1 < 4 for arXiv:2609.13106v2 Theorem 3):
    - Zero-loss AG(3,2) 56-basis matroid elimination collapsing B_20(r, s) <= K * N_CB(n; r, s) to the 4-variable canonical functional F_4(n; a_0, a_1, a_2, a_3).
+   - Exact zero-loss j=1 decoupling laws (F3(n; a0, a1, a2) = a0 * F2(n; a1, a2) and F4(n; a0, a1, a2, a3) = a0 * F123(n; a1, a2, a3)), eliminating the j=1 dyadic subdivision axis (D_1 = 0).
    - Exact Myhill-Nerode minimal backward automata (F_2: 6 states, F_3: 12 states, exact 7-constraint F_123: 21 states, F_4: 44 states) with kernel-checked bisimulations yielding a 370x Lean 4 speedup.
-   - Super-Collapse tail bounds + asymmetric-D half-open [l, u) dyadic trees (F_2: 60, F_3: 212, F_123: 1,084, F_4(K=3): 2,769 leaves):
-     * [LEAN-6K] B_20 <= 3 * N_CB unconditionally for ALL n (c_1 <= log_2(3) ~= 1.58496 bits, 60.4% additive / 5.33x multiplicative reduction from Sierant's 4 bits), plus B_20 <= 4 * N_CB (c_1 <= 2 bits).
-     * [EXACT-COMP] Zero-dependency Rust u128 verifier certifies K_4 = 5/2 (c_1 <= log_2(5/2) ~= 1.32193 bits, D = 5, 41,522 leaves).
-     * [LEAN-6K] Exact closed-form Jacobsthal barrier 85/37 (~= 1.19994 bits) and super-Jacobsthal r = 43 (N_4(43) = 1,487,389, 1.20071 bits); [EXACT-COMP] exhaustive r <= 2^20 sweep finds r = 175,629 (N_4 = 413,828,458,373,169,667,113, c_1 >= 1.20109 bits).
+   - Super-Collapse tail bounds + asymmetric-D half-open [l, u) dyadic trees (D=(0,2,1); F_2(7/5): 170, F_3(3/2): 793, F_123(21/10): 1,084, F_4(7/3): 3,927 leaves):
+     * [LEAN-6K] 3 * B_20 <= 7 * N_CB unconditionally for ALL n (c_1 <= log_2(7/3) ~= 1.2223924 bits, 69.44% additive / 6.86x multiplicative tightening over Sierant Thm. 3's 4 bits), plus corollaries K4 = 3 and K4 = 4.
+     * [EXACT-COMP] Zero-dependency Rust u128 verifier certifies K_4 = 22992/10000 = 2.2992 (c_1 <= 1.2011320 bits, D = (0, 2, 1), 40,740 leaves).
+     * [LEAN-6K] Exact closed-form Jacobsthal barrier 85/37 (~= 1.19994 bits), super-Jacobsthal r = 43 (N_4(43) = 1,487,389, 1.20071 bits), and zero-axiom Lean record lower bound r = 179,844,069 (N_4 = 455,008,928,643,454,880,630,089,019,579,769, c_1 >= 1.2010915 bits), trapping c_1* to 40.5 micro-bits.
      * [LEAN-6K] Finding H-003: exact 7-constraint F_123(3,4,7) = 65 vs naive 6-constraint 69, and F_123(22,22,22) = 5,272 (22^3/5272 = 2.0197 > 2).
 2. Pillar II (Schmidt Rank 7 CB Optimality for arXiv:2609.13106v2):
    - [LEAN-6K] All 210/210 degree-4 monomials certified by denominator-12 integer LP duals across 119 rows (35 one-hole + 21 five-plane + 42 blossom6 + 21 pair5; 640 non-zero entries).
-   - [LEAN-6K] Strict necessity half-integer witnesses proving neither pair5 nor blossom6 is redundant.
-   - [LEAN-6K] Exact fermionic quasispin CAR closure at d = 8 (3+3 qubits: mHat = 2q identically on Lambda^5 C^8), cross-checked in C++20 (CAR err 0.0, Plucker err 6.66e-16, -O0 vs -O3 verified).
+   - [LEAN-6K] Universal weighted operator-reduction theorem (`thm_fano7_operator_reduction`), strict necessity half-integer witnesses proving neither pair5 nor blossom6 is redundant, exact fermionic quasispin CAR closure at d = 8 (3+3 qubits: mHat = 2q identically on Lambda^5 C^8), and exact even-d sign dichotomy (`d = 8` vs `d >= 16`), cross-checked in C++20 (CAR err 0.0, Plucker err 6.66e-16, -O0 vs -O3 verified).
    - [OPEN] Operator-level pair5 & blossom6 inequalities for general n >= 4 (d >= 16); C++20 d = 16 randomized probe max = 0.027074.
-3. Pillar III (All-Renyi-Index Pauli Majorization at Schmidt Rank 2):
-   - [LEAN-6K] Exact two-qubit (1+1) Bloch pair bound T_{i1,j1}^2 + T_{i2,j2}^2 <= 1 + t^2, all-16 Pauli majorization, and discrete Karamata convex majorization over ANY linearly ordered field F (O_A, O_B in O(3, F)).
-   - [PAPER-PROOF] Implies computational-basis minimality for all Renyi indices alpha > 1.
-   - [LEAN-6K / OPEN] Finding H-002: explicit 3-kink concavity counterexample [5, 5, 4, 2, 2, 2] (14 > 13 at k = 3) proves naive 3-kink envelopes cannot establish M >= 2 majorization.
-4. Pillar IV (Two-Qudit Maximal Magic Conjecture arXiv:2607.07197v1 for ALL Primes p >= 5):
-   - [LEAN-6K] Explicit cubic-trace state |Psi_cubic(p, nu)> for every prime p >= 5 and quadratic non-residue nu mod p (contextualizing Alltop 1980 & Klappenecker-Rotteler 2004 MUBs): universal Hessian non-degeneracy, exact purity identity (p^4)^2 + (p^4-p^2)(p^2)^2 = p^6(2p^2-1), exact Schmidt column symmetry/orthogonality, and boundary sharpness at p = 3.
-   - [PAPER-PROOF] Exact M_2 = ln(p^4 / (2p^2 - 1)), Schmidt spectrum ((2/p)^((p-1)/2), 1/p, 0^((p-1)/2)), purity (2p-1)/p^2, S_1 = log_2(p) - (p-1)/p, matching Table 2 Max 1 of Knipfer et al. at p = 5 and generalizing to all primes p >= 5.
-   - [OPEN] Global optimality over all C^p x C^p states (10-seed study H3 beats 1,000/1,000 Haar states at p = 5, 7) and composite dimensions.
+3. Pillar III (All-Renyi-Index & Multi-Copy Kronecker Pauli Majorization at Schmidt Rank 2):
+   - [LEAN-6K] Exact two-qubit (1+1) Bloch pair bound T_{i1,j1}^2 + T_{i2,j2}^2 <= 1 + t^2, all-16 Pauli majorization, kernel-proved `powerConvex` (phi(x) = x^alpha for every integer alpha >= 1), discrete Karamata convex majorization, and universal multi-copy Kronecker Karamata majorization (including non-multiplicative convex functionals) over ANY linearly ordered field F (O_A, O_B in O(3, F)).
+   - [PAPER-PROOF] Implies computational-basis minimality for all real Renyi indices alpha > 1.
+   - [LEAN-6K / OPEN] Finding H-002: explicit 3-kink concavity counterexample [5, 5, 4, 2, 2, 2] (14 > 13 at k = 3) proves naive 3-kink envelopes cannot establish majorization for entangled M >= 2 blocks.
+4. Pillar IV (Two-Qudit Maximal Magic Conjecture arXiv:2607.07197v1 for Prime Powers F_{p^k} & Composite gcd(d,6)=1):
+   - [LEAN-6K] Explicit cubic-trace state |Psi_cubic(F_q, nu)> over any abstract finite field `FinFieldCharGe5 K` (every prime power q = p^k, p >= 5, instantiated concretely for every prime F_p and non-prime F_25 = F_5[u]/(u^2-2), nu = u): universal Hessian non-degeneracy, exact purity identity (q^4)^2 + (q^4-q^2)(q^2)^2 = q^6(2q^2-1), exact Schmidt column symmetry/orthogonality, strict prime-power dominance 2(p^k)^2 - 1 < (2p^2 - 1)^k (+0.6535 nats at F_25 vs F_5^{otimes 2}), composite gcd(d,6)=1 CRT lower bounds, universal Riemannian stationarity nabla_{CP^{q^2-1}} M_2 = 0, and boundary sharpness at p = 3.
+   - [PAPER-PROOF] Exact M_2 = ln(q^4 / (2q^2 - 1)), Schmidt spectrum ((2/q)^((q-1)/2), 1/q, 0^((q-1)/2)), purity (2q-1)/q^2, S_1 = log_2(q) - (q-1)/q, matching Table 2 Max 1 of Knipfer et al. at q = 5.
+   - [OPEN] Global optimality over all C^d x C^d states (10-seed study H3 beats 1,000/1,000 Haar states at p = 5, 7) and dimensions divisible by 2 or 3.
 
-## Verification Pipeline (v1.1.0)
-- Lean 4.35.0 (zero-Mathlib, 6 independent kernels): 39/39 theorems strictly within [propext, Classical.choice, Quot.sound] (pasted verbatim in README.md and checked in CI); `lake comparator --config comparator.json --paranoid` accepted by Lean default, Lean paranoid, lean4lean, nanoda, con-leche, and con-ron + live CI tamper-rejection.
-- Nine-Engine Differential Parity (`results/differential_report.json`): Python exact + 80-digit mpmath + brute-force `reference/naive_oracle.py`, Rust 1.94, strict ISO C11 + ASan/UBSan + 100k fuzz + CBMC (`B25`), x86-64 NASM (Win64 + SysV), Zig 0.17.0, C++20 (`-O0` vs `-O3`), Eshkol dual-number AD, pinned MIT QGTL+QRNG, pinned MIT Moonlab 1.2.1 WASM; includes 1,000-random-case FNV-1a parity sweep across Python, Rust, C11, and Zig.
+## Verification Pipeline (v2.0.0)
+- Lean 4.35.0 (zero-Mathlib, 6 independent kernels): 53/53 audited declarations (23 Solution, 20 Palomar, 10 NonVacuity) strictly within [propext, Classical.choice, Quot.sound] (pasted verbatim in README.md and checked in CI); `lake comparator --config palomar_comparator.json --paranoid` accepted by Lean default, Lean paranoid, lean4lean, nanoda, con-leche, and con-ron + live CI tamper-rejection.
+- Nine-Engine Differential Parity (`results/differential_report.json`): Python exact + 80-digit mpmath + brute-force `reference/naive_oracle.py`, Rust 1.94 (K4=7/3, K4=2.2992, r=179844069, 624-shift F_25), strict ISO C11 + ASan/UBSan + 100k fuzz + CBMC (`B25`), x86-64 NASM (Win64 + SysV), Zig 0.17.0, C++20 (`-O0` vs `-O3`), Eshkol dual-number AD, pinned MIT QGTL+QRNG, pinned MIT Moonlab 1.2.1 WASM; includes 1,000-random-case FNV-1a parity sweep across Python, Rust, C11, and Zig (`8e2db2e22fee224a`).
 - Testing & Static Analysis: `ruff` (0 errors), `mypy --strict` (0 errors), `cppcheck` (0 warnings), Hypothesis `1,000`-case property suites on both `oracle.py` and `eshkol_eval.py`, 8/8 (100%) real source-code mutation suite, 10-seed pre-registered study with true-null negative control `H0_null` and Monte Carlo power check.
 - White paper: Tectonic AMS-LaTeX (`dist/Donahue_2026_nonlocal_magic_spectral_frontier.pdf`, 0.00pt overfulls, 0 warnings) + clean-room verified `dist/arxiv_submission.tar.gz` + SLSA provenance + RFC 3161 + OpenTimestamps + SWHID.

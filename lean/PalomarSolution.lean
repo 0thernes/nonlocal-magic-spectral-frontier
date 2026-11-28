@@ -258,6 +258,26 @@ private theorem N_CB_eq_lib (n r0 r1 r2 r3 s0 s1 s2 s3 : Nat) :
   rw [sumRange_eq_lib]; apply NonlocalMagic.sumRange_congr; intro u _
   rw [sumRange_eq_lib]; rfl
 
+private theorem F2_eq_lib (n u2 u3 : Nat) :
+    F2 n u2 u3 = NonlocalMagic.Pillar1.F2 n u2 u3 := by
+  unfold F2 NonlocalMagic.Pillar1.F2
+  rw [sumRange_eq_lib]; apply NonlocalMagic.sumRange_congr; intro w2 _
+  rw [sumRange_eq_lib]; rfl
+
+private theorem F3_eq_lib (n a0 a1 a2 : Nat) :
+    F3 n a0 a1 a2 = NonlocalMagic.Pillar1.F3 n a0 a1 a2 := by
+  unfold F3 NonlocalMagic.Pillar1.F3
+  rw [sumRange_eq_lib]; apply NonlocalMagic.sumRange_congr; intro w0 _
+  rw [sumRange_eq_lib]; apply NonlocalMagic.sumRange_congr; intro w1 _
+  rw [sumRange_eq_lib]; rfl
+
+private theorem F123_eq_lib (n q1 q2 q3 : Nat) :
+    F123 n q1 q2 q3 = NonlocalMagic.Pillar1.F123 n q1 q2 q3 := by
+  unfold F123 NonlocalMagic.Pillar1.F123
+  rw [sumRange_eq_lib]; apply NonlocalMagic.sumRange_congr; intro w1 _
+  rw [sumRange_eq_lib]; apply NonlocalMagic.sumRange_congr; intro w2 _
+  rw [sumRange_eq_lib]; rfl
+
 private theorem F4_eq_lib (n a0 a1 a2 a3 : Nat) :
     F4 n a0 a1 a2 a3 = NonlocalMagic.Pillar1.F4 n a0 a1 a2 a3 := by
   unfold F4 NonlocalMagic.Pillar1.F4
@@ -545,6 +565,85 @@ theorem p4_cubic_schmidt_column_orthogonality :
 theorem p4_cubic_schmidt_exact_purity :
     ∀ p : Nat, p % 2 = 1 → ((p - 1) / 2) * 4 + 1 = 2 * p - 1 ∧ ((p - 1) / 2) * 2 + 1 = p :=
   NonlocalMagic.Pillar4.thm_cubic_schmidt_exact_purity
+
+/-! ## 4. v2.0 Expanded Palomar Theorems (6 Additional Theorems -> 20 Total) -/
+
+theorem p1_universal_gap_c1_le_log2_7_3 :
+    ∀ (n r0 r1 r2 r3 s0 s1 s2 s3 : Nat),
+      1 ≤ r0 → 1 ≤ r1 → 1 ≤ r2 → 1 ≤ r3 →
+      1 ≤ s0 → 1 ≤ s1 → 1 ≤ s2 → 1 ≤ s3 →
+      r0 ≤ 2 ^ n → r1 ≤ 2 ^ n → r2 ≤ 2 ^ n → r3 ≤ 2 ^ n →
+      s0 ≤ 2 ^ n → s1 ≤ 2 ^ n → s2 ≤ 2 ^ n → s3 ≤ 2 ^ n →
+      3 * B20 r0 r1 r2 r3 s0 s1 s2 s3 ≤ 7 * N_CB n r0 r1 r2 r3 s0 s1 s2 s3 := by
+  intro n r0 r1 r2 r3 s0 s1 s2 s3 hr0 hr1 hr2 hr3 hs0 hs1 hs2 hs3 mr0 mr1 mr2 mr3 ms0 ms1 ms2 ms3
+  rw [B20_eq_lib, N_CB_eq_lib]
+  exact NonlocalMagic.Pillar1.thm_universal_gap_c1_le_log2_7_3 n r0 r1 r2 r3 s0 s1 s2 s3
+    hr0 hr1 hr2 hr3 hs0 hs1 hs2 hs3 mr0 mr1 mr2 mr3 ms0 ms1 ms2 ms3
+
+theorem p1_exact_j1_decoupling :
+    (∀ n t a0 a1 a2 : Nat, a0 ≤ 2 ^ t → 2 ^ t ≤ a1 → a1 ≤ a2 → a2 ≤ 2 ^ n → t ≤ n →
+      F3 n a0 a1 a2 = a0 * F2 n a1 a2) ∧
+    (∀ n t a0 a1 a2 a3 : Nat, a0 ≤ 2 ^ t → 2 ^ t ≤ a1 → a1 ≤ a2 → a2 ≤ a3 → a3 ≤ 2 ^ n → t ≤ n →
+      F4 n a0 a1 a2 a3 = a0 * F123 n a1 a2 a3) :=
+  ⟨fun n t a0 a1 a2 h0 h1 h12 h2n ht => by
+    rw [F3_eq_lib, F2_eq_lib]
+    exact NonlocalMagic.Pillar1.F3_exact_decouple_j1 h0 h1 h12 h2n ht,
+   fun n t a0 a1 a2 a3 h0 h1 h12 h23 h3n ht => by
+    rw [F4_eq_lib, F123_eq_lib]
+    exact NonlocalMagic.Pillar1.F4_exact_decouple_j1 h0 h1 h12 h23 h3n ht⟩
+
+theorem p1_super_jacobsthal_r179844069 :
+    N4_rec 32 179844069 = 455008928643454880630089019579769 ∧
+    2299135466980 * N4_rec 32 179844069 < 1000000000000 * 179844069 ^ 4 := by
+  decide
+
+theorem p2_d8_quasispin_sign_dichotomy :
+    ∀ d : Nat, d % 2 = 0 →
+      ((((d : Int) - 2) / 2 - 5 = -2) ↔ d = 8) ∧
+      (16 ≤ d → 0 < ((d : Int) - 2) / 2 - 5) :=
+  NonlocalMagic.Pillar2.thm_d8_quasispin_sign_dichotomy
+
+theorem p3_kronecker_karamata_majorization :
+    ∀ (F : Type) [LinOrdField F] (C : ConvexWithSubgrad F) (n m : Nat) (x y a b : Nat → F),
+      (∀ i, i < n → LinOrdField.le LinOrdField.zero (x i)) →
+      (∀ i, i < n → LinOrdField.le LinOrdField.zero (y i)) →
+      (∀ i, i + 1 < n → LinOrdField.le (x (i + 1)) (x i)) →
+      (∀ k, k ≤ n → LinOrdField.le (fsumRange k x) (fsumRange k y)) →
+      fsumRange n x = fsumRange n y →
+      (∀ j, j < m → LinOrdField.le LinOrdField.zero (a j)) →
+      (∀ j, j < m → LinOrdField.le LinOrdField.zero (b j)) →
+      (∀ j, j + 1 < m → LinOrdField.le (a (j + 1)) (a j)) →
+      (∀ k, k ≤ m → LinOrdField.le (fsumRange k a) (fsumRange k b)) →
+      fsumRange m a = fsumRange m b →
+      LinOrdField.le
+        (fsumRange n (fun i => fsumRange m (fun j => C.phi (LinOrdField.mul (x i) (a j)))))
+        (fsumRange n (fun i => fsumRange m (fun j => C.phi (LinOrdField.mul (y i) (b j))))) := by
+  intro F inst C n m x y a b hx hy hxa hpxy hexy ha hb haa hpab heab
+  letI : NonlocalMagic.Pillar3.LinOrdField F := toLibField inst
+  let C' : NonlocalMagic.Pillar3.ConvexWithSubgrad F := ⟨C.phi, C.subgrad, C.subgrad_mono, C.subgrad_ineq⟩
+  have hfsum : ∀ k (g : Nat → F), fsumRange k g = NonlocalMagic.Pillar3.fsumRange k g := by
+    intro k g; induction k with | zero => rfl | succ r ih => exact congrArg (fun z => inst.add z (g r)) ih
+  have h1 : fsumRange n (fun i => fsumRange m (fun j => C.phi (inst.mul (x i) (a j)))) =
+      NonlocalMagic.Pillar3.fsumRange n (fun i => NonlocalMagic.Pillar3.fsumRange m (fun j => C'.phi (inst.mul (x i) (a j)))) := by
+    rw [hfsum]; apply NonlocalMagic.Pillar3.fsumRange_congr; intro i _; exact hfsum m _
+  have h2 : fsumRange n (fun i => fsumRange m (fun j => C.phi (inst.mul (y i) (b j)))) =
+      NonlocalMagic.Pillar3.fsumRange n (fun i => NonlocalMagic.Pillar3.fsumRange m (fun j => C'.phi (inst.mul (y i) (b j)))) := by
+    rw [hfsum]; apply NonlocalMagic.Pillar3.fsumRange_congr; intro i _; exact hfsum m _
+  rw [h1, h2]
+  exact NonlocalMagic.Pillar3.thm_kronecker_karamata_majorization C' n m x y a b hx hy hxa
+    (fun k hk => by rw [← hfsum, ← hfsum]; exact hpxy k hk)
+    (by rw [← hfsum, ← hfsum]; exact hexy)
+    ha hb haa
+    (fun k hk => by rw [← hfsum, ← hfsum]; exact hpab k hk)
+    (by rw [← hfsum, ← hfsum]; exact heab)
+
+theorem p4_prime_power_dominance_and_stationarity :
+    (∀ p k : Nat, 5 ≤ p → 2 ≤ k → 2 * (p ^ k) ^ 2 - 1 < (2 * p ^ 2 - 1) ^ k) ∧
+    (∀ q : Nat, 1 ≤ q →
+      (q ^ 2 - 1) + q ^ 2 = 2 * q ^ 2 - 1 ∧
+      q ^ 2 * ((q ^ 2 - 1) + q ^ 2) = q ^ 2 * (2 * q ^ 2 - 1)) :=
+  ⟨NonlocalMagic.Pillar4.thm_prime_power_beats_tensor,
+   NonlocalMagic.Pillar4.thm_cubic_riemannian_stationarity⟩
 
 end
 end NonlocalMagic.Palomar

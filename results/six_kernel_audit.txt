@@ -1,3 +1,33 @@
+Command exited with code 0.
+
+Command output:
+✔ [20/25] Built Challenge (1.2s)
+✔ [22/25] Built Solution (725ms)
+✔ [24/25] Built PalomarSolution (24s)
+Build completed successfully (25 jobs).
+⚠ [2/3] Built PalomarChallenge (1.3s)
+warning: PalomarChallenge.lean:243:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:252:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:261:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:273:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:280:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:284:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:293:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:297:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:308:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:318:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:324:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:331:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:337:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:344:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:350:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:359:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:366:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:371:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:377:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:394:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+WARNING: Sandbox disabled, this run is not trustworthy.
 Resolving dependencies
 Building PalomarChallenge
 ⚠ [2/3] Replayed PalomarChallenge
@@ -15,62 +45,65 @@ warning: PalomarChallenge.lean:324:8: declaration uses `sorry`
 warning: PalomarChallenge.lean:331:8: declaration uses `sorry`
 warning: PalomarChallenge.lean:337:8: declaration uses `sorry`
 warning: PalomarChallenge.lean:344:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:350:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:359:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:366:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:371:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:377:8: declaration uses `sorry`
+warning: PalomarChallenge.lean:394:8: declaration uses `sorry`
 Build completed successfully (3 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NonlocalMagic.Palomar.p1_universal_gap_c1_le_log2_3, NonlocalMagic.Palomar.p1_universal_gap_c1_le_2bits, NonlocalMagic.Palomar.p1_ag32_matroid_reduction, NonlocalMagic.Palomar.p1_jacobsthal_closed_forms, NonlocalMagic.Palomar.p1_super_jacobsthal_r43, NonlocalMagic.Palomar.p2_fano7_rank7_duality, NonlocalMagic.Palomar.p2_d8_quasispin_pair5_closure, NonlocalMagic.Palomar.p3_two_qubit_bloch_pair_bound, NonlocalMagic.Palomar.p3_karamata_convex_majorization, NonlocalMagic.Palomar.p3_h002_concavity_counterexample, NonlocalMagic.Palomar.p4_cubic_hessian_nondegenerate, NonlocalMagic.Palomar.p4_two_qudit_exact_purity, NonlocalMagic.Palomar.p4_cubic_schmidt_column_orthogonality, NonlocalMagic.Palomar.p4_cubic_schmidt_exact_purity, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PalomarChallenge
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NonlocalMagic.Palomar.p1_universal_gap_c1_le_log2_7_3, NonlocalMagic.Palomar.p1_universal_gap_c1_le_log2_3, NonlocalMagic.Palomar.p1_universal_gap_c1_le_2bits, NonlocalMagic.Palomar.p1_ag32_matroid_reduction, NonlocalMagic.Palomar.p1_exact_j1_decoupling, NonlocalMagic.Palomar.p1_jacobsthal_closed_forms, NonlocalMagic.Palomar.p1_super_jacobsthal_r43, NonlocalMagic.Palomar.p1_super_jacobsthal_r179844069, NonlocalMagic.Palomar.p2_fano7_rank7_duality, NonlocalMagic.Palomar.p2_d8_quasispin_pair5_closure, NonlocalMagic.Palomar.p2_d8_quasispin_sign_dichotomy, NonlocalMagic.Palomar.p3_two_qubit_bloch_pair_bound, NonlocalMagic.Palomar.p3_karamata_convex_majorization, NonlocalMagic.Palomar.p3_kronecker_karamata_majorization, NonlocalMagic.Palomar.p3_h002_concavity_counterexample, NonlocalMagic.Palomar.p4_cubic_hessian_nondegenerate, NonlocalMagic.Palomar.p4_two_qudit_exact_purity, NonlocalMagic.Palomar.p4_cubic_schmidt_column_orthogonality, NonlocalMagic.Palomar.p4_cubic_schmidt_exact_purity, NonlocalMagic.Palomar.p4_prime_power_dominance_and_stationarity, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PalomarChallenge
 Building PalomarSolution
 Build completed successfully (22 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NonlocalMagic.Palomar.p1_universal_gap_c1_le_log2_3, NonlocalMagic.Palomar.p1_universal_gap_c1_le_2bits, NonlocalMagic.Palomar.p1_ag32_matroid_reduction, NonlocalMagic.Palomar.p1_jacobsthal_closed_forms, NonlocalMagic.Palomar.p1_super_jacobsthal_r43, NonlocalMagic.Palomar.p2_fano7_rank7_duality, NonlocalMagic.Palomar.p2_d8_quasispin_pair5_closure, NonlocalMagic.Palomar.p3_two_qubit_bloch_pair_bound, NonlocalMagic.Palomar.p3_karamata_convex_majorization, NonlocalMagic.Palomar.p3_h002_concavity_counterexample, NonlocalMagic.Palomar.p4_cubic_hessian_nondegenerate, NonlocalMagic.Palomar.p4_two_qudit_exact_purity, NonlocalMagic.Palomar.p4_cubic_schmidt_column_orthogonality, NonlocalMagic.Palomar.p4_cubic_schmidt_exact_purity, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PalomarSolution
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NonlocalMagic.Palomar.p1_universal_gap_c1_le_log2_7_3, NonlocalMagic.Palomar.p1_universal_gap_c1_le_log2_3, NonlocalMagic.Palomar.p1_universal_gap_c1_le_2bits, NonlocalMagic.Palomar.p1_ag32_matroid_reduction, NonlocalMagic.Palomar.p1_exact_j1_decoupling, NonlocalMagic.Palomar.p1_jacobsthal_closed_forms, NonlocalMagic.Palomar.p1_super_jacobsthal_r43, NonlocalMagic.Palomar.p1_super_jacobsthal_r179844069, NonlocalMagic.Palomar.p2_fano7_rank7_duality, NonlocalMagic.Palomar.p2_d8_quasispin_pair5_closure, NonlocalMagic.Palomar.p2_d8_quasispin_sign_dichotomy, NonlocalMagic.Palomar.p3_two_qubit_bloch_pair_bound, NonlocalMagic.Palomar.p3_karamata_convex_majorization, NonlocalMagic.Palomar.p3_kronecker_karamata_majorization, NonlocalMagic.Palomar.p3_h002_concavity_counterexample, NonlocalMagic.Palomar.p4_cubic_hessian_nondegenerate, NonlocalMagic.Palomar.p4_two_qudit_exact_purity, NonlocalMagic.Palomar.p4_cubic_schmidt_column_orthogonality, NonlocalMagic.Palomar.p4_cubic_schmidt_exact_purity, NonlocalMagic.Palomar.p4_prime_power_dominance_and_stationarity, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PalomarSolution
 Running Lean paranoid kernel on solution
 Lean paranoid kernel accepts the solution
 Running lean4lean kernel on solution
-[anonymous]:thmDecl NonlocalMagic.Pillar1.thm_checkAll56Words: lean4lean took 6237
-[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k3_ok_12: lean4lean took 1514
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b2: lean4lean took 8710
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF123_ok_6: lean4lean took 1446
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch2: lean4lean took 3929
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch1: lean4lean took 5151
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch3: lean4lean took 5335
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch5: lean4lean took 4380
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch0: lean4lean took 3228
-[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch4: lean4lean took 5159
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_2: lean4lean took 1987
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.stepF4_get: lean4lean took 1310
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_13: lean4lean took 4393
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_4: lean4lean took 2626
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_5: lean4lean took 3186
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_8: lean4lean took 4066
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_7: lean4lean took 4434
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_0: lean4lean took 2582
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_10: lean4lean took 6853
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_9: lean4lean took 6826
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_6: lean4lean took 4071
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_15: lean4lean took 10141
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_14: lean4lean took 6847
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_3: lean4lean took 3198
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_11: lean4lean took 6641
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_1: lean4lean took 3673
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_12: lean4lean took 6849
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.reachF4_mem: lean4lean took 1930
-[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF123_ok_7: lean4lean took 1293
-[anonymous]:thmDecl NonlocalMagic.Pillar1.f123_k21_10_ok_0: lean4lean took 1449
-[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k3_ok_13: lean4lean took 1190
-[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k3_ok_7: lean4lean took 1291
-[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k3_ok_18: lean4lean took 2048
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b0: lean4lean took 1710
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a2: lean4lean took 2298
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a3: lean4lean took 1272
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a1: lean4lean took 3726
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a0: lean4lean took 6233
-[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b1: lean4lean took 10234
-checked 3927 declarations
+[anonymous]:thmDecl NonlocalMagic.Pillar1.thm_checkAll56Words: lean4lean took 3186
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b2: lean4lean took 4191
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch2: lean4lean took 2655
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch1: lean4lean took 3952
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch3: lean4lean took 3730
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch5: lean4lean took 2726
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch0: lean4lean took 1969
+[anonymous]:thmDecl NonlocalMagic.Pillar2.thm_fano7_duals_batch4: lean4lean took 2958
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_2: lean4lean took 1224
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f3_k3_2_ok_0: lean4lean took 1095
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_13: lean4lean took 3106
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_4: lean4lean took 1280
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_5: lean4lean took 1533
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_8: lean4lean took 1661
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_7: lean4lean took 1952
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_0: lean4lean took 1024
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_10: lean4lean took 2047
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_9: lean4lean took 2159
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_6: lean4lean took 1706
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_15: lean4lean took 4784
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_14: lean4lean took 3456
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_3: lean4lean took 1622
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_11: lean4lean took 2814
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_1: lean4lean took 1233
+[anonymous]:thmDecl _private.NonlocalMagic.Pillar1_FastAuto.0.NonlocalMagic.Pillar1.checkBisimF4_ok_12: lean4lean took 2281
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k7_3_ok_2: lean4lean took 2454
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k7_3_ok_3: lean4lean took 3427
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k7_3_ok_0: lean4lean took 11197
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k7_3_ok_4: lean4lean took 1150
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f123_k21_10_ok_0: lean4lean took 1007
+[anonymous]:thmDecl NonlocalMagic.Pillar1.f4_k7_3_ok_1: lean4lean took 1540
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b0: lean4lean took 1027
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a2: lean4lean took 1248
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a1: lean4lean took 1893
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_monos_a0: lean4lean took 3038
+[anonymous]:thmDecl _private.PalomarSolution.0.NonlocalMagic.Palomar.fano7_rows_match_b1: lean4lean took 6234
+checked 3911 declarations
 lean4lean kernel accepts the solution
 Running nanoda kernel on solution
 nanoda kernel accepts the solution
 Running con-leche kernel on solution
-con-leche: accepted 3930 declarations (--verified)
+con-leche: accepted 3914 declarations (--verified)
 con-leche kernel accepts the solution
 Running con-ron kernel on solution
-con-ron: accepted 3930 declarations (--verified)
+con-ron: accepted 3914 declarations (--verified)
 con-ron kernel accepts the solution
 Running Lean default kernel on solution
 Lean default kernel accepts the solution

@@ -17,13 +17,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN_TOKENS = ("sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler", "_native")
-EXPECTED_THEOREMS = 39
+EXPECTED_THEOREMS = 53
 
 
 def _extract_axiom_lines(text: str) -> list[str]:
+    merged: list[str] = []
+    for raw in text.splitlines():
+        if raw.startswith(" ") and merged:
+            merged[-1] = merged[-1] + " " + raw.strip()
+        else:
+            s = raw.strip()
+            if s:
+                merged.append(s)
     return [
-        ln.strip()
-        for ln in text.splitlines()
+        ln
+        for ln in merged
         if "depends on axioms:" in ln or "does not depend on any axioms" in ln
     ]
 

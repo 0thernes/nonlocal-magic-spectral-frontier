@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nonlocal-magic-spectral-frontier"
-version = "1.1.0"
+version = "2.0.0"
 description = "Machine-checked and differentially verified spectral geometry & additive combinatorics of nonlocal stabilizer Renyi entropy and two-qudit maximal magic."
 readme = "README.md"
 license = { text = "Apache-2.0" }

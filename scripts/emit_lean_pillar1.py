@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-"""Emit Lean 4 dyadic proof-tree certificates for Pillar I using minimal fast automata."""
+"""Emit Lean 4 dyadic proof-tree certificates for Pillar I (v2.0: K4 = 7/3 via exact j=1 decoupling)."""
 
 from __future__ import annotations
 
@@ -87,24 +87,25 @@ def emit_tree_module(mod_name: str, cert_file: str, check_fn: str, prefix: str) 
         )
     lines.extend(["", "end NonlocalMagic.Pillar1"])
     out_path = LEAN_DIR / f"{mod_name}.lean"
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     print(f"Wrote {out_path} ({len(lines)} lines, {len(roots)} roots, {data['stats']['leaves']} leaves)")
 
 
 def main() -> None:
-    emit_tree_module("Pillar1_CertF2", "F2_K3_2.json", "checkTree2 F2_fast", "f2_k3_2")
-    emit_tree_module("Pillar1_CertF3", "F3_K2.json", "checkTree3 F3_fast", "f3_k2")
+    emit_tree_module("Pillar1_CertF2", "F2_K7_5.json", "checkTree2 F2_fast", "f2_k7_5")
+    emit_tree_module("Pillar1_CertF3", "F3_K3_2.json", "checkTree3 F3_fast", "f3_k3_2")
     emit_tree_module("Pillar1_CertF123", "F123_K21_10.json", "checkTree3 F123_fast", "f123_k21_10")
-    emit_tree_module("Pillar1_CertF4_K4", "F4_K4_D3.json", "checkTree4 F4_fast", "f4_k4")
-    # K4=3 (24 asymmetric roots, 2,769 leaves, split into 2 small 12-root modules!)
-    data3 = json.loads((CERT_DIR / "F4_K3_D3.json").read_text(encoding="utf-8"))
-    roots3 = data3["roots"]
-    mid = len(roots3) // 2
-    for half, (lo, hi) in enumerate([(0, mid), (mid, len(roots3))]):
+
+    # K4 = 7/3 (6 asymmetric D=(0,2,1) roots, 3,927 leaves, split into 2 balanced modules of 3 roots each!)
+    data73 = json.loads((CERT_DIR / "F4_K7_3_D021.json").read_text(encoding="utf-8"))
+    roots73 = data73["roots"]
+    # Balance leaves across Part1 (root 0 = 2009 leaves) and Part2 (roots 1..5 = 1918 leaves)!
+    splits = [(0, 1), (1, len(roots73))]
+    for half, (lo, hi) in enumerate(splits):
         lines = [
             "-- SPDX-License-Identifier: Apache-2.0",
             "-- Copyright (c) 2026 Alexander Stephen Donahue",
-            f"-- Auto-generated from data/certificates/F4_K3_D3.json (roots {lo}..{hi-1}).",
+            f"-- Auto-generated from data/certificates/F4_K7_3_D021.json (roots {lo}..{hi-1}).",
             "module",
             "",
             "public import NonlocalMagic.Pillar1_FastAuto",
@@ -113,21 +114,21 @@ def main() -> None:
             "",
         ]
         for idx in range(lo, hi):
-            r = roots3[idx]
+            r = roots73[idx]
             expr = emit_dtree(r["tree"], tuple(r["l"]), tuple(r["u"]))
-            lines.append(f"@[expose] public def f4_k3_tree_{idx} : DTree :=")
+            lines.append(f"@[expose] public def f4_k7_3_tree_{idx} : DTree :=")
             lines.append(f"  {expr}")
             lines.append("")
         for idx in range(lo, hi):
-            r = roots3[idx]
+            r = roots73[idx]
             l_args = " ".join(str(x) for x in r["l"])
             u_args = " ".join(str(x) for x in r["u"])
             lines.append(
-                f"public theorem f4_k3_ok_{idx} : checkTree4 F4_fast 3 1 {l_args} {u_args} f4_k3_tree_{idx} = true := by decide"
+                f"public theorem f4_k7_3_ok_{idx} : checkTree4 F4_fast 7 3 {l_args} {u_args} f4_k7_3_tree_{idx} = true := by decide"
             )
         lines.extend(["", "end NonlocalMagic.Pillar1"])
-        out_path = LEAN_DIR / f"Pillar1_CertF4_K3_Part{half+1}.lean"
-        out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        out_path = LEAN_DIR / f"Pillar1_CertF4_K7_3_Part{half+1}.lean"
+        out_path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
         print(f"Wrote {out_path} ({len(lines)} lines, roots {lo}..{hi-1})")
 
 

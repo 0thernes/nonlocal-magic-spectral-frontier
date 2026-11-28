@@ -344,5 +344,58 @@ theorem p4_cubic_schmidt_column_orthogonality :
 theorem p4_cubic_schmidt_exact_purity :
     ∀ p : Nat, p % 2 = 1 → ((p - 1) / 2) * 4 + 1 = 2 * p - 1 ∧ ((p - 1) / 2) * 2 + 1 = p := by sorry
 
+/-! ## 7. v2.0 Expanded Palomar Challenge Theorems (6 Additional Theorems -> 20 Total) -/
+
+/-- P1-6 (v2.0): Unconditional all-`N` universal gap `3 * B20 ≤ 7 * N_CB` (`c₁ ≤ log₂(7/3) ≈ 1.22239` bits). -/
+theorem p1_universal_gap_c1_le_log2_7_3 :
+    ∀ (n r0 r1 r2 r3 s0 s1 s2 s3 : Nat),
+      1 ≤ r0 → 1 ≤ r1 → 1 ≤ r2 → 1 ≤ r3 →
+      1 ≤ s0 → 1 ≤ s1 → 1 ≤ s2 → 1 ≤ s3 →
+      r0 ≤ 2 ^ n → r1 ≤ 2 ^ n → r2 ≤ 2 ^ n → r3 ≤ 2 ^ n →
+      s0 ≤ 2 ^ n → s1 ≤ 2 ^ n → s2 ≤ 2 ^ n → s3 ≤ 2 ^ n →
+      3 * B20 r0 r1 r2 r3 s0 s1 s2 s3 ≤ 7 * N_CB n r0 r1 r2 r3 s0 s1 s2 s3 := by sorry
+
+/-- P1-7 (v2.0): Exact zero-loss `j = 1` decoupling laws (`F3 = a0 * F2` and `F4 = a0 * F123`). -/
+theorem p1_exact_j1_decoupling :
+    (∀ n t a0 a1 a2 : Nat, a0 ≤ 2 ^ t → 2 ^ t ≤ a1 → a1 ≤ a2 → a2 ≤ 2 ^ n → t ≤ n →
+      F3 n a0 a1 a2 = a0 * F2 n a1 a2) ∧
+    (∀ n t a0 a1 a2 a3 : Nat, a0 ≤ 2 ^ t → 2 ^ t ≤ a1 → a1 ≤ a2 → a2 ≤ a3 → a3 ≤ 2 ^ n → t ≤ n →
+      F4 n a0 a1 a2 a3 = a0 * F123 n a1 a2 a3) := by sorry
+
+/-- P1-8 (v2.0): Record super-Jacobsthal lower bound `r = 179,844,069` (`K* > 2.299135466980`, `c₁ ≥ 1.201091473` bits). -/
+theorem p1_super_jacobsthal_r179844069 :
+    N4_rec 32 179844069 = 455008928643454880630089019579769 ∧
+    2299135466980 * N4_rec 32 179844069 < 1000000000000 * 179844069 ^ 4 := by sorry
+
+/-- P2-3 (v2.0): Exact `d = 8` fermionic quasispin sign dichotomy (`coeff = -2 ↔ d = 8`, `> 0` for `d ≥ 16`). -/
+theorem p2_d8_quasispin_sign_dichotomy :
+    ∀ d : Nat, d % 2 = 0 →
+      ((((d : Int) - 2) / 2 - 5 = -2) ↔ d = 8) ∧
+      (16 ≤ d → 0 < ((d : Int) - 2) / 2 - 5) := by sorry
+
+/-- P3-4 (v2.0): Universal Kronecker-product Karamata majorization over ANY `LinOrdField F` & convex `φ`. -/
+theorem p3_kronecker_karamata_majorization :
+    ∀ (F : Type) [LinOrdField F] (C : ConvexWithSubgrad F) (n m : Nat) (x y a b : Nat → F),
+      (∀ i, i < n → LinOrdField.le LinOrdField.zero (x i)) →
+      (∀ i, i < n → LinOrdField.le LinOrdField.zero (y i)) →
+      (∀ i, i + 1 < n → LinOrdField.le (x (i + 1)) (x i)) →
+      (∀ k, k ≤ n → LinOrdField.le (fsumRange k x) (fsumRange k y)) →
+      fsumRange n x = fsumRange n y →
+      (∀ j, j < m → LinOrdField.le LinOrdField.zero (a j)) →
+      (∀ j, j < m → LinOrdField.le LinOrdField.zero (b j)) →
+      (∀ j, j + 1 < m → LinOrdField.le (a (j + 1)) (a j)) →
+      (∀ k, k ≤ m → LinOrdField.le (fsumRange k a) (fsumRange k b)) →
+      fsumRange m a = fsumRange m b →
+      LinOrdField.le
+        (fsumRange n (fun i => fsumRange m (fun j => C.phi (LinOrdField.mul (x i) (a j)))))
+        (fsumRange n (fun i => fsumRange m (fun j => C.phi (LinOrdField.mul (y i) (b j))))) := by sorry
+
+/-- P4-5 (v2.0): Strict prime-power dominance (`2(p^k)² - 1 < (2p² - 1)^k`) & universal Riemannian stationarity. -/
+theorem p4_prime_power_dominance_and_stationarity :
+    (∀ p k : Nat, 5 ≤ p → 2 ≤ k → 2 * (p ^ k) ^ 2 - 1 < (2 * p ^ 2 - 1) ^ k) ∧
+    (∀ q : Nat, 1 ≤ q →
+      (q ^ 2 - 1) + q ^ 2 = 2 * q ^ 2 - 1 ∧
+      q ^ 2 * ((q ^ 2 - 1) + q ^ 2) = q ^ 2 * (2 * q ^ 2 - 1)) := by sorry
+
 end
 end NonlocalMagic.Palomar

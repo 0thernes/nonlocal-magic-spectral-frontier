@@ -38,7 +38,7 @@ jobs:
           lake build --wfail
           lake build PalomarChallenge
 
-      - name: Audit axioms (39 theorems + README verbatim match) & leanchecker (--fresh)
+      - name: Audit axioms (53 theorems + README verbatim match) & leanchecker (--fresh)
         run: |
           cd lean
           lake env lean VerifyAxioms.lean | tee ../results/lean_axioms.txt
@@ -51,14 +51,14 @@ jobs:
         run: |
           cd lean
           lake check --paranoid
-          lake comparator --config comparator.json --paranoid
+          lake comparator --config palomar_comparator.json --paranoid
 
       - name: Tamper-rejection verification (mutated PalomarChallenge MUST fail)
         run: |
           cd lean
           cp PalomarChallenge.lean PalomarChallenge.lean.bak
-          python3 -c 'p = "PalomarChallenge.lean"; s = open(p).read(); target = "≤ 3 * N_CB n"; assert target in s; open(p, "w").write(s.replace(target, "≤ 2 * N_CB n"))'
-          if lake comparator --config comparator.json; then
+          python3 -c 'p = "PalomarChallenge.lean"; s = open(p).read(); target = "3 * B20 r s ≤ 7 * N_CB n r s"; assert target in s; open(p, "w").write(s.replace(target, "3 * B20 r s ≤ 6 * N_CB n r s"))'
+          if lake comparator --config palomar_comparator.json; then
             echo "ERROR: comparator accepted a tampered challenge!" >&2
             mv PalomarChallenge.lean.bak PalomarChallenge.lean
             exit 1
@@ -79,7 +79,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
-      - name: Clippy, check, test, and live K4=5/2 + 2^20 sweep + 1,000-case digest
+      - name: Clippy, check, test, and live K4=7/3 & K4=2.2992 + r=179844069 + F_25 + 1k digest
         working-directory: native/rust
         run: |
           cargo clippy --all-targets -- -D warnings

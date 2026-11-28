@@ -52,33 +52,34 @@ def fig1_universal_gap_frontier() -> None:
 
     ax1.plot(rs, bits, color="#1f4e79", linewidth=1.1, label=r"Diagonal $\log_2(r^4 / N_4(r))$")
     ax1.axhline(math.log2(85 / 37), color="#c0392b", linestyle="--", linewidth=1.1, label=r"Jacobsthal limit $\log_2(85/37) \approx 1.19994$")
-    ax1.axhline(math.log2(2.5), color="#1e8449", linestyle="-.", linewidth=1.2, label=r"Rust cert $K_4 = 5/2$ ($1.32193$ bits)")
-    ax1.axhline(math.log2(3.0), color="#7d3c98", linestyle=":", linewidth=1.3, label=r"Lean 4 cert $K_4 = 3$ ($1.58496$ bits)")
+    ax1.axhline(math.log2(2.2992), color="#117864", linestyle="-", linewidth=1.2, label=r"Rust v2.0 $K_4 = 2.2992$ ($1.20113$ bits)")
+    ax1.axhline(math.log2(7 / 3), color="#7d3c98", linestyle="-.", linewidth=1.3, label=r"Lean 4 v2.0 $K_4 = 7/3$ ($1.22239$ bits)")
+    ax1.axhline(math.log2(3.0), color="#95a5a6", linestyle=":", linewidth=1.1, label=r"v1.1 Lean $K_4 = 3$ ($1.58496$ bits)")
     ax1.scatter([43], [math.log2((43**4) / n4_rec(43))], color="#d35400", zorder=5, s=36, label=r"$r=43$ ($1.20071$ bits)")
     ax1.set_xscale("log", base=2)
     ax1.set_xlabel(r"Diagonal rank $r$ ($\log_2$ scale)")
     ax1.set_ylabel(r"Additive gap $c_1(r) = \log_2(r^4 / N_4(r))$ (bits)")
-    ax1.set_title("(a) Diagonal Gap Landscape vs. Certified Bounds")
-    ax1.set_ylim(-0.05, 1.75)
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.92)
+    ax1.set_title("(a) Diagonal Gap Landscape vs. Certified Bounds (v2.0)")
+    ax1.set_ylim(-0.05, 1.72)
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=7.4)
 
     # Bar comparison of multiplicative / additive universal constants
     labels = [
-        "Sierant (2026)\nThm. 3",
-        "This work\nLean $K_4=4$",
-        "This work\nLean $K_4=3$",
-        "This work\nRust $K_4=5/2$",
-        "Lower bound\n$r=175{,}629$",
+        "Sierant\nThm. 3",
+        "v1.1 Lean\n$K_4=3$",
+        "v2.0 Lean\n$K_4=7/3$",
+        "v2.0 Rust\n$2.2992$",
+        "Lower bd.\n$r\\approx 1.8\\!\\times\\!10^8$",
     ]
-    c1_vals = [4.0, 2.0, math.log2(3.0), math.log2(2.5), math.log2((175629**4) / n4_rec(175629))]
-    colors = ["#7f8c8d", "#2980b9", "#7d3c98", "#1e8449", "#c0392b"]
+    c1_vals = [4.0, math.log2(3.0), math.log2(7.0 / 3.0), math.log2(2.2992), math.log2((179844069**4) / n4_rec(179844069))]
+    colors = ["#7f8c8d", "#9b59b6", "#6c3483", "#117864", "#c0392b"]
     bars = ax2.bar(range(len(labels)), c1_vals, color=colors, width=0.62, edgecolor="#222222", linewidth=0.6)
     for rect, v in zip(bars, c1_vals):
-        ax2.text(rect.get_x() + rect.get_width() / 2.0, v + 0.08, f"{v:.3f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+        ax2.text(rect.get_x() + rect.get_width() / 2.0, v + 0.08, f"{v:.4f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
     ax2.set_xticks(range(len(labels)))
-    ax2.set_xticklabels(labels, fontsize=7.6)
+    ax2.set_xticklabels(labels, fontsize=7.4)
     ax2.set_ylabel(r"Universal additive gap $c_1$ (bits)")
-    ax2.set_title(r"(b) All-$N$ Universal Constant Tightening")
+    ax2.set_title(r"(b) All-$N$ Tightening (40.5 $\mu$-bit Residual)")
     ax2.set_ylim(0, 4.55)
 
     fig.tight_layout()
@@ -180,13 +181,19 @@ def fig4_qudit_cubic_pareto() -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.0, 3.6))
 
-    ax1.plot(primes, m2_exact, "o-", color="#7d3c98", linewidth=1.5, markersize=4.5, label=r"Exact $M_2(|\Psi_{\mathrm{cubic}}(p,\nu)\rangle) = \ln\!\left(\frac{p^4}{2p^2-1}\right)$")
-    ax1.plot(primes, m2_asymp, "--", color="#7f8c8d", linewidth=1.1, label=r"Asymptotic $2\ln p - \ln 2$")
-    ax1.scatter([5], [m2_exact[0]], color="#c0392b", s=55, zorder=6, label=r"$p=5$: Table 2 Max 1 ($M_2 = \ln(625/49)$)")
-    ax1.set_xlabel(r"Prime local dimension $p \geq 5$")
+    ax1.plot(primes, m2_exact, "o-", color="#7d3c98", linewidth=1.5, markersize=4.5, label=r"Prime-power $M_2(\mathbb{F}_q) = \ln\!\left(\frac{q^4}{2q^2-1}\right)$")
+    ax1.plot(primes, m2_asymp, "--", color="#7f8c8d", linewidth=1.1, label=r"Asymptotic $2\ln q - \ln 2$")
+    ax1.scatter([5], [m2_exact[0]], color="#c0392b", s=55, zorder=6, label=r"$p=5$: Table 2 Max 1 ($\ln\frac{625}{49}$)")
+    m2_f25 = math.log((25**4) / (2 * 25 * 25 - 1))
+    m2_5x5 = 2.0 * math.log((5**4) / (2 * 5 * 5 - 1))
+    ax1.scatter([25], [m2_f25], marker="*", color="#117864", s=110, zorder=7, label=r"$\mathbb{F}_{25}$ ($q=5^2$): $5.745$ vs $5\otimes 5$: $5.092$")
+    ax1.scatter([25], [m2_5x5], marker="x", color="#d35400", s=55, zorder=7)
+    ax1.annotate(r"$+0.653$ nats", xy=(25, m2_f25), xytext=(28.5, m2_5x5 - 0.12),
+                 arrowprops={"arrowstyle": "->", "color": "#117864", "lw": 1.1}, fontsize=7.8, color="#117864", fontweight="bold")
+    ax1.set_xlabel(r"Prime-power local dimension $q = p^k$ ($p \geq 5$)")
     ax1.set_ylabel(r"Stabilizer Rényi-2 entropy $M_2$ (nats)")
-    ax1.set_title(r"(a) Two-Qudit Cubic-Trace Magic ($5 \leq p \leq 61$)")
-    ax1.legend(loc="lower right", frameon=True)
+    ax1.set_title(r"(a) Cubic-Trace Magic & $\mathbb{F}_{25}$ Prime-Power Dominance")
+    ax1.legend(loc="lower right", frameon=True, fontsize=7.3)
 
     ax2.plot(primes, s1_bits, "s-", color="#1e8449", linewidth=1.5, markersize=4.2, label=r"Exact $S_1(|\Psi_{\mathrm{cubic}}\rangle) = \log_2 p - \frac{p-1}{p}$")
     ax2.plot(primes, s1_max, ":", color="#2c3e50", linewidth=1.2, label=r"Maximal entanglement $\log_2 p$")

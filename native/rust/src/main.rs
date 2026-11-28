@@ -321,6 +321,19 @@ fn certify_all_roots(
     kd: u128,
     max_leaves: usize,
 ) -> (bool, CertStats) {
+    let gaps = vec![d_gap; dim - 1];
+    certify_all_roots_asym(auto, dim, &gaps, kn, kd, max_leaves)
+}
+
+fn certify_all_roots_asym(
+    auto: &Automaton,
+    dim: usize,
+    d_gaps: &[u32],
+    kn: u128,
+    kd: u128,
+    max_leaves: usize,
+) -> (bool, CertStats) {
+    assert_eq!(d_gaps.len(), dim - 1);
     let mut ctx = CertCtx {
         auto,
         dim,
@@ -329,12 +342,16 @@ fn certify_all_roots(
         max_leaves,
         stats: CertStats::default(),
     };
-    let total_roots = (d_gap + 1).pow((dim - 1) as u32);
+    let mut total_roots = 1u32;
+    for &dg in d_gaps {
+        total_roots *= dg + 1;
+    }
     for mut code in 0..total_roots {
         let mut e = [0u32; 4];
         for j in 1..dim {
-            let d = code % (d_gap + 1);
-            code /= d_gap + 1;
+            let base = d_gaps[j - 1] + 1;
+            let d = code % base;
+            code /= base;
             e[j] = e[j - 1] + d;
         }
         let mut l = [0u64; 4];
@@ -348,6 +365,55 @@ fn certify_all_roots(
         }
     }
     (true, ctx.stats)
+}
+
+/// Exact verification of the non-prime Galois field `F_{25} = F_5[u]/(u^2 - 2)` (`q = 25, nu = u`)
+/// cubic-trace Hessian non-degeneracy across all 624 nonzero shifts and exact Schmidt Gram matrix.
+fn verify_pillar4_f25() -> bool {
+    let f25_mul = |x: (u64, u64), y: (u64, u64)| -> (u64, u64) {
+        ((x.0 * y.0 + 2 * x.1 * y.1) % 5, (x.0 * y.1 + x.1 * y.0) % 5)
+    };
+    let f25_sub = |x: (u64, u64), y: (u64, u64)| -> (u64, u64) {
+        ((x.0 + 5 - y.0) % 5, (x.1 + 5 - y.1) % 5)
+    };
+    let nu = (0u64, 1u64);
+    let elems: Vec<(u64, u64)> = (0..5)
+        .flat_map(|a| (0..5).map(move |b| (a, b)))
+        .collect();
+    // 1. Check nu = u is a non-square in F_25
+    for &z in &elems {
+        assert_ne!(f25_mul(z, z), nu);
+    }
+    // 2. Check Hessian norm a0^2 - nu * a1^2 != 0 for ALL 624 nonzero shifts (a0, a1) in F_25^2
+    for &a0 in &elems {
+        for &a1 in &elems {
+            if a0 == (0, 0) && a1 == (0, 0) {
+                continue;
+            }
+            let det = f25_sub(f25_mul(a0, a0), f25_mul(nu, f25_mul(a1, a1)));
+            assert_ne!(det, (0, 0), "F25 Hessian degenerate at ({a0:?}, {a1:?})");
+        }
+    }
+    // 3. Exact Schmidt Gram matrix tr(G^2) = 25^2 * (2*25 - 1) = 30625, and strict dominance 1249 < 2401
+    let mut tr_g2: u128 = 0;
+    for &x1 in &elems {
+        for &y1 in &elems {
+            let x1_sq = f25_mul(x1, x1);
+            let y1_sq = f25_mul(y1, y1);
+            let g_val = if x1_sq == y1_sq { 25u128 } else { 0u128 };
+            let neg_y1 = ((5 - y1.0) % 5, (5 - y1.1) % 5);
+            let expected = if x1 == y1 || x1 == neg_y1 { 25u128 } else { 0u128 };
+            assert_eq!(g_val, expected);
+            tr_g2 += g_val * g_val;
+        }
+    }
+    let q = elems.len() as u128;
+    let stab_num = 2 * q * q - 1;
+    let tensor_num = (2 * 5u128 * 5u128 - 1).pow(2);
+    assert_eq!(tr_g2, q * q * (2 * q - 1));
+    assert_eq!(stab_num, 1249);
+    assert!(stab_num < tensor_num);
+    true
 }
 
 fn is_prime(p: u64) -> bool {
@@ -590,43 +656,79 @@ fn run_all(as_json: bool) {
     assert_eq!(sample_b20, b56_min([13, 19, 23, 29, 17, 21, 27, 31]));
     assert!(sample_b20 <= 3 * sample_ncb);
 
-    // Live branch-and-bound certificates: F2(3/2, D=1), F3(2, D=3), F123(21/10, D=3), F4(4, D=3), F4(3, D=3), AND F4(5/2, D=5)!
+    // Live branch-and-bound certificates (v2.0 exact j=1 decoupling D_1 = 0 + v1.1 baselines):
+    // Tails for D=(0,2,1): j=1 exact decoupling 21/10 = 2.10, j=2 (5/4)^2*(7/5) = 35/16 = 2.1875, j=3 (3/2)^2 = 9/4 = 2.25!
+    // ALL THREE tails are <= 2.25 < 2.2992 < 7/3, so K4 = 22992/10000 = 2.2992 is 100% UNCONDITIONAL ALL-N!
     let (ok_f2, st_f2) = certify_all_roots(&f2, 2, 1, 3, 2, 1_000);
+    let (ok_f2_75, st_f2_75) = certify_all_roots(&f2, 2, 2, 7, 5, 1_000);
     let (ok_f3, st_f3) = certify_all_roots(&f3, 3, 3, 2, 1, 10_000);
-    let (ok_f123, st_f123) = certify_all_roots(&f123, 3, 3, 21, 10, 20_000);
+    let (ok_f3_32, st_f3_32) = certify_all_roots_asym(&f3, 3, &[0, 1], 3, 2, 5_000);
+    let (ok_f123, st_f123) = certify_all_roots_asym(&f123, 3, &[3, 2], 21, 10, 20_000);
     let (ok_f4_4, st_f4_4) = certify_all_roots(&f4, 4, 3, 4, 1, 50_000);
     let (ok_f4_3, st_f4_3) = certify_all_roots(&f4, 4, 3, 3, 1, 50_000);
-    // Frontier push: K4 = 5/2 (c1 <= log2(2.5) ≈ 1.32193 bits) at D = 5!
-    // Tail check: (33/32)^3 * (21/10) = 754677/327680 = 2.30309143... <= 2.5!
     let (ok_f4_25, st_f4_25) = certify_all_roots(&f4, 4, 5, 5, 2, 600_000);
-    assert!(ok_f2 && ok_f3 && ok_f123 && ok_f4_4 && ok_f4_3 && ok_f4_25);
+    let (ok_f4_73, st_f4_73) = certify_all_roots_asym(&f4, 4, &[0, 2, 1], 7, 3, 20_000);
+    // v2.0 Rust exact frontier: K4 = 22992/10000 = 2.2992 (c1 <= 1.2011320 bits — 40.5 micro-bit gap!)
+    let (ok_f4_22992, st_f4_22992) = certify_all_roots_asym(&f4, 4, &[0, 2, 1], 22992, 10000, 100_000);
+    assert!(
+        ok_f2
+            && ok_f2_75
+            && ok_f3
+            && ok_f3_32
+            && ok_f123
+            && ok_f4_4
+            && ok_f4_3
+            && ok_f4_25
+            && ok_f4_73
+            && ok_f4_22992
+    );
 
-    // Exact diagonal sweep up to r = 1_048_576 (2^20)
+    // Verify new record lower bound r = 179,844,069 (exact u128 + 256-bit cross-multiply!)
+    let r_rec: u64 = 179_844_069;
+    let n4_r_rec: u128 = n4_rec(r_rec);
+    assert_eq!(n4_r_rec, 455_008_928_643_454_880_630_089_019_579_769u128);
+    let r_rec_128 = r_rec as u128;
+    let r_rec_4 = r_rec_128 * r_rec_128 * r_rec_128 * r_rec_128;
+    assert!(mul_u128_gt(1_000_000_000_000u128, r_rec_4, 2_299_135_466_980u128, n4_r_rec));
+    let r_rec_ratio = (r_rec_4 as f64) / (n4_r_rec as f64);
+
+    // Exhaustive diagonal sweep up to r = 1_048_576 (2^20)
     let (best_r, best_r4, best_n4) = sweep_diagonal(1 << 20);
     let best_ratio = (best_r4 as f64) / (best_n4 as f64);
 
-    // Pillar IV across all primes 5 <= p <= 61
+    // Pillar IV across all primes 5 <= p <= 61 + non-prime Galois field F_25 (q = 25 = 5^2)
     let (n_primes, prime_pairs) = verify_pillar4_primes(61);
     assert_eq!(n_primes, 16);
+    let f25_ok = verify_pillar4_f25();
+    assert!(f25_ok);
 
     // 1,000-case deterministic cross-language differential parity digest (Build Standard B11)
     let batch_digest = batch1000_parity_digest(&f4, &f123, &ncb);
 
     if as_json {
         println!(
-            "{{\"engine\":\"rust-1.94-zero-dep\",\"f4_21\":{},\"f4_43\":{},\"f123_347\":{},\"f123_22\":{},\"sample_b20\":{},\"sample_ncb\":{},\"certs\":{{\"F2_3_2_D1\":{},\"F3_2_D3\":{},\"F123_21_10_D3\":{},\"F4_4_D3\":{},\"F4_3_D3\":{},\"F4_5_2_D5\":{}}},\"sweep_2pow20\":{{\"best_r\":{},\"best_r4\":{},\"best_n4\":{},\"best_ratio\":{:.12},\"best_bits\":{:.12}}},\"pillar4_primes_verified\":{},\"pillar4_max_p\":{},\"batch1000_digest\":\"{:016x}\"}}",
+            "{{\"engine\":\"rust-1.94-zero-dep\",\"f4_21\":{},\"f4_43\":{},\"f4_179844069\":{},\"f123_347\":{},\"f123_22\":{},\"sample_b20\":{},\"sample_ncb\":{},\"certs\":{{\"F2_3_2_D1\":{},\"F2_7_5_D2\":{},\"F3_2_D3\":{},\"F3_3_2_D01\":{},\"F123_21_10_D32\":{},\"F4_4_D3\":{},\"F4_3_D3\":{},\"F4_5_2_D5\":{},\"F4_7_3_D021\":{},\"F4_22992_10000_D021\":{}}},\"record_lb_r179844069\":{{\"r\":{},\"n4\":{},\"ratio\":{:.12},\"bits\":{:.12}}},\"sweep_2pow20\":{{\"best_r\":{},\"best_r4\":{},\"best_n4\":{},\"best_ratio\":{:.12},\"best_bits\":{:.12}}},\"pillar4_primes_verified\":{},\"pillar4_max_p\":{},\"pillar4_f25_verified\":{},\"batch1000_digest\":\"{:016x}\"}}",
             f4_21,
             f4_43,
+            n4_r_rec,
             f123_347,
             f123_22,
             sample_b20,
             sample_ncb,
             st_f2.leaves,
+            st_f2_75.leaves,
             st_f3.leaves,
+            st_f3_32.leaves,
             st_f123.leaves,
             st_f4_4.leaves,
             st_f4_3.leaves,
             st_f4_25.leaves,
+            st_f4_73.leaves,
+            st_f4_22992.leaves,
+            r_rec,
+            n4_r_rec,
+            r_rec_ratio,
+            r_rec_ratio.log2(),
             best_r,
             best_r4,
             best_n4,
@@ -634,21 +736,26 @@ fn run_all(as_json: bool) {
             best_ratio.log2(),
             n_primes,
             prime_pairs.last().map(|x| x.0).unwrap_or(0),
+            f25_ok,
             batch_digest
         );
     } else {
-        println!("Nonlocal Magic Spectral Frontier — Rust Zero-Dep Exact Verifier");
-        println!("  F4(21) = {f4_21}, F4(43) = {f4_43}, F123(3,4,7) = {f123_347}, F123(22) = {f123_22}");
+        println!("Nonlocal Magic Spectral Frontier v2.0.0 — Rust Zero-Dep Exact Verifier");
+        println!("  F4(21) = {f4_21}, F4(43) = {f4_43}, F4(179844069) = {n4_r_rec}, F123(3,4,7) = {f123_347}, F123(22) = {f123_22}");
         println!("  Sample (13,19,23,29; 17,21,27,31): B20 = {sample_b20}, N_CB = {sample_ncb}");
         println!(
-            "  Live certificates: F2(3/2,D=1)={} leaves, F3(2,D=3)={}, F123(21/10,D=3)={}, F4(4,D=3)={}, F4(3,D=3)={}, F4(5/2,D=5)={}",
-            st_f2.leaves, st_f3.leaves, st_f123.leaves, st_f4_4.leaves, st_f4_3.leaves, st_f4_25.leaves
+            "  Live certificates: F2(7/5,D=2)={}, F3(3/2,D=(0,1))={}, F123(21/10,D=(3,2))={}, F4(7/3,D=(0,2,1))={}, F4(22992/10000,D=(0,2,1))={} leaves!",
+            st_f2_75.leaves, st_f3_32.leaves, st_f123.leaves, st_f4_73.leaves, st_f4_22992.leaves
+        );
+        println!(
+            "  Record lower bound r = {r_rec}: r^4/N4(r) = {r_rec_ratio:.12} ({:.12} bits); residual vs 2.2992 = 0.0000405 bits!",
+            r_rec_ratio.log2()
         );
         println!(
             "  Exhaustive diagonal sweep r <= 2^20: best r = {best_r}, r^4/N4(r) = {best_ratio:.10} ({:.10} bits)",
             best_ratio.log2()
         );
-        println!("  Pillar IV finite-field F_{{p^2}} cubic-trace verified for all {n_primes} primes 5 <= p <= 61.");
+        println!("  Pillar IV verified for all {n_primes} primes 5 <= p <= 61 + non-prime Galois field F_25 (q=25, nu=u).");
     }
 }
 

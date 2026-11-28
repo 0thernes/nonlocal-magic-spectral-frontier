@@ -590,6 +590,14 @@ public theorem thm_super_jacobsthal_r43 :
     N4_rec 10 43 = 1487389 ∧ 85 * N4_rec 10 43 < 37 * 43 ^ 4 := by
   decide
 
+/-- Record super-Jacobsthal diagonal witness at `r = 179844069` (`28`-bit fractal pattern
+    `0b1010101110000011001111100101`), proving `c₁* ≥ log₂(2.299135466980) = 1.201091473356` bits
+    directly in the Lean 4 kernel! -/
+public theorem thm_super_jacobsthal_r179844069 :
+    N4_rec 32 179844069 = 455008928643454880630089019579769 ∧
+    2299135466980 * N4_rec 32 179844069 < 1000000000000 * 179844069 ^ 4 := by
+  decide
+
 /-! ## Exact `256`-State Sparse Bit-Automaton (Exact `O(log M)` Equivalence!) -/
 
 /-- Exact 8-bit support mask `O(τ)` for each `τ ∈ {0..15}` on the 8 canonical `F4` constraints:
@@ -1126,5 +1134,504 @@ public theorem F4_super_collapse_j1 {n m t a0 a1 a2 a3 q1 q2 q3 : Nat}
             (w0 ^^^ w2 ^^^ w3) < a3 ∧ (w1 ^^^ w2 ^^^ w3) < a3))) :=
         sumRange_mono a0 _ _ hinner
     _ ≤ _ := sumRange_mono_bound ha0_n _
+
+/-! ## Exact Zero-Loss `j = 1` Decoupling Laws (`F3 = a0 * F2` and `F4 = a0 * F123`)
+
+Whenever `a0 ≤ 2^t ≤ a1 ≤ ...`, EVERY slice `w0 < a0` has the EXACT SAME cardinality as `w0 = 0`,
+proved by a constructive per-block XOR bijection on the low `t` bits `(r1, r2, r3) ∈ [0, 2^t)^3`
+with ZERO rounding loss! This collapses `D₁ = 0` unconditionally for both `F3` and `F4`. -/
+
+private theorem lt_div_pow2_iff {t q r a : Nat} (hr : r < 2 ^ t) :
+    q * 2 ^ t + r < a ↔ q < a / 2 ^ t ∨ (q = a / 2 ^ t ∧ r < a % 2 ^ t) := by
+  have h2t : 0 < 2 ^ t := Nat.two_pow_pos t
+  have ha_sp : a = (a / 2 ^ t) * 2 ^ t + a % 2 ^ t := by
+    rw [Nat.mul_comm]; exact (Nat.div_add_mod a (2 ^ t)).symm
+  have hrem : a % 2 ^ t < 2 ^ t := Nat.mod_lt a h2t
+  constructor
+  · intro h
+    match Nat.lt_or_ge q (a / 2 ^ t) with
+    | Or.inl hlt => exact Or.inl hlt
+    | Or.inr hge =>
+      match Nat.eq_or_lt_of_le hge with
+      | Or.inl heq =>
+        right; refine ⟨heq.symm, ?_⟩
+        rw [heq] at ha_sp; omega
+      | Or.inr hgt =>
+        have hstep : (a / 2 ^ t + 1) * 2 ^ t ≤ q * 2 ^ t := Nat.mul_le_mul_right _ hgt
+        rw [Nat.add_mul, Nat.one_mul] at hstep
+        omega
+  · intro h
+    rcases h with hlt | ⟨heq, hrlt⟩
+    · have hstep : (q + 1) * 2 ^ t ≤ (a / 2 ^ t) * 2 ^ t := Nat.mul_le_mul_right _ hlt
+      rw [Nat.add_mul, Nat.one_mul] at hstep
+      omega
+    · rw [heq]; omega
+
+private theorem lt_of_div_ne {t q r1 r2 a : Nat} (hr1 : r1 < 2 ^ t) (hr2 : r2 < 2 ^ t)
+    (hne : q ≠ a / 2 ^ t) :
+    (q * 2 ^ t + r1 < a) ↔ (q * 2 ^ t + r2 < a) := by
+  rw [lt_div_pow2_iff hr1, lt_div_pow2_iff hr2]
+  constructor <;> (rintro (h | ⟨heq, _⟩); exact Or.inl h; exact absurd heq hne)
+
+private theorem xor_eq_right_zero {a b : Nat} (h : a ^^^ b = b) : a = 0 := by
+  have h1 := congrArg (fun x => x ^^^ b) h
+  simpa [Nat.xor_assoc, Nat.xor_self, Nat.xor_zero] using h1
+
+private theorem xor_eq_left_zero {a b : Nat} (h : a ^^^ b = a) : b = 0 := by
+  rw [Nat.xor_comm] at h; exact xor_eq_right_zero h
+
+private theorem xor_eq_cancel_right {a b c : Nat} (h : a ^^^ c = b ^^^ c) : a = b := by
+  have h1 := congrArg (fun x => x ^^^ c) h
+  simpa [Nat.xor_assoc, Nat.xor_self, Nat.xor_zero] using h1
+
+private theorem sumRange_zero_tail {m n : Nat} (hmn : m ≤ n) (f : Nat → Nat)
+    (hz : ∀ i, m ≤ i → i < n → f i = 0) : sumRange n f = sumRange m f := by
+  have hsp := sumRange_split m (n - m) f
+  have heq : m + (n - m) = n := by omega
+  rw [heq] at hsp
+  have htail : sumRange (n - m) (fun j => f (m + j)) = 0 := by
+    have hc := sumRange_congr (n - m) (fun j => f (m + j)) (fun _ => 0)
+      (fun j hj => hz (m + j) (by omega) (by omega))
+    rw [hc, sumRange_const, Nat.mul_zero]
+  rw [hsp, htail, Nat.add_zero]
+
+private theorem xor_shift_pair (e1 e2 : Bool) (w0 r1 r2 : Nat) :
+    (r1 ^^^ (if e1 then w0 else 0)) ^^^ (r2 ^^^ (if e2 then w0 else 0)) =
+      (if xor e1 e2 then w0 else 0) ^^^ r1 ^^^ r2 := by
+  cases e1 <;> cases e2 <;> simp only [Bool.false_eq_true, ↓reduceIte,
+    bne_self_eq_false, Bool.bne_false, Bool.false_bne, Nat.xor_zero, Nat.zero_xor]
+  · rw [Nat.xor_comm r2 w0, ← Nat.xor_assoc, Nat.xor_comm r1 w0]
+  · rw [Nat.xor_comm r1 w0]
+  · calc (r1 ^^^ w0) ^^^ (r2 ^^^ w0)
+        = r1 ^^^ (w0 ^^^ (r2 ^^^ w0)) := Nat.xor_assoc _ _ _
+      _ = r1 ^^^ (w0 ^^^ (w0 ^^^ r2)) := by rw [Nat.xor_comm r2 w0]
+      _ = r1 ^^^ r2 := by rw [xor_cancel_left]
+
+private theorem xor_shift_triple (e1 e2 e3 : Bool) (w0 r1 r2 r3 : Nat) :
+    (r1 ^^^ (if e1 then w0 else 0)) ^^^ (r2 ^^^ (if e2 then w0 else 0)) ^^^ (r3 ^^^ (if e3 then w0 else 0)) =
+      (if xor (xor e1 e2) e3 then w0 else 0) ^^^ r1 ^^^ r2 ^^^ r3 := by
+  rw [xor_shift_pair e1 e2 w0 r1 r2]
+  cases xor e1 e2 <;> cases e3 <;>
+    simp only [Bool.false_eq_true, ↓reduceIte, bne_self_eq_false,
+      Bool.bne_false, Bool.false_bne, Nat.xor_zero, Nat.zero_xor]
+  · calc r1 ^^^ r2 ^^^ (r3 ^^^ w0)
+        = (r1 ^^^ r2) ^^^ (w0 ^^^ r3) := by rw [Nat.xor_comm r3 w0]
+      _ = ((r1 ^^^ r2) ^^^ w0) ^^^ r3 := (Nat.xor_assoc _ _ _).symm
+      _ = (w0 ^^^ (r1 ^^^ r2)) ^^^ r3 := by rw [Nat.xor_comm (r1 ^^^ r2) w0]
+      _ = w0 ^^^ r1 ^^^ r2 ^^^ r3 := by rw [Nat.xor_assoc w0 r1 r2]
+  · calc w0 ^^^ r1 ^^^ r2 ^^^ (r3 ^^^ w0)
+        = (w0 ^^^ (r1 ^^^ r2)) ^^^ (w0 ^^^ r3) := by rw [Nat.xor_assoc w0 r1 r2, Nat.xor_comm r3 w0]
+      _ = w0 ^^^ ((r1 ^^^ r2) ^^^ (w0 ^^^ r3)) := Nat.xor_assoc _ _ _
+      _ = w0 ^^^ (w0 ^^^ ((r1 ^^^ r2) ^^^ r3)) := by
+            rw [← Nat.xor_assoc (r1 ^^^ r2) w0 r3, Nat.xor_comm (r1 ^^^ r2) w0, Nat.xor_assoc]
+      _ = r1 ^^^ r2 ^^^ r3 := xor_cancel_left _ _
+
+private def xorChoiceValid (f1 f2 f3 c1 c2 c3 c4 e1 e2 e3 : Bool) : Bool :=
+  (!e1 || f1) && (!e2 || f2) && (!e3 || f3) &&
+  (!c1 || xor e1 e2) && (!c2 || xor e1 e3) &&
+  (!c3 || xor e2 e3) && (!c4 || !(xor (xor e1 e2) e3))
+
+private def xorChoiceTable (f1 f2 f3 c1 c2 c3 c4 : Bool) : Bool × Bool × Bool :=
+  let cands : List (Bool × Bool × Bool) :=
+    [(false,false,false), (true,false,false), (false,true,false), (false,false,true),
+     (true,true,false), (true,false,true), (false,true,true), (true,true,true)]
+  match cands.find? (fun t => xorChoiceValid f1 f2 f3 c1 c2 c3 c4 t.1 t.2.1 t.2.2) with
+  | some t => t
+  | none => (false, false, false)
+
+private theorem xorChoiceTable_ok (f1 f2 f3 c1 c2 c3 c4 : Bool)
+    (h1  : (!(c1 && c2 && c3)) = true)
+    (h2  : (!(!f1 && !f2 && c1)) = true)
+    (h3  : (!(!f1 && !f3 && c2)) = true)
+    (h4  : (!(!f2 && !f3 && c3)) = true)
+    (h5  : (!(!f1 && c3 && c4)) = true)
+    (h6  : (!(!f2 && c2 && c4)) = true)
+    (h7  : (!(!f3 && c1 && c4)) = true)
+    (h8  : (!(f2 && !f3 && c1 && c2)) = true)
+    (h9  : (!(f1 && !f3 && c1 && c3)) = true)
+    (h10 : (!(!f2 && f3 && c1 && c2)) = true)
+    (h11 : (!(f1 && !f2 && c2 && c3)) = true)
+    (h12 : (!(!f1 && f3 && c2 && c3 && c4)) = true)
+    (h13 : (!(!f2 && !f3 && c2 && c4)) = true)
+    (h14 : (!(!f1 && !f3 && c3 && c4)) = true)
+    (h15 : (!(!f2 && !c1 && c3 && c4)) = true) :
+    let t := xorChoiceTable f1 f2 f3 c1 c2 c3 c4
+    xorChoiceValid f1 f2 f3 c1 c2 c3 c4 t.1 t.2.1 t.2.2 = true := by
+  revert f1 f2 f3 c1 c2 c3 c4 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  decide
+
+private theorem exists_xor_choice {Q1 Q2 Q3 q1 q2 q3 : Nat}
+    (hQ1 : 1 ≤ Q1) (hQ12 : Q1 ≤ Q2) (_hQ23 : Q2 ≤ Q3)
+    (hq1 : q1 ≤ Q1) (hq2 : q2 ≤ Q2) (hq3 : q3 ≤ Q3) :
+    ∃ e1 e2 e3 : Bool,
+      (e1 = true → q1 < Q1) ∧
+      (e2 = true → q2 < Q2) ∧
+      (e3 = true → q3 < Q3) ∧
+      (q1 ^^^ q2 = Q2 → xor e1 e2 = true) ∧
+      (q1 ^^^ q3 = Q3 → xor e1 e3 = true) ∧
+      (q2 ^^^ q3 = Q3 → xor e2 e3 = true) ∧
+      (q1 ^^^ q2 ^^^ q3 = Q3 → xor (xor e1 e2) e3 = false) := by
+  let f1 := decide (q1 < Q1); let f2 := decide (q2 < Q2); let f3 := decide (q3 < Q3)
+  let c1 := decide (q1 ^^^ q2 = Q2); let c2 := decide (q1 ^^^ q3 = Q3)
+  let c3 := decide (q2 ^^^ q3 = Q3); let c4 := decide (q1 ^^^ q2 ^^^ q3 = Q3)
+  have hf1 : f1 = false → q1 = Q1 := fun h => by have : ¬(q1 < Q1) := of_decide_eq_false h; omega
+  have hf2 : f2 = false → q2 = Q2 := fun h => by have : ¬(q2 < Q2) := of_decide_eq_false h; omega
+  have hf3 : f3 = false → q3 = Q3 := fun h => by have : ¬(q3 < Q3) := of_decide_eq_false h; omega
+  have bnt : ∀ b : Bool, (b = true → False) → (!b) = true := fun b hb => by cases b with | false => rfl | true => exact absurd rfl hb
+  have h1 : (!(c1 && c2 && c3)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true] at h
+    have e1 := of_decide_eq_true h.1.1; have e2 := of_decide_eq_true h.1.2; have e3 := of_decide_eq_true h.2
+    have h12 : q1 = q2 := xor_eq_cancel_right (e2.trans e3.symm)
+    rw [h12, Nat.xor_self] at e1; omega
+  have h2 : (!(!f1 && !f2 && c1)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have e1 := of_decide_eq_true h.2; rw [hf1 h.1.1, hf2 h.1.2] at e1
+    have := xor_eq_right_zero e1; omega
+  have h3 : (!(!f1 && !f3 && c2)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have e2 := of_decide_eq_true h.2; rw [hf1 h.1.1, hf3 h.1.2] at e2
+    have := xor_eq_right_zero e2; omega
+  have h4 : (!(!f2 && !f3 && c3)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have e3 := of_decide_eq_true h.2; rw [hf2 h.1.1, hf3 h.1.2] at e3
+    have := xor_eq_right_zero e3; omega
+  have h5 : (!(!f1 && c3 && c4)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have e3 := of_decide_eq_true h.1.2; have e4 := of_decide_eq_true h.2
+    rw [hf1 h.1.1, Nat.xor_assoc, e3] at e4; have := xor_eq_right_zero e4; omega
+  have h6 : (!(!f2 && c2 && c4)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have e2 := of_decide_eq_true h.1.2; have e4 := of_decide_eq_true h.2
+    have e4' : q1 ^^^ q3 ^^^ q2 = Q3 := by rw [Nat.xor_assoc, Nat.xor_comm q3 q2, ← Nat.xor_assoc]; exact e4
+    rw [hf2 h.1.1, e2] at e4'; have := xor_eq_left_zero e4'; omega
+  have h7 : (!(!f3 && c1 && c4)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have e1 := of_decide_eq_true h.1.2; have e4 := of_decide_eq_true h.2
+    rw [hf3 h.1.1, e1] at e4; have := xor_eq_right_zero e4; omega
+  have h8 : (!(f2 && !f3 && c1 && c2)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have lf2 := of_decide_eq_true h.1.1.1; have e1 := of_decide_eq_true h.1.2; have e2 := of_decide_eq_true h.2
+    rw [hf3 h.1.1.2] at e2; have hq0 := xor_eq_right_zero e2; rw [hq0, Nat.zero_xor] at e1; omega
+  have h9 : (!(f1 && !f3 && c1 && c3)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have lf1 := of_decide_eq_true h.1.1.1; have e1 := of_decide_eq_true h.1.2; have e3 := of_decide_eq_true h.2
+    rw [hf3 h.1.1.2] at e3; have hq0 := xor_eq_right_zero e3; rw [hq0, Nat.xor_zero] at e1; omega
+  have h10 : (!(!f2 && f3 && c1 && c2)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have lf3 := of_decide_eq_true h.1.1.2; have e1 := of_decide_eq_true h.1.2; have e2 := of_decide_eq_true h.2
+    rw [hf2 h.1.1.1] at e1; have hq0 := xor_eq_right_zero e1; rw [hq0, Nat.zero_xor] at e2; omega
+  have h11 : (!(f1 && !f2 && c2 && c3)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have lf1 := of_decide_eq_true h.1.1.1; have e2 := of_decide_eq_true h.1.2; have e3 := of_decide_eq_true h.2
+    rw [hf2 h.1.1.2] at e3; have hq := xor_eq_cancel_right (e2.trans e3.symm); omega
+  have h12 : (!(!f1 && f3 && c2 && c3 && c4)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have lf3 := of_decide_eq_true h.1.1.1.2; have e2 := of_decide_eq_true h.1.1.2
+    have e3 := of_decide_eq_true h.1.2; have e4 := of_decide_eq_true h.2
+    have hq := xor_eq_cancel_right (e2.trans e3.symm); rw [hq, Nat.xor_self, Nat.zero_xor] at e4; omega
+  have h13 : (!(!f2 && !f3 && c2 && c4)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have e2 := of_decide_eq_true h.1.2; have e4 := of_decide_eq_true h.2
+    rw [hf3 h.1.1.2] at e2 e4; rw [hf2 h.1.1.1] at e4
+    have hq0 := xor_eq_right_zero e2; rw [hq0, Nat.zero_xor] at e4; have := xor_eq_right_zero e4; omega
+  have h14 : (!(!f1 && !f3 && c3 && c4)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have e3 := of_decide_eq_true h.1.2; have e4 := of_decide_eq_true h.2
+    rw [hf3 h.1.1.2] at e3 e4; rw [hf1 h.1.1.1] at e4
+    have hq0 := xor_eq_right_zero e3; rw [hq0, Nat.xor_zero] at e4; have := xor_eq_right_zero e4; omega
+  have h15 : (!(!f2 && !c1 && c3 && c4)) = true := by
+    apply bnt; intro h; simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
+    have nc1 := of_decide_eq_false h.1.1.2; have e3 := of_decide_eq_true h.1.2; have e4 := of_decide_eq_true h.2
+    rw [Nat.xor_assoc, e3] at e4; have hq0 := xor_eq_right_zero e4
+    rw [hq0, Nat.zero_xor, hf2 h.1.1.1] at nc1; exact nc1 rfl
+  have hok := xorChoiceTable_ok f1 f2 f3 c1 c2 c3 c4 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  dsimp only [xorChoiceValid] at hok
+  simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at hok
+  let t := xorChoiceTable f1 f2 f3 c1 c2 c3 c4
+  refine ⟨t.1, t.2.1, t.2.2, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro ht; rcases hok.1.1.1.1.1.1 with hf | hf; exact absurd ht (by dsimp [t]; rw [hf]; decide); exact of_decide_eq_true hf
+  · intro ht; rcases hok.1.1.1.1.1.2 with hf | hf; exact absurd ht (by dsimp [t]; rw [hf]; decide); exact of_decide_eq_true hf
+  · intro ht; rcases hok.1.1.1.1.2 with hf | hf; exact absurd ht (by dsimp [t]; rw [hf]; decide); exact of_decide_eq_true hf
+  · intro hc; have hct : c1 = true := decide_eq_true hc
+    rcases hok.1.1.1.2 with hf | hf; exact absurd hct (by simp [hf]); exact hf
+  · intro hc; have hct : c2 = true := decide_eq_true hc
+    rcases hok.1.1.2 with hf | hf; exact absurd hct (by simp [hf]); exact hf
+  · intro hc; have hct : c3 = true := decide_eq_true hc
+    rcases hok.1.2 with hf | hf; exact absurd hct (by simp [hf]); exact hf
+  · intro hc; have hct : c4 = true := decide_eq_true hc
+    rcases hok.2 with hf | hf; exact absurd hct (by simp [hf]); exact hf
+
+/-- **EXACT ZERO-LOSS `j = 1` DECOUPLING FOR `F3`:**
+    Whenever `a0 ≤ 2^t ≤ a1 ≤ a2 ≤ 2^n`, `F3 n a0 a1 a2 = a0 * F2 n a1 a2` IDENTICALLY! -/
+public theorem F3_exact_decouple_j1 {n t a0 a1 a2 : Nat}
+    (ha0 : a0 ≤ 2 ^ t) (ha1 : 2 ^ t ≤ a1) (h12 : a1 ≤ a2) (_h2n : a2 ≤ 2 ^ n) (htn : t ≤ n) :
+    F3 n a0 a1 a2 = a0 * F2 n a1 a2 := by
+  have h2t_pos : 0 < 2 ^ t := Nat.two_pow_pos t
+  have ha0_n : a0 ≤ 2 ^ n := Nat.le_trans ha0 (Nat.pow_le_pow_right (by decide) htn)
+  have hpow : 2 ^ n = 2 ^ (n - t) * 2 ^ t := by rw [← Nat.pow_add, Nat.sub_add_cancel htn]
+  have hQ1 : 1 ≤ a1 / 2 ^ t := by
+    match Nat.eq_or_lt_of_le (Nat.zero_le (a1 / 2 ^ t)) with
+    | Or.inr h => exact h
+    | Or.inl h =>
+      have hsp : a1 = (a1 / 2 ^ t) * 2 ^ t + a1 % 2 ^ t := by rw [Nat.mul_comm]; exact (Nat.div_add_mod a1 (2 ^ t)).symm
+      have hrem := Nat.mod_lt a1 h2t_pos; rw [← h, Nat.zero_mul, Nat.zero_add] at hsp; omega
+  have hQ12 : a1 / 2 ^ t ≤ a2 / 2 ^ t := Nat.div_le_div_right h12
+  unfold F3 F2; dsimp only
+  rw [sumRange_zero_tail ha0_n _ (fun w0 hw0 _ => by
+    have hz : ∀ m (f : Nat → Nat), (∀ i, i < m → f i = 0) → sumRange m f = 0 := fun m f hf => by
+      rw [sumRange_congr m f (fun _ => 0) hf, sumRange_const, Nat.mul_zero]
+    exact hz _ _ fun w1 _ => hz _ _ fun w2 _ => by simp [ind, Nat.not_lt.mpr hw0])]
+  have split2 : ∀ (G : Nat → Nat → Nat),
+      (sumRange (2 ^ n) fun w1 => sumRange (2 ^ n) fun w2 => G w1 w2) =
+      (sumRange (2 ^ (n - t)) fun q1 => sumRange (2 ^ (n - t)) fun q2 =>
+        sumRange (2 ^ t) fun r1 => sumRange (2 ^ t) fun r2 => G (q1 * 2 ^ t + r1) (q2 * 2 ^ t + r2)) := by
+    intro G
+    rw [hpow, sumRange_mul (2 ^ (n - t)) (2 ^ t)]
+    apply sumRange_congr; intro q1 _
+    rw [sumRange_swap (2 ^ t) (2 ^ (n - t) * 2 ^ t), sumRange_mul (2 ^ (n - t)) (2 ^ t)]
+    apply sumRange_congr; intro q2 _
+    exact sumRange_swap (2 ^ t) (2 ^ t) _
+  have hslice : ∀ w0, w0 < a0 →
+      (sumRange (2 ^ n) fun w1 => sumRange (2 ^ n) fun w2 =>
+        ind (decide (w0 < a0 ∧ w1 < a1 ∧ w2 < a2 ∧ (w0 ^^^ w1 ^^^ w2) < a2))) =
+      (sumRange (2 ^ n) fun w1 => sumRange (2 ^ n) fun w2 =>
+        ind (decide (w1 < a1 ∧ w2 < a2 ∧ (w1 ^^^ w2) < a2))) := by
+    intro w0 hw0
+    have hw0t : w0 < 2 ^ t := Nat.lt_of_lt_of_le hw0 ha0
+    rw [split2, split2]
+    apply sumRange_congr; intro q1 _
+    apply sumRange_congr; intro q2 _
+    by_cases hbound : q1 ≤ a1 / 2 ^ t ∧ q2 ≤ a2 / 2 ^ t
+    · rcases hbound with ⟨hq1, hq2⟩
+      by_cases f1 : q1 < a1 / 2 ^ t
+      · rw [← sumRange_xor_shift t w0 hw0t]
+        apply sumRange_congr; intro r1 hr1
+        apply sumRange_congr; intro r2 hr2
+        have hr1' : r1 ^^^ w0 < 2 ^ t := xor_lt_pow2 hr1 hw0t
+        have hlt1a : q1 * 2 ^ t + (r1 ^^^ w0) < a1 := (lt_div_pow2_iff hr1').mpr (Or.inl f1)
+        have hlt1b : q1 * 2 ^ t + r1 < a1 := (lt_div_pow2_iff hr1).mpr (Or.inl f1)
+        have hxor : w0 ^^^ (q1 * 2 ^ t + (r1 ^^^ w0)) ^^^ (q2 * 2 ^ t + r2) =
+            (q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2) := by
+          have s0 : w0 ^^^ (q1 * 2 ^ t + (r1 ^^^ w0)) = q1 * 2 ^ t + (w0 ^^^ (r1 ^^^ w0)) := by
+            simpa using xor_mul_pow2_add t 0 q1 hw0t hr1'
+          rw [s0, Nat.xor_comm w0 (r1 ^^^ w0), xor_cancel_right]
+        simp [ind, hw0, hlt1a, hlt1b, hxor]
+      · by_cases f2 : q2 < a2 / 2 ^ t
+        · apply sumRange_congr; intro r1 hr1
+          rw [← sumRange_xor_shift t w0 hw0t]
+          apply sumRange_congr; intro r2 hr2
+          have hr2' : r2 ^^^ w0 < 2 ^ t := xor_lt_pow2 hr2 hw0t
+          have hlt2a : q2 * 2 ^ t + (r2 ^^^ w0) < a2 := (lt_div_pow2_iff hr2').mpr (Or.inl f2)
+          have hlt2b : q2 * 2 ^ t + r2 < a2 := (lt_div_pow2_iff hr2).mpr (Or.inl f2)
+          have hxor : w0 ^^^ (q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + (r2 ^^^ w0)) =
+              (q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2) := by
+            have s0 : w0 ^^^ (q1 * 2 ^ t + r1) = q1 * 2 ^ t + (w0 ^^^ r1) := by
+              simpa using xor_mul_pow2_add t 0 q1 hw0t hr1
+            rw [s0, xor_mul_pow2_add t q1 q2 (xor_lt_pow2 hw0t hr1) hr2',
+                xor_mul_pow2_add t q1 q2 hr1 hr2]
+            congr 1
+            rw [Nat.xor_assoc w0 r1 (r2 ^^^ w0), Nat.xor_comm w0 (r1 ^^^ (r2 ^^^ w0)),
+                Nat.xor_assoc r1 (r2 ^^^ w0) w0, xor_cancel_right]
+          simp [ind, hw0, hlt2a, hlt2b, hxor]
+        · have eq1 : q1 = a1 / 2 ^ t := by omega
+          have eq2 : q2 = a2 / 2 ^ t := by omega
+          have hne : q1 ^^^ q2 ≠ a2 / 2 ^ t := by
+            rw [eq1, eq2]; intro h; have := xor_eq_right_zero h; omega
+          apply sumRange_congr; intro r1 hr1
+          apply sumRange_congr; intro r2 hr2
+          have e1 : w0 ^^^ (q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2) =
+              (q1 ^^^ q2) * 2 ^ t + (w0 ^^^ r1 ^^^ r2) := by
+            have hz : w0 = 0 * 2 ^ t + w0 := by simp
+            conv => lhs; rw [hz]
+            rw [xor_mul_pow2_add t 0 q1 hw0t hr1, Nat.zero_xor,
+                xor_mul_pow2_add t q1 q2 (xor_lt_pow2 hw0t hr1) hr2]
+          have e2 : (q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2) = (q1 ^^^ q2) * 2 ^ t + (r1 ^^^ r2) :=
+            xor_mul_pow2_add t q1 q2 hr1 hr2
+          have hiff := lt_of_div_ne (xor_lt_pow2 (xor_lt_pow2 hw0t hr1) hr2) (xor_lt_pow2 hr1 hr2) hne
+          rw [e1, e2]; simp [ind, hw0, hiff]
+    · apply sumRange_congr; intro r1 hr1
+      apply sumRange_congr; intro r2 hr2
+      have hbad : ¬ (q1 * 2 ^ t + r1 < a1 ∧ q2 * 2 ^ t + r2 < a2) := by
+        rintro ⟨h1, h2⟩
+        have b1 := (lt_div_pow2_iff hr1).mp h1
+        have b2 := (lt_div_pow2_iff hr2).mp h2
+        omega
+      have hbad1 : ¬ (w0 < a0 ∧ q1 * 2 ^ t + r1 < a1 ∧ q2 * 2 ^ t + r2 < a2 ∧
+          (w0 ^^^ (q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2)) < a2) := fun h => hbad ⟨h.2.1, h.2.2.1⟩
+      have hbad2 : ¬ (q1 * 2 ^ t + r1 < a1 ∧ q2 * 2 ^ t + r2 < a2 ∧
+          ((q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2)) < a2) := fun h => hbad ⟨h.1, h.2.1⟩
+      simp [ind, hbad1, hbad2]
+  rw [sumRange_congr a0 _ _ hslice, sumRange_const]
+
+/-- **EXACT ZERO-LOSS j = 1 DECOUPLING FOR F4:**
+    Whenever 0 ≤ 2^t ≤ a1 ≤ a2 ≤ a3 ≤ 2^n, F4 n a0 a1 a2 a3 = a0 * F123 n a1 a2 a3 IDENTICALLY! -/
+public theorem F4_exact_decouple_j1 {n t a0 a1 a2 a3 : Nat}
+    (ha0 : a0 ≤ 2 ^ t) (ha1 : 2 ^ t ≤ a1) (h12 : a1 ≤ a2) (h23 : a2 ≤ a3) (_h3n : a3 ≤ 2 ^ n) (htn : t ≤ n) :
+    F4 n a0 a1 a2 a3 = a0 * F123 n a1 a2 a3 := by
+  have h2t_pos : 0 < 2 ^ t := Nat.two_pow_pos t
+  have ha0_n : a0 ≤ 2 ^ n := Nat.le_trans ha0 (Nat.pow_le_pow_right (by decide) htn)
+  have hpow : 2 ^ n = 2 ^ (n - t) * 2 ^ t := by rw [← Nat.pow_add, Nat.sub_add_cancel htn]
+  have hQ1 : 1 ≤ a1 / 2 ^ t := by
+    match Nat.eq_or_lt_of_le (Nat.zero_le (a1 / 2 ^ t)) with
+    | Or.inr h => exact h
+    | Or.inl h =>
+      have hsp : a1 = (a1 / 2 ^ t) * 2 ^ t + a1 % 2 ^ t := by rw [Nat.mul_comm]; exact (Nat.div_add_mod a1 (2 ^ t)).symm
+      have hrem := Nat.mod_lt a1 h2t_pos; rw [← h, Nat.zero_mul, Nat.zero_add] at hsp; omega
+  have hQ12 : a1 / 2 ^ t ≤ a2 / 2 ^ t := Nat.div_le_div_right h12
+  have hQ23 : a2 / 2 ^ t ≤ a3 / 2 ^ t := Nat.div_le_div_right h23
+  unfold F4 F123; dsimp only
+  rw [sumRange_zero_tail ha0_n _ (fun w0 hw0 _ => by
+    have hz : ∀ m (f : Nat → Nat), (∀ i, i < m → f i = 0) → sumRange m f = 0 := fun m f hf => by
+      rw [sumRange_congr m f (fun _ => 0) hf, sumRange_const, Nat.mul_zero]
+    exact hz _ _ fun w1 _ => hz _ _ fun w2 _ => hz _ _ fun w3 _ => by simp [ind, Nat.not_lt.mpr hw0])]
+  have split3 : ∀ (G : Nat → Nat → Nat → Nat),
+      (sumRange (2 ^ n) fun w1 => sumRange (2 ^ n) fun w2 => sumRange (2 ^ n) fun w3 => G w1 w2 w3) =
+      (sumRange (2 ^ (n - t)) fun q1 => sumRange (2 ^ (n - t)) fun q2 => sumRange (2 ^ (n - t)) fun q3 =>
+        sumRange (2 ^ t) fun r1 => sumRange (2 ^ t) fun r2 => sumRange (2 ^ t) fun r3 =>
+          G (q1 * 2 ^ t + r1) (q2 * 2 ^ t + r2) (q3 * 2 ^ t + r3)) := by
+    intro G
+    rw [hpow, sumRange_mul (2 ^ (n - t)) (2 ^ t)]
+    apply sumRange_congr; intro q1 _
+    rw [sumRange_swap (2 ^ t) (2 ^ (n - t) * 2 ^ t), sumRange_mul (2 ^ (n - t)) (2 ^ t)]
+    apply sumRange_congr; intro q2 _
+    have hstep : ∀ q2_idx,
+        (sumRange (2 ^ t) fun r2 => sumRange (2 ^ t) fun r1 => sumRange (2 ^ (n - t) * 2 ^ t) fun w3 =>
+          G (q1 * 2 ^ t + r1) (q2_idx * 2 ^ t + r2) w3) =
+        (sumRange (2 ^ (n - t)) fun q3 => sumRange (2 ^ t) fun r1 => sumRange (2 ^ t) fun r2 => sumRange (2 ^ t) fun r3 =>
+          G (q1 * 2 ^ t + r1) (q2_idx * 2 ^ t + r2) (q3 * 2 ^ t + r3)) := by
+      intro q2_idx
+      rw [sumRange_swap (2 ^ t) (2 ^ t)]
+      have h1 : ∀ r1, (sumRange (2 ^ t) fun r2 => sumRange (2 ^ (n - t) * 2 ^ t) fun w3 =>
+          G (q1 * 2 ^ t + r1) (q2_idx * 2 ^ t + r2) w3) =
+          (sumRange (2 ^ (n - t)) fun q3 => sumRange (2 ^ t) fun r2 => sumRange (2 ^ t) fun r3 =>
+            G (q1 * 2 ^ t + r1) (q2_idx * 2 ^ t + r2) (q3 * 2 ^ t + r3)) := by
+        intro r1
+        rw [sumRange_swap (2 ^ t) (2 ^ (n - t) * 2 ^ t), sumRange_mul (2 ^ (n - t)) (2 ^ t)]
+        apply sumRange_congr; intro q3 _
+        exact sumRange_swap (2 ^ t) (2 ^ t) _
+      rw [sumRange_congr (2 ^ t) _ _ (fun r1 _ => h1 r1)]
+      exact sumRange_swap (2 ^ t) (2 ^ (n - t)) _
+    exact hstep q2
+  have hslice : ∀ w0, w0 < a0 →
+      (sumRange (2 ^ n) fun w1 => sumRange (2 ^ n) fun w2 => sumRange (2 ^ n) fun w3 =>
+        ind (decide (w0 < a0 ∧ w1 < a1 ∧ w2 < a2 ∧ w3 < a3 ∧
+          (w0 ^^^ w1 ^^^ w2) < a2 ∧ (w0 ^^^ w1 ^^^ w3) < a3 ∧
+          (w0 ^^^ w2 ^^^ w3) < a3 ∧ (w1 ^^^ w2 ^^^ w3) < a3))) =
+      (sumRange (2 ^ n) fun w1 => sumRange (2 ^ n) fun w2 => sumRange (2 ^ n) fun w3 =>
+        ind (decide (w1 < a1 ∧ w2 < a2 ∧ w3 < a3 ∧
+          (w1 ^^^ w2) < a2 ∧ (w1 ^^^ w3) < a3 ∧ (w2 ^^^ w3) < a3 ∧
+          (w1 ^^^ w2 ^^^ w3) < a3))) := by
+    intro w0 hw0
+    have hw0t : w0 < 2 ^ t := Nat.lt_of_lt_of_le hw0 ha0
+    rw [split3, split3]
+    apply sumRange_congr; intro q1 _
+    apply sumRange_congr; intro q2 _
+    apply sumRange_congr; intro q3 _
+    by_cases hbound : q1 ≤ a1 / 2 ^ t ∧ q2 ≤ a2 / 2 ^ t ∧ q3 ≤ a3 / 2 ^ t
+    · rcases hbound with ⟨hq1, hq2, hq3⟩
+      obtain ⟨e1, e2, e3, he1, he2, he3, hc1, hc2, hc3, hc4⟩ :=
+        exists_xor_choice hQ1 hQ12 hQ23 hq1 hq2 hq3
+      let d1 : Nat := if e1 then w0 else 0
+      let d2 : Nat := if e2 then w0 else 0
+      let d3 : Nat := if e3 then w0 else 0
+      have hd1 : d1 < 2 ^ t := by dsimp [d1]; split; exact hw0t; exact h2t_pos
+      have hd2 : d2 < 2 ^ t := by dsimp [d2]; split; exact hw0t; exact h2t_pos
+      have hd3 : d3 < 2 ^ t := by dsimp [d3]; split; exact hw0t; exact h2t_pos
+      rw [← sumRange_xor_shift t d1 hd1]
+      apply sumRange_congr; intro r1 hr1
+      rw [← sumRange_xor_shift t d2 hd2]
+      apply sumRange_congr; intro r2 hr2
+      rw [← sumRange_xor_shift t d3 hd3]
+      apply sumRange_congr; intro r3 hr3
+      have hr1' : r1 ^^^ d1 < 2 ^ t := xor_lt_pow2 hr1 hd1
+      have hr2' : r2 ^^^ d2 < 2 ^ t := xor_lt_pow2 hr2 hd2
+      have hr3' : r3 ^^^ d3 < 2 ^ t := xor_lt_pow2 hr3 hd3
+      have p1 : (q1 * 2 ^ t + (r1 ^^^ d1) < a1) ↔ (q1 * 2 ^ t + r1 < a1) := by
+        cases h : e1
+        · dsimp [d1]; rw [h]; simp
+        · exact ⟨fun _ => (lt_div_pow2_iff hr1).mpr (Or.inl (he1 h)),
+                 fun _ => (lt_div_pow2_iff hr1').mpr (Or.inl (he1 h))⟩
+      have p2 : (q2 * 2 ^ t + (r2 ^^^ d2) < a2) ↔ (q2 * 2 ^ t + r2 < a2) := by
+        cases h : e2
+        · dsimp [d2]; rw [h]; simp
+        · exact ⟨fun _ => (lt_div_pow2_iff hr2).mpr (Or.inl (he2 h)),
+                 fun _ => (lt_div_pow2_iff hr2').mpr (Or.inl (he2 h))⟩
+      have p3 : (q3 * 2 ^ t + (r3 ^^^ d3) < a3) ↔ (q3 * 2 ^ t + r3 < a3) := by
+        cases h : e3
+        · dsimp [d3]; rw [h]; simp
+        · exact ⟨fun _ => (lt_div_pow2_iff hr3).mpr (Or.inl (he3 h)),
+                 fun _ => (lt_div_pow2_iff hr3').mpr (Or.inl (he3 h))⟩
+      have mkPair : ∀ qa qb ra rb : Nat, ra < 2 ^ t → rb < 2 ^ t →
+          w0 ^^^ (qa * 2 ^ t + ra) ^^^ (qb * 2 ^ t + rb) = (qa ^^^ qb) * 2 ^ t + (w0 ^^^ ra ^^^ rb) := by
+        intro qa qb ra rb hra hrb
+        have hz : w0 = 0 * 2 ^ t + w0 := by simp
+        conv => lhs; rw [hz]
+        rw [xor_mul_pow2_add t 0 qa hw0t hra, Nat.zero_xor,
+            xor_mul_pow2_add t qa qb (xor_lt_pow2 hw0t hra) hrb]
+      have p12 : (w0 ^^^ (q1 * 2 ^ t + (r1 ^^^ d1)) ^^^ (q2 * 2 ^ t + (r2 ^^^ d2)) < a2) ↔
+          ((q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2) < a2) := by
+        rw [mkPair q1 q2 (r1 ^^^ d1) (r2 ^^^ d2) hr1' hr2', xor_mul_pow2_add t q1 q2 hr1 hr2]
+        by_cases hq : q1 ^^^ q2 = a2 / 2 ^ t
+        · have hx : xor e1 e2 = true := hc1 hq
+          have hr : w0 ^^^ (r1 ^^^ d1) ^^^ (r2 ^^^ d2) = r1 ^^^ r2 := by
+            rw [Nat.xor_assoc w0 (r1 ^^^ d1) (r2 ^^^ d2), xor_shift_pair e1 e2 w0 r1 r2, hx]
+            simp only [↓reduceIte, Nat.xor_assoc, xor_cancel_left]
+          rw [hr]
+        · exact lt_of_div_ne (xor_lt_pow2 (xor_lt_pow2 hw0t hr1') hr2') (xor_lt_pow2 hr1 hr2) hq
+      have p13 : (w0 ^^^ (q1 * 2 ^ t + (r1 ^^^ d1)) ^^^ (q3 * 2 ^ t + (r3 ^^^ d3)) < a3) ↔
+          ((q1 * 2 ^ t + r1) ^^^ (q3 * 2 ^ t + r3) < a3) := by
+        rw [mkPair q1 q3 (r1 ^^^ d1) (r3 ^^^ d3) hr1' hr3', xor_mul_pow2_add t q1 q3 hr1 hr3]
+        by_cases hq : q1 ^^^ q3 = a3 / 2 ^ t
+        · have hx : xor e1 e3 = true := hc2 hq
+          have hr : w0 ^^^ (r1 ^^^ d1) ^^^ (r3 ^^^ d3) = r1 ^^^ r3 := by
+            rw [Nat.xor_assoc w0 (r1 ^^^ d1) (r3 ^^^ d3), xor_shift_pair e1 e3 w0 r1 r3, hx]
+            simp only [↓reduceIte, Nat.xor_assoc, xor_cancel_left]
+          rw [hr]
+        · exact lt_of_div_ne (xor_lt_pow2 (xor_lt_pow2 hw0t hr1') hr3') (xor_lt_pow2 hr1 hr3) hq
+      have p23 : (w0 ^^^ (q2 * 2 ^ t + (r2 ^^^ d2)) ^^^ (q3 * 2 ^ t + (r3 ^^^ d3)) < a3) ↔
+          ((q2 * 2 ^ t + r2) ^^^ (q3 * 2 ^ t + r3) < a3) := by
+        rw [mkPair q2 q3 (r2 ^^^ d2) (r3 ^^^ d3) hr2' hr3', xor_mul_pow2_add t q2 q3 hr2 hr3]
+        by_cases hq : q2 ^^^ q3 = a3 / 2 ^ t
+        · have hx : xor e2 e3 = true := hc3 hq
+          have hr : w0 ^^^ (r2 ^^^ d2) ^^^ (r3 ^^^ d3) = r2 ^^^ r3 := by
+            rw [Nat.xor_assoc w0 (r2 ^^^ d2) (r3 ^^^ d3), xor_shift_pair e2 e3 w0 r2 r3, hx]
+            simp only [↓reduceIte, Nat.xor_assoc, xor_cancel_left]
+          rw [hr]
+        · exact lt_of_div_ne (xor_lt_pow2 (xor_lt_pow2 hw0t hr2') hr3') (xor_lt_pow2 hr2 hr3) hq
+      have p123 : ((q1 * 2 ^ t + (r1 ^^^ d1)) ^^^ (q2 * 2 ^ t + (r2 ^^^ d2)) ^^^ (q3 * 2 ^ t + (r3 ^^^ d3)) < a3) ↔
+          ((q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2) ^^^ (q3 * 2 ^ t + r3) < a3) := by
+        rw [xor_mul_pow2_add t q1 q2 hr1' hr2', xor_mul_pow2_add t (q1 ^^^ q2) q3 (xor_lt_pow2 hr1' hr2') hr3',
+            xor_mul_pow2_add t q1 q2 hr1 hr2, xor_mul_pow2_add t (q1 ^^^ q2) q3 (xor_lt_pow2 hr1 hr2) hr3]
+        by_cases hq : q1 ^^^ q2 ^^^ q3 = a3 / 2 ^ t
+        · have hx : xor (xor e1 e2) e3 = false := hc4 hq
+          have hr : (r1 ^^^ d1) ^^^ (r2 ^^^ d2) ^^^ (r3 ^^^ d3) = r1 ^^^ r2 ^^^ r3 := by
+            rw [xor_shift_triple e1 e2 e3 w0 r1 r2 r3, hx]
+            simp only [Bool.false_eq_true, ↓reduceIte, Nat.zero_xor]
+          rw [hr]
+        · exact lt_of_div_ne (xor_lt_pow2 (xor_lt_pow2 hr1' hr2') hr3') (xor_lt_pow2 (xor_lt_pow2 hr1 hr2) hr3) hq
+      simp only [ind, hw0, p1, p2, p3, p12, p13, p23, p123, true_and]
+    · apply sumRange_congr; intro r1 hr1
+      apply sumRange_congr; intro r2 hr2
+      apply sumRange_congr; intro r3 hr3
+      have hbad : ¬ (q1 * 2 ^ t + r1 < a1 ∧ q2 * 2 ^ t + r2 < a2 ∧ q3 * 2 ^ t + r3 < a3) := by
+        rintro ⟨h1, h2, h3⟩
+        have b1 := (lt_div_pow2_iff hr1).mp h1
+        have b2 := (lt_div_pow2_iff hr2).mp h2
+        have b3 := (lt_div_pow2_iff hr3).mp h3
+        omega
+      have hbad1 : ¬ (w0 < a0 ∧ q1 * 2 ^ t + r1 < a1 ∧ q2 * 2 ^ t + r2 < a2 ∧ q3 * 2 ^ t + r3 < a3 ∧
+          (w0 ^^^ (q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2)) < a2 ∧
+          (w0 ^^^ (q1 * 2 ^ t + r1) ^^^ (q3 * 2 ^ t + r3)) < a3 ∧
+          (w0 ^^^ (q2 * 2 ^ t + r2) ^^^ (q3 * 2 ^ t + r3)) < a3 ∧
+          ((q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2) ^^^ (q3 * 2 ^ t + r3)) < a3) :=
+        fun h => hbad ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+      have hbad2 : ¬ (q1 * 2 ^ t + r1 < a1 ∧ q2 * 2 ^ t + r2 < a2 ∧ q3 * 2 ^ t + r3 < a3 ∧
+          ((q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2)) < a2 ∧
+          ((q1 * 2 ^ t + r1) ^^^ (q3 * 2 ^ t + r3)) < a3 ∧
+          ((q2 * 2 ^ t + r2) ^^^ (q3 * 2 ^ t + r3)) < a3 ∧
+          ((q1 * 2 ^ t + r1) ^^^ (q2 * 2 ^ t + r2) ^^^ (q3 * 2 ^ t + r3)) < a3) :=
+        fun h => hbad ⟨h.1, h.2.1, h.2.2.1⟩
+      simp [ind, hbad1, hbad2]
+  rw [sumRange_congr a0 _ _ hslice, sumRange_const]
 
 end NonlocalMagic.Pillar1

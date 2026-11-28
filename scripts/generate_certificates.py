@@ -237,11 +237,14 @@ def main() -> None:
 
     for name, dim, fn, d_gaps, kn, kd in [
         ("F2_K3_2", 2, f2_dp, (1,), 3, 2),
+        ("F2_K7_5", 2, f2_dp, (2,), 7, 5),
         ("F3_K2", 3, f3_dp, (3, 0), 2, 1),
+        ("F3_K3_2", 3, f3_dp, (0, 1), 3, 2),
         ("F123_K9_4", 3, f123_dp, (3, 1), 9, 4),
         ("F123_K21_10", 3, f123_dp, (3, 2), 21, 10),
         ("F4_K4_D3", 4, f4_dp, (3, 1, 0), 4, 1),
         ("F4_K3_D3", 4, f4_dp, (3, 2, 1), 3, 1),
+        ("F4_K7_3_D021", 4, f4_dp, (0, 2, 1), 7, 3),
     ]:
         trees, st = build_tree(dim, fn, d_gaps, kn, kd)
         print(f"TREE {name:12s}: D={d_gaps}, roots={len(trees):2d}, {st}")

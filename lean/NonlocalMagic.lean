@@ -10,8 +10,8 @@ public import NonlocalMagic.Pillar1_FastAuto
 public import NonlocalMagic.Pillar1_CertF2
 public import NonlocalMagic.Pillar1_CertF3
 public import NonlocalMagic.Pillar1_CertF123
-public import NonlocalMagic.Pillar1_CertF4_K3_Part1
-public import NonlocalMagic.Pillar1_CertF4_K3_Part2
+public import NonlocalMagic.Pillar1_CertF4_K7_3_Part1
+public import NonlocalMagic.Pillar1_CertF4_K7_3_Part2
 public import NonlocalMagic.Pillar1_UniversalGap
 public import NonlocalMagic.Pillar2_Rank7Fano
 public import NonlocalMagic.Pillar3_Rank2Majorization

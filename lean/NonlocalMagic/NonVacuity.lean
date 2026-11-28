@@ -459,4 +459,81 @@ public theorem pillar4_p7_nonvacuous :
       ((7 : Nat) : Int) ∣ h0 ∧ ((7 : Nat) : Int) ∣ h1 :=
   fun _ _ _ _ => thm_cubic_hessian_nondegenerate isPrime_7 (by decide) isNonSquare_7_3
 
+/-! ## v2.0 Non-Vacuity Witnesses: Pillar II Operator Reduction, Pillar III Multi-Copy Kronecker, Pillar IV Non-Prime `𝔽_{25}` -/
+
+private theorem cbFeasibleP_block_rows_ok :
+    (List.range 35).all (fun r => decide (sumRangeInt 35 (fun qi => (rowEntry r qi : Int) * cbFeasibleP qi) ≤ 1)) = true ∧
+    (List.range 21).all (fun k => decide (sumRangeInt 35 (fun qi => (rowEntry (35 + k) qi : Int) * cbFeasibleP qi) ≤ 1)) = true ∧
+    (List.range 42).all (fun k => decide (sumRangeInt 35 (fun qi => (rowEntry (56 + k) qi : Int) * cbFeasibleP qi) ≤ 2)) = true ∧
+    (List.range 21).all (fun k => decide (sumRangeInt 35 (fun qi => (rowEntry (98 + k) qi : Int) * cbFeasibleP qi) ≤ 2)) = true := by
+  decide
+
+/-- Non-vacuity witness for `thm_fano7_operator_reduction`: all four geometric operator bounds
+    (`HasOneHoleBound`, `HasFivePlaneBound`, `HasBlossom6Bound`, `HasPair5Bound`) are jointly
+    satisfied by `cbFeasibleP` at `q = 1` with strictly positive monomial weight `w(40) = 1`. -/
+public theorem pillar2_operator_reduction_nonvacuous :
+    let w : Nat → Int := fun i => if i == 40 then 1 else 0
+    sumRangeInt 210 (fun i =>
+      let m := (fano7CertAt i).1
+      w i * sumRangeInt 35 (fun qi => (monoQuadCoeff m.1 m.2.1 m.2.2.1 m.2.2.2 (quad7At qi) : Int) * cbFeasibleP qi))
+    ≤ 1 * sumRangeInt 210 (fun i => w i * ((fano7CertAt i).2.1 : Int)) := by
+  intro w
+  have h0 : ∀ qi, qi < 35 → 0 ≤ cbFeasibleP qi := by intro qi _; unfold cbFeasibleP; split <;> omega
+  have hw : ∀ i, i < 210 → 0 ≤ w i := by intro i _; dsimp [w]; split <;> omega
+  have h1 : HasOneHoleBound cbFeasibleP 1 := fun r hr =>
+    of_decide_eq_true (List.all_eq_true.mp cbFeasibleP_block_rows_ok.1 r (List.mem_range.mpr hr))
+  have h2 : HasFivePlaneBound cbFeasibleP 1 := fun r hlo hhi => by
+    have h := of_decide_eq_true (List.all_eq_true.mp cbFeasibleP_block_rows_ok.2.1 (r - 35) (List.mem_range.mpr (by omega)))
+    have heq : 35 + (r - 35) = r := by omega
+    simpa [heq] using h
+  have h3 : HasBlossom6Bound cbFeasibleP 1 := fun r hlo hhi => by
+    have h := of_decide_eq_true (List.all_eq_true.mp cbFeasibleP_block_rows_ok.2.2.1 (r - 56) (List.mem_range.mpr (by omega)))
+    have heq : 56 + (r - 56) = r := by omega
+    simpa [heq] using h
+  have h4 : HasPair5Bound cbFeasibleP 1 := fun r hlo hhi => by
+    have h := of_decide_eq_true (List.all_eq_true.mp cbFeasibleP_block_rows_ok.2.2.2 (r - 98) (List.mem_range.mpr (by omega)))
+    have heq : 98 + (r - 98) = r := by omega
+    simpa [heq] using h
+  exact thm_fano7_operator_reduction cbFeasibleP 1 w h0 hw h1 h2 h3 h4
+
+/-- Concrete non-trivial `MajPair QRat`: `x = (3/5, 2/5) ≺ y = (1, 0)`. -/
+@[expose] public def majPair35 : MajPair QRat where
+  len := 2
+  x := fun i => if i == 0 then mkQ 3 5 (by decide) else mkQ 2 5 (by decide)
+  y := fun i => if i == 0 then mkQ 1 1 (by decide) else mkQ 0 1 (by decide)
+  x_nn := fun i hi => by
+    match i, hi with
+    | 0, _ => change (0 : Int) * 5 ≤ 3 * 1; decide
+    | 1, _ => change (0 : Int) * 5 ≤ 2 * 1; decide
+  y_nn := fun i hi => by
+    match i, hi with
+    | 0, _ => change (0 : Int) * 1 ≤ 1 * 1; decide
+    | 1, _ => change (0 : Int) * 1 ≤ 0 * 1; decide
+  x_anti := fun i hi => by
+    match i, hi with
+    | 0, _ => change (2 : Int) * 5 ≤ 3 * 5; decide
+  part_le := fun k hk => by
+    match k, hk with
+    | 0, _ => change (0 : Int) * 1 ≤ 0 * 1; decide
+    | 1, _ => change ((0 : Int) * 5 + 3 * 1) * (1 * 1) ≤ ((0 : Int) * 1 + 1 * 1) * (1 * 5); decide
+    | 2, _ => change (((0 : Int) * 5 + 3 * 1) * 5 + 2 * (1 * 5)) * ((1 * 1) * 1) ≤ (((0 : Int) * 1 + 1 * 1) * 1 + 0 * (1 * 1)) * ((1 * 5) * 5); decide
+  tot_eq := by apply Quotient.sound; rfl
+
+/-- Non-vacuity witness for `thm_multi_copy_kronecker_karamata` + `powerConvex 3` (`α = 3`, `M = 2` copies over `ℚ`)! -/
+public theorem pillar3_kronecker_nonvacuous :
+    fle (kronSum ([majPair35, majPair35].map fun p => (p.len, p.x)) (powerConvex (F := QRat) 3 (by decide)).phi)
+        (kronSum ([majPair35, majPair35].map fun p => (p.len, p.y)) (powerConvex (F := QRat) 3 (by decide)).phi) :=
+  thm_multi_copy_kronecker_karamata (powerConvex (F := QRat) 3 (by decide)) [majPair35, majPair35]
+
+/-- Non-vacuity witness for `thm_finfield_cubic_hessian_nondegenerate` & `thm_finfield_cubic_schmidt_orthogonality`
+    on the concrete non-prime Galois field `𝔽_{25} = 𝔽_5[u]/(u² - 2)` (`q = 25`, `ν = u`)! -/
+public theorem pillar4_f25_nonvacuous :
+    (∀ a0 a1 h0 h1 : F25, ¬ (a0 = kzero ∧ a1 = kzero) →
+      khessLin0 f25Nu a0 a1 h0 h1 = kzero → khessLin1 f25Nu a0 a1 h0 h1 = kzero →
+      h0 = kzero ∧ h1 = kzero) ∧
+    (∀ x1 y1 : F25,
+      kmul (kmul kthree f25Nu) (ksub (kmul x1 x1) (kmul y1 y1)) = kzero ↔ (x1 = y1 ∨ x1 = kneg y1)) :=
+  ⟨fun _ _ _ _ => thm_finfield_cubic_hessian_nondegenerate thm_f25_nu_nonsquare,
+   fun x1 y1 => thm_finfield_cubic_schmidt_orthogonality thm_f25_nu_nonsquare x1 y1⟩
+
 end NonlocalMagic.NonVacuity

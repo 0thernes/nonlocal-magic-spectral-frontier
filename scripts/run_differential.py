@@ -33,6 +33,7 @@ from nonlocal_magic import (  # noqa: E402
     n4_rec,
     n_cb_auto,
     verify_fano7_duals,
+    verify_pillar4_f25_exact,
     verify_pillar4_prime_exact,
 )
 
@@ -57,6 +58,7 @@ def main() -> None:
     py_f4_21 = f4_auto(21, 21, 21, 21)
     py_f4_43 = f4_auto(43, 43, 43, 43)
     py_f4_175629 = n4_rec(175629)
+    py_f4_179844069 = n4_rec(179844069)
     py_f123_347 = f123_auto(3, 4, 7)
     py_f123_22 = f123_auto(22, 22, 22)
     sr, ss = [13, 19, 23, 29], [17, 21, 27, 31]
@@ -70,12 +72,14 @@ def main() -> None:
     nus16 = [2, 3, 2, 2, 3, 2, 5, 2, 3, 2, 6, 3, 5, 2, 2, 2]
     for p, nu in zip(primes16, nus16):
         verify_pillar4_prime_exact(p, nu)
+    f25_py = verify_pillar4_f25_exact()
     hp = high_precision_constants(80)
 
     report["engines"]["python_exact"] = {
         "f4_21": py_f4_21,
         "f4_43": py_f4_43,
         "f4_175629": py_f4_175629,
+        "f4_179844069": py_f4_179844069,
         "e_xor_21": e_xor_rec(21),
         "e_xor_43": e_xor_rec(43),
         "f123_347": py_f123_347,
@@ -85,6 +89,7 @@ def main() -> None:
         "fano7_monos": fano_py["monos_verified"],
         "fano7_entries": fano_py["dual_entries"],
         "pillar4_primes_verified": 16,
+        "pillar4_f25_schmidt_rank": f25_py["schmidt_rank"],
         "batch1000_digest": py_batch1000,
         "mpmath_80_constants": hp,
     }
@@ -131,7 +136,11 @@ def main() -> None:
         assert r_out["sample_ncb"] == py_ncb
         assert r_out["sweep_2pow20"]["best_r"] == 175629
         assert r_out["sweep_2pow20"]["best_n4"] == py_f4_175629
+        assert r_out["f4_179844069"] == py_f4_179844069
         assert r_out["certs"]["F4_5_2_D5"] == 41522
+        assert r_out["certs"]["F4_7_3_D021"] == 3927
+        assert r_out["certs"]["F4_22992_10000_D021"] == 40740
+        assert r_out["pillar4_f25_verified"] is True
         assert r_out["batch1000_digest"] == py_batch1000
         batch_engines_matched.append("rust")
 

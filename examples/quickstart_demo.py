@@ -21,21 +21,22 @@ from nonlocal_magic import (  # noqa: E402
     n4_rec,
     n_cb_auto,
     verify_fano7_duals,
+    verify_pillar4_f25_exact,
     verify_pillar4_prime_exact,
 )
 
 
 def main() -> None:
-    print("=== Nonlocal Magic Spectral Frontier — Quickstart Demo ===")
+    print("=== Nonlocal Magic Spectral Frontier (v2.0.0) — Quickstart Demo ===")
 
     # Pillar I
     sr, ss = [13, 19, 23, 29], [17, 21, 27, 31]
     b20_v, ncb_v = b20_exact(sr, ss), n_cb_auto(sr, ss)
-    n4_175629 = n4_rec(175629)
+    n4_rec_v = n4_rec(179844069)
     hp = high_precision_constants(80)
-    print(f"[Pillar I]  Sample B20={b20_v}, N_CB={ncb_v}, ratio={b20_v/ncb_v:.6f} <= 3 (Lean) & <= 2.5 (Rust)")
+    print(f"[Pillar I]  Sample B20={b20_v}, N_CB={ncb_v}, ratio={b20_v/ncb_v:.6f} <= 7/3 (Lean) & <= 2.2992 (Rust)")
     print(f"[Pillar I]  F4(43)={f4_auto(43,43,43,43)} (ratio={43**4/f4_auto(43,43,43,43):.6f} > 85/37=2.297297)")
-    print(f"[Pillar I]  r=175629 maximizer: N4={n4_175629}, c1 >= {hp['c1_r175629_bits']['float64']:.6f} bits")
+    print(f"[Pillar I]  Lean record r=179,844,069: N4={n4_rec_v}, c1 >= {hp['c1_r179844069_bits']['float64']:.7f} bits")
     print(f"[Pillar I]  Finding H-003 exact 7-constraint F123(3,4,7)={f123_auto(3,4,7)}, F123(22,22,22)={f123_auto(22,22,22)}")
 
     # Pillar II
@@ -48,8 +49,10 @@ def main() -> None:
 
     # Pillar IV
     p5 = verify_pillar4_prime_exact(5, 2)
+    f25 = verify_pillar4_f25_exact()
     p61 = verify_pillar4_prime_exact(61, 2)
     print(f"[Pillar IV] p=5: Xi2={p5['stabilizer_purity_frac']}, Schmidt purity={p5['schmidt_purity_frac']} (Max 1 Table 2)")
+    print(f"[Pillar IV] F_25 (624 shifts): Xi2={f25['stabilizer_purity_frac']}, Schmidt rank={f25['schmidt_rank']}, purity={f25['schmidt_purity_frac']}")
     print(f"[Pillar IV] p=61: Xi2={p61['stabilizer_purity_frac']}, Schmidt rank={p61['schmidt_rank']}")
     print("=== All 4 Pillars Verified ===")
 

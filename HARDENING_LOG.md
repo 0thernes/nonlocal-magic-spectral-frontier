@@ -1,23 +1,36 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Comprehensive Multi-Cycle Hardening Log (`v1.0.0` + `v1.1.0`)
+# Comprehensive Multi-Cycle Hardening Log (`v1.0.0` + `v1.1.0` + `v2.0.0`)
 
-Every defect discovered across **three full hardening cycles for `v1.0.0`** (`H-001`–`H-024`) AND **three full ruthless anti-gaming red-team hardening cycles for `v1.1.0`** (`R1-001`–`R1-010`, `R2-001`–`R2-004`) — auditing every folder, file, line, context, token, and syntax against `INDEX.md`, Build Standard v1.2.0, and Defensible Independent AI Research Playbook v1.3 — is classified across all **10 canonical finding classes** (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`) and tracked to verified closure.
+Every defect discovered across **three full hardening cycles for `v1.0.0`** (`H-001`–`H-024`), **three full anti-gaming red-team hardening cycles for `v1.1.0`** (`R1-001`–`R3-001`), and the **`v2.0.0` four-pillar scientific-expansion & Palomar-integrity audit** (`V2-001`–`V2-008`) — auditing every folder, file, line, context, token, and syntax against `INDEX.md`, Build Standard v1.2.0, and Defensible Independent AI Research Playbook v1.3 — is classified across all **10 canonical finding classes** (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`) and tracked to verified closure.
 
-## Summary by Finding Class (`v1.0.0` + `v1.1.0` Combined)
+## Summary by Finding Class (`v1.0.0` + `v1.1.0` + `v2.0.0` Combined)
 
-| Class | `v1.0.0` | `v1.1.0` | Total Found | Resolved | Open | Examples |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `bug` | 7 | 2 | 9 | 9 | 0 | `H-001`, `H-003`, `H-005`, `H-006`, `H-008`, `H-023`, `H-024`, `R2-003`, `R2-004` |
-| `error` | 1 | 2 | 3 | 3 | 0 | `H-018`, `R1-007`, `R2-002` |
-| `issue` | 4 | 4 | 8 | 8 | 0 | `H-010`, `H-011`, `H-013`, `H-016`, `R1-006`, `R1-008`, `R2-001`, `R2-005` |
-| `problem` | 1 | 1 | 2 | 2 | 0 | `H-021`, `R3-001` |
-| `concern` | 1 | 0 | 1 | 1 | 0 | `H-019` |
-| `dilemma` | 1 | 0 | 1 | 1 | 0 | `H-020` |
-| `conflict` | 5 | 1 | 6 | 6 | 0 | `H-009`, `H-012`, `H-014`, `H-015`, `H-022`, `R1-001` |
-| `gap` | 1 | 3 | 4 | 4 | 0 | `H-017`, `R1-005`, `R1-009`, `R1-010` |
-| `hole` | 2 | 3 | 5 | 5 | 0 | `H-002`, `H-004`, `R1-002`, `R1-003`, `R1-004` |
-| `blindspot` | 1 | 0 | 1 | 1 | 0 | `H-007` |
-| **Total** | **24** | **16** | **40** | **40** | **0** | **100% closed across all hardening cycles + live CI** |
+| Class | `v1.0.0` | `v1.1.0` | `v2.0.0` | Total Found | Resolved | Open | Examples |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `bug` | 7 | 2 | 3 | 12 | 12 | 0 | `H-001`–`H-024`, `R2-003`, `R2-004`, `V2-002`, `V2-003`, `V2-008` |
+| `error` | 1 | 2 | 1 | 4 | 4 | 0 | `H-018`, `R1-007`, `R2-002`, `V2-004` |
+| `issue` | 4 | 4 | 2 | 10 | 10 | 0 | `H-010`–`H-016`, `R1-006`, `R1-008`, `V2-005`, `V2-006` |
+| `problem` | 1 | 1 | 0 | 2 | 2 | 0 | `H-021`, `R3-001` |
+| `concern` | 1 | 0 | 0 | 1 | 1 | 0 | `H-019` |
+| `dilemma` | 1 | 0 | 0 | 1 | 1 | 0 | `H-020` |
+| `conflict` | 5 | 1 | 1 | 7 | 7 | 0 | `H-009`–`H-022`, `R1-001`, `V2-001` |
+| `gap` | 1 | 3 | 1 | 5 | 5 | 0 | `H-017`, `R1-005`, `R1-009`, `R1-010`, `V2-007` |
+| `hole` | 2 | 3 | 0 | 5 | 5 | 0 | `H-002`, `H-004`, `R1-002`, `R1-003`, `R1-004` |
+| `blindspot` | 1 | 0 | 0 | 1 | 1 | 0 | `H-007` |
+| **Total** | **24** | **16** | **8** | **48** | **48** | **0** | **100% closed across all hardening cycles + live CI** |
+
+## `v2.0.0` Four-Pillar Expansion & Palomar-Integrity Hardening Ledger (`V2-001` – `V2-008`)
+
+| ID | Cycle | Class | Location | Defect Description | Verified Fix & Regression |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| `V2-001` | `v2.0` | `conflict` | `lean/formalization.yaml` | Four background `sources.authors` entries (`arXiv:2609.13106`, `arXiv:2607.07197`, Alltop 1980, Klappenecker–Rötteler 2004) accidentally listed the repo author instead of the true historical paper authors, and `main_results.axioms` drifted from live `#print axioms` | Corrected all four `sources.authors` entries to exact bibliographic authors from `paper/refs.bib` and matched every `main_results.axioms` list to live 53-theorem `VerifyAxioms.lean` output |
+| `V2-002` | `v2.0` | `bug` | `scripts/check_readme_axioms.py` | Long Lean 4 theorem names (`t1g_exact_j1_decoupling_and_record_lb`, `t4d_prime_power_cubic_and_stationarity`) wrap `#print axioms` output across continuation lines, breaking single-line regex checks | Updated `_extract_axiom_lines` to merge indented continuation lines before axiom & README parity checks across all 53 declarations |
+| `V2-003` | `v2.0` | `bug` | `scripts/emit_lean_universal.py`, `Pillar1_UniversalGap.lean` | Constant-folding mismatch on nested multiplication ratios (`5*(5*x) = 25*x`) under `K4 = 7/3` emitter | Rewrote ratio reduction steps using explicit `ac_rfl` + `omega`; verified `lake build --wfail` (0 warnings, 3,927 leaves) and 6-kernel Comparator acceptance |
+| `V2-004` | `v2.0` | `error` | `lean/Challenge.lean`, `Solution.lean`, `PalomarChallenge.lean` | Record lower-bound ratio for `r = 179,844,069` initially differed in trailing digit between `Pillar1_Theory.lean` (`2299135466980 / 1000000000000`) and interface stubs | Aligned all challenge/solution interfaces to exact 13-digit ratio `2299135466980 * N4 < 1000000000000 * r^4` (`c1 >= 1.201091473356` bits, 0 axioms on Palomar) |
+| `V2-005` | `v2.0` | `issue` | `lean/NonlocalMagic/Pillar1_Theory.lean`, `native/rust/src/main.rs` | Unused hypothesis `_hQ23` triggered Lean `--wfail`, and constant assertions in `verify_pillar4_f25()` triggered `clippy::eq_op` / `assertions_on_constants` | Fixed to 0 Lean warnings under `--wfail` and 0 Rust warnings under `cargo clippy --all-targets -- -D warnings` |
+| `V2-006` | `v2.0` | `issue` | `paper/main.tex` | Escaped `\_` inside `\id{...}` (`\nolinkurl`) would render literal backslashes | Audited and stripped all `\_` inside `\id{...}`; verified clean Tectonic build with 0 warnings and `0.00pt` overfulls |
+| `V2-007` | `v2.0` | `gap` | `lean/NonlocalMagic/NonVacuity.lean` | New `v2.0.0` universal theorems (`thm_fano7_operator_reduction`, `thm_multi_copy_kronecker_karamata`, `FinFieldCharGe5` / `F25`) required concrete anti-vacuity witnesses | Added 3 concrete witnesses (`pillar2_operator_reduction_nonvacuous`, `pillar3_kronecker_nonvacuous` with `powerConvex 3`, `pillar4_f25_nonvacuous`), bringing audited total to 53/53 |
+| `V2-008` | `v2.0` | `bug` | `lean/NonlocalMagic/Pillar1_CertF4_K3_Part1/2.lean` | Stale `v1.1.0` `K4 = 3` certificate shards superseded by `Pillar1_CertF4_K7_3_Part1/2.lean` (`K4 = 7/3` implies `K4 = 3` directly by `omega`) | Removed dead `K3` certificate shards (while preserving `t1_universal_gap_log2_three` as a direct corollary) so zero dead Lean modules remain |
 
 ## `v1.1.0` Hostile Anti-Gaming Hardening Ledger (`R1-001` – `R2-005`)
 

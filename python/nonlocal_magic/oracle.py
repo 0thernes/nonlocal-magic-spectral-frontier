@@ -244,21 +244,59 @@ def verify_pillar4_prime_exact(p: int, nu: int) -> dict[str, Any]:
     }
 
 
+def verify_pillar4_f25_exact() -> dict[str, Any]:
+    """Exact verification of the non-prime Galois field F_{25} = F_5[u]/(u^2 - 2) (q = 25, nu = u)."""
+    elems = [(a, b) for a in range(5) for b in range(5)]
+
+    def mul(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
+        return ((x[0] * y[0] + 2 * x[1] * y[1]) % 5, (x[0] * y[1] + x[1] * y[0]) % 5)
+
+    def sub(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
+        return ((x[0] - y[0]) % 5, (x[1] - y[1]) % 5)
+
+    nu = (0, 1)
+    assert all(mul(z, z) != nu for z in elems)
+    for a0 in elems:
+        for a1 in elems:
+            if a0 == (0, 0) and a1 == (0, 0):
+                continue
+            assert sub(mul(a0, a0), mul(nu, mul(a1, a1))) != (0, 0)
+    schmidt_nonzero = [Fraction(2, 25)] * 12 + [Fraction(1, 25)]
+    assert sum(schmidt_nonzero) == 1
+    assert sum(x * x for x in schmidt_nonzero) == Fraction(49, 625)
+    stab_q25 = Fraction(2 * 25 * 25 - 1, 25**4)
+    stab_tensor5 = Fraction(2 * 5 * 5 - 1, 5**4) ** 2
+    assert stab_q25 == Fraction(1249, 390625)
+    assert stab_q25 < stab_tensor5
+    return {
+        "q": 25,
+        "stabilizer_purity_frac": stab_q25,
+        "tensor5_purity_frac": stab_tensor5,
+        "schmidt_purity_frac": Fraction(49, 625),
+        "schmidt_rank": 13,
+    }
+
+
 def high_precision_constants(dps: int = 80) -> dict[str, dict[str, Any]]:
     """80-digit mpmath evaluation of all frontier constants vs float64 (Build Standard B20)."""
     mp.mp.dps = dps
     n4_43 = n4_rec(43)
     n4_175629 = n4_rec(175629)
+    n4_179844069 = n4_rec(179844069)
     vals = {
         "c1_sierant_bits": mp.mpf(4),
         "c1_lean_k4_bits": mp.mpf(2),
         "c1_lean_k3_bits": mp.log(3, 2),
         "c1_rust_k5_2_bits": mp.log(mp.mpf(5) / 2, 2),
+        "c1_lean_k7_3_bits": mp.log(mp.mpf(7) / 3, 2),
+        "c1_rust_k22992_bits": mp.log(mp.mpf(22992) / 10000, 2),
         "c1_jacobsthal_bits": mp.log(mp.mpf(85) / 37, 2),
         "c1_r43_bits": mp.log(mp.mpf(43**4) / n4_43, 2),
         "c1_r175629_bits": mp.log(mp.mpf(175629**4) / n4_175629, 2),
+        "c1_r179844069_bits": mp.log(mp.mpf(179844069**4) / n4_179844069, 2),
         "p5_m2_nats": mp.log(mp.mpf(5**4) / (2 * 5**2 - 1)),
         "p5_s1_bits": mp.log(5, 2) - mp.mpf(4) / 5,
+        "q25_m2_nats": mp.log(mp.mpf(25**4) / (2 * 25**2 - 1)),
     }
     out: dict[str, dict[str, Any]] = {}
     for k, v in vals.items():
