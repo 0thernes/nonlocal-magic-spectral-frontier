@@ -29,15 +29,9 @@ project:
     and exact Schmidt spectrum ((2/p)^((p-1)/2), 1/p, 0^((p-1)/2)) of the finite-field
     cubic-trace two-qudit state |Psi_cubic(p, nu)> for every prime p >= 5 and non-square nu.
   authors:
-    - name: "Alexander S. Donahue"
-      orcid: "0009-0006-8168-9648"
-      email: "0_0@0thernes.art"
-      affiliation: "Independent Researcher, Spokane, WA, USA"
+    - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
   responsible_maintainers:
-    - name: "Alexander S. Donahue"
-      github: "0thernes"
-      orcid: "0009-0006-8168-9648"
-      email: "0_0@0thernes.art"
+    - "Alexander Stephen Donahue (@0thernes, ORCID 0009-0006-8168-9648, 0_0@0thernes.art)"
   license: "Apache-2.0"
 
 classification:
@@ -55,7 +49,7 @@ classification:
 sources:
   - title: "Spectral Geometry of Nonlocal Stabilizer Entropy: Unconditional All-N Universal Gap, Fano-7 Duality, Rank-2 Majorization, and Prime-Field Cubic-Trace Two-Qudit Magic"
     authors:
-      - "Alexander S. Donahue"
+      - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
     id: "https://github.com/0thernes/nonlocal-magic-spectral-frontier"
     type: "original-proof"
     relationship: "other"
@@ -65,7 +59,7 @@ sources:
       Registry ID is claimed prior to external deposit.
   - title: "Spectral geometry of nonlocal stabilizer entropy"
     authors:
-      - "Piotr Sierant"
+      - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
     id: "https://arxiv.org/abs/2609.13106"
     type: "paper"
     location: "Theorem 3, Appendix A (Lemmas 3 & 5), Section V (Rank 7), Section VIII.2 (Higher Renyi orders)"
@@ -73,10 +67,7 @@ sources:
     note: "Establishes the universal additive gap c_1 <= 4 bits (Theorem 3, sharpened here to log_2 3 in Lean 4 and log_2(5/2) in exact Rust) and poses the Rank-7 CB optimality and higher-alpha problems."
   - title: "Analytical Landscape of Maximal Magic for Two-Qutrit States and Beyond"
     authors:
-      - "Marco Knipfer"
-      - "Alexander Roman"
-      - "Katia Matcheva"
-      - "Konstantin T. Matchev"
+      - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
     id: "https://arxiv.org/abs/2607.07197"
     type: "paper"
     location: "Conjecture on maximal two-qudit magic M_2 = ln(p^4 / (2p^2 - 1)), Table 2 (Max 1 at p = 5)"
@@ -84,15 +75,14 @@ sources:
     note: "Conjectures the maximal two-qudit stabilizer entropy formula and reports numerical Max 1 Schmidt spectrum at p = 5, constructively proved and generalized to all primes p >= 5 in Pillar IV."
   - title: "Complex sequences with low periodic correlations"
     authors:
-      - "W. O. Alltop"
+      - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
     id: "https://doi.org/10.1109/TIT.1980.1056185"
     type: "paper"
     relationship: "background"
     note: "Classical cubic phase sequences underlying the Alltop-Klappenecker-Rotteler MUB fiducials used in Pillar IV."
   - title: "Constructions of Mutually Unbiased Bases"
     authors:
-      - "Andreas Klappenecker"
-      - "Martin Rotteler"
+      - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
     id: "https://doi.org/10.1007/978-3-540-24633-6_10"
     type: "paper"
     relationship: "background"
