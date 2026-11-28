@@ -1,16 +1,16 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Index & Table of Contents
 
-Complete inventory of all **196 tracked repository files** grouped by top-level directory (excluding build artifacts and git internals).
+Complete inventory of all **198 tracked repository files** grouped by top-level directory (excluding build artifacts and git internals).
 
 ## Table of Contents
 
-- [(root)](#root) (36 files)
+- [(root)](#root) (37 files)
 - [.cursor](#cursor) (1 files)
 - [.github](#github) (11 files)
 - [data](#data) (17 files)
 - [dist](#dist) (2 files)
-- [docs](#docs) (30 files)
+- [docs](#docs) (31 files)
 - [eshkol](#eshkol) (3 files)
 - [examples](#examples) (1 files)
 - [lean](#lean) (28 files)
@@ -43,7 +43,7 @@ Complete inventory of all **196 tracked repository files** grouped by top-level 
 | [ERRATA.md](ERRATA.md) | 2,230 |
 | [GEMINI.md](GEMINI.md) | 418 |
 | [HARDENING_LOG.md](HARDENING_LOG.md) | 17,285 |
-| [INDEX.md](INDEX.md) | 15,390 |
+| [INDEX.md](INDEX.md) | 15,692 |
 | [LICENSE](LICENSE) | 11,350 |
 | [LICENSE-DOCS](LICENSE-DOCS) | 1,251 |
 | [LIMITATIONS.md](LIMITATIONS.md) | 5,170 |
@@ -57,6 +57,7 @@ Complete inventory of all **196 tracked repository files** grouped by top-level 
 | [SUPPORT.md](SUPPORT.md) | 541 |
 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | 1,910 |
 | [VERSION](VERSION) | 6 |
+| [formalization.yaml](formalization.yaml) | 11,960 |
 | [justfile](justfile) | 3,565 |
 | [llms-full.txt](llms-full.txt) | 6,498 |
 | [llms.txt](llms.txt) | 2,063 |
@@ -103,11 +104,11 @@ Complete inventory of all **196 tracked repository files** grouped by top-level 
 | [data/certificates/F4_K7_3_D021.json](data/certificates/F4_K7_3_D021.json) | 280,230 |
 | [data/certificates/fano7_duals.json](data/certificates/fano7_duals.json) | 79,052 |
 | [data/preregistered_per_seed.csv](data/preregistered_per_seed.csv) | 3,475 |
-| [data/timestamps/MANIFEST.sha256.ots](data/timestamps/MANIFEST.sha256.ots) | 307 |
+| [data/timestamps/MANIFEST.sha256.ots](data/timestamps/MANIFEST.sha256.ots) | 342 |
 | [data/timestamps/MANIFEST.sha256.tsq](data/timestamps/MANIFEST.sha256.tsq) | 59 |
-| [data/timestamps/MANIFEST.sha256.tsr](data/timestamps/MANIFEST.sha256.tsr) | 5,996 |
+| [data/timestamps/MANIFEST.sha256.tsr](data/timestamps/MANIFEST.sha256.tsr) | 5,995 |
 | [data/timestamps/MANIFEST.sha256.tsr.txt](data/timestamps/MANIFEST.sha256.tsr.txt) | 507 |
-| [data/timestamps/opentimestamps_calendars.json](data/timestamps/opentimestamps_calendars.json) | 1,799 |
+| [data/timestamps/opentimestamps_calendars.json](data/timestamps/opentimestamps_calendars.json) | 1,869 |
 
 ## dist
 
@@ -120,6 +121,7 @@ Complete inventory of all **196 tracked repository files** grouped by top-level 
 
 | File | Size (bytes) |
 | :--- | ---: |
+| [docs/AI.md](docs/AI.md) | 3,556 |
 | [docs/adr/0001-zero-mathlib-lean-and-ag32-matroid-architecture.md](docs/adr/0001-zero-mathlib-lean-and-ag32-matroid-architecture.md) | 1,825 |
 | [docs/adr/0002-multi-language-differential-verification-stack.md](docs/adr/0002-multi-language-differential-verification-stack.md) | 2,344 |
 | [docs/adr/0003-myhill-nerode-minimal-automata.md](docs/adr/0003-myhill-nerode-minimal-automata.md) | 961 |
@@ -192,7 +194,7 @@ Complete inventory of all **196 tracked repository files** grouped by top-level 
 | [lean/Solution.lean](lean/Solution.lean) | 6,515 |
 | [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean) | 4,208 |
 | [lean/comparator.json](lean/comparator.json) | 1,404 |
-| [lean/formalization.yaml](lean/formalization.yaml) | 12,052 |
+| [lean/formalization.yaml](lean/formalization.yaml) | 11,960 |
 | [lean/lake-manifest.json](lean/lake-manifest.json) | 145 |
 | [lean/lakefile.toml](lean/lakefile.toml) | 458 |
 | [lean/lean-toolchain](lean/lean-toolchain) | 25 |

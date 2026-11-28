@@ -18,7 +18,7 @@ project:
     1.22239 bits (69.44% additive / 6.86x multiplicative reduction) inside Lean 4
     (and K4 = 22992/10000 = 2.2992, c_1 <= 1.2011320 bits in zero-dependency Rust,
     trapping c_1* to within 40.5 micro-bits of our new Lean-verified record lower
-    bound r = 179,844,069 at c_1 >= 1.2010915 bits!). (2) Pillar II certifies all
+    bound r = 179,844,069 at c_1 >= 1.2010915 bits). (2) Pillar II certifies all
     210/210 exact denominator-12 Fano-7 LP duals, proves the conditional
     operator-to-monomial reduction over all 210 weighted delta-monomials, proves
     strict necessity of pair5 and blossom6, closes d = 8 (3+3 qubits) via CAR
@@ -117,8 +117,7 @@ status:
     (D = (0, 2, 1), 40,740 leaves, c_1 <= 1.2011320 bits) certificate (verified in
     zero-dependency Rust), the open n >= 4 Pair-5-Blossom operator bound, entangling
     multi-qubit unitaries in SU(2^{n_A}) x SU(2^{n_B}) for n_A + n_B >= 3, global
-    optimality of |Psi_cubic> over all of CP^{q^2-1} (strict isolated local maximality
-    verified numerically via positive-definite Riemannian Hessians at p = 5, 7), and
+    optimality of |Psi_cubic> over all of CP^{q^2-1}, and
     transcendental logarithm evaluations (verified to 80 digits in mpmath).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -150,7 +149,7 @@ status:
     - declaration: "NonlocalMagic.Palomar.p2_fano7_rank7_duality"
       file: "lean/PalomarSolution.lean"
       sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/palomar_comparator.json"
     - declaration: "NonlocalMagic.Palomar.p2_d8_quasispin_sign_dichotomy"
       file: "lean/PalomarSolution.lean"
@@ -204,8 +203,8 @@ fidelity:
     Schmidt column orthogonality over Z/pZ and abstract FinFieldCharGe5 (instantiated by
     concrete non-prime F_{25}), strict prime-power dominance, composite CRT Pareto law,
     and algebraic Riemannian stationarity; analytic Gauss-sum character orthogonality over C
-    and positive-definite Riemannian Hessians at p = 5, 7 are proved in the companion paper
-    and verified numerically.
+    is proved in the companion paper and verified numerically across all 16 primes 5 <= p <= 61
+    and F_{25} (624 shifts).
 
 review:
   status: "self-assessed"
