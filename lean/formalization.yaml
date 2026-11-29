@@ -6,38 +6,30 @@ release_version: "2.0.0"
 project:
   name: "Spectral Geometry of Nonlocal Stabilizer Entropy: Unconditional All-N Universal Gap, Fano-7 Duality, Multi-Copy Rank-2 Majorization, and Finite-Field Prime-Power Cubic-Trace Two-Qudit Magic"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization of four interconnected results in
-    nonlocal quantum magic and stabilizer spectral geometry anchored in Sierant
-    (arXiv:2609.13106v2) and Knipfer et al. (arXiv:2607.07197v1). Across 20
-    self-contained Palomar Comparator theorems (and 23 full-suite Solution theorems
-    + 10 non-vacuity witnesses = 53 audited declarations): (1) Pillar I proves exact
-    zero-loss j = 1 decoupling laws (F3 = a0 * F2 and F4 = a0 * F123) via a
-    constructive 3-bit XOR bijection, unconditionally certifying 3 * B20 <= 7 * N_CB
-    for ALL qubit counts n and all rank vectors (r, s) in [1, 2^n]^8 — tightening
-    Sierant's universal additive gap from c_1 <= 4 bits to c_1 <= log_2(7/3) ~=
-    1.22239 bits (69.44% additive / 6.86x multiplicative reduction) inside Lean 4
-    (and K4 = 22992/10000 = 2.2992, c_1 <= 1.2011320 bits in zero-dependency Rust,
-    trapping c_1* to within 40.5 micro-bits of our new Lean-verified record lower
-    bound r = 179,844,069 at c_1 >= 1.2010915 bits). (2) Pillar II certifies all
-    210/210 exact denominator-12 Fano-7 LP duals, proves the conditional
-    operator-to-monomial reduction over all 210 weighted delta-monomials, proves
-    strict necessity of pair5 and blossom6, closes d = 8 (3+3 qubits) via CAR
-    quasispin, and proves the exact d = 8 sign dichotomy (coeff = -2 iff d = 8,
-    flipping strictly positive for d >= 16). (3) Pillar III proves exact two-qubit
-    Pauli majorization, discrete Karamata convexity, universal integer-power
-    convexity (phi(x) = x^alpha for all alpha >= 1), and universal Kronecker-product
-    and arbitrary M-copy Karamata majorization over any linearly ordered field F,
-    alongside Finding H-002. (4) Pillar IV generalizes the cubic-trace two-qudit
-    family from primes p >= 5 to ALL prime-power fields F_{p^k} (abstract
-    FinFieldCharGe5 + concrete non-prime Galois field F_{25} = F_5[u]/(u^2 - 2)),
-    proves strict prime-power dominance over tensor products (2(p^k)^2 - 1 <
-    (2p^2 - 1)^k for k >= 2), proves the composite gcd(d, 6) = 1 CRT Pareto law,
-    and proves universal projective Riemannian stationarity (grad_{CP^{q^2-1}} M_2 = 0).
+    The Lean 4.35.0 project exports 20 Comparator statements. For eight ranks
+    between 1 and 2^n, it proves 3 B20 <= 7 N_CB for the unnormalized twenty-term
+    rank bound and the computational-basis XOR count. The separate exact Rust
+    certificate gives B20/N_CB <= 2.2992. An explicit rank tuple bounds this ratio
+    from below. The physical entropy upper bound uses Sierant's operator-to-count
+    argument. The lower witness gives no physical state with a positive optimized
+    entropy gap. For the Fano-7 polytope the project verifies 210 LP certificate
+    cases. The d=8 Lean statement derives mHat = 2q from two scalar hypotheses.
+    The project also formalizes ordered-field majorization, finite-field Hessian
+    criteria and arithmetic identities used in the cubic-trace construction.
+    The physical purity, Schmidt spectrum, CAR operator relation and differential
+    stationarity require arguments outside the compared statements.
   authors:
-    - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
-    - "Alexander Stephen Donahue (@0thernes, ORCID 0009-0006-8168-9648, 0_0@0thernes.art)"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   license: "Apache-2.0"
+
+repository:
+  role: substantive-development
 
 classification:
   arxiv:
@@ -54,14 +46,13 @@ classification:
 sources:
   - title: "Spectral Geometry of Nonlocal Stabilizer Entropy: Unconditional All-N Universal Gap, Fano-7 Duality, Multi-Copy Rank-2 Majorization, and Finite-Field Prime-Power Cubic-Trace Two-Qudit Magic"
     authors:
-      - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
+      - "Alexander Stephen Donahue"
     id: "https://github.com/0thernes/nonlocal-magic-spectral-frontier"
     type: "original-proof"
     relationship: "other"
     note: >-
-      Original zero-Mathlib Lean 4.35.0 formalization and companion AMS-LaTeX white
-      paper first presented in this repository. No arXiv ID, Zenodo DOI, or Palomar
-      Registry ID is claimed prior to external deposit.
+      Original proofs first presented with the companion manuscript. Version 2.0.0
+      is deposited under DOI 10.5281/zenodo.24619091.
   - title: "Spectral geometry of nonlocal stabilizer entropy"
     authors:
       - "Piotr Sierant"
@@ -69,7 +60,7 @@ sources:
     type: "paper"
     location: "Theorem 3, Appendix A (Lemmas 3 & 5), Section V (Rank 7), Section VIII.2 (Higher Renyi orders)"
     relationship: "background"
-    note: "Establishes the universal additive gap c_1 <= 4 bits (Theorem 3, sharpened here to log_2(7/3) ~= 1.22239 bits in Lean 4 and log_2(2.2992) ~= 1.2011320 bits in exact Rust) and poses the Rank-7 CB optimality and higher-alpha problems."
+    note: "Gives the operator and normalized trace bounds used to infer a physical upper bound from the rank inequality. The unrestricted computational-basis optimality question remains open."
   - title: "Analytical Landscape of Maximal Magic for Two-Qutrit States and Beyond"
     authors:
       - "Marco Knipfer"
@@ -80,7 +71,7 @@ sources:
     type: "paper"
     location: "Conjecture on maximal two-qudit magic M_2 = ln(p^4 / (2p^2 - 1)), Table 2 (Max 1 at p = 5)"
     relationship: "background"
-    note: "Conjectures the maximal two-qudit stabilizer entropy formula and reports numerical Max 1 Schmidt spectrum at p = 5, constructively proved and generalized to all prime powers q = p^k (p >= 5, k >= 1) and composite gcd(d, 6) = 1 in Pillar IV."
+    note: "The project studies an explicit candidate family. A global maximum over all two-qudit states remains open."
   - title: "Complex sequences with low periodic correlations"
     authors:
       - "William O. Alltop"
@@ -101,24 +92,13 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete zero-Mathlib Lean 4.35.0 formalization of Pillars I-IV (v2.0.0):
-    unconditional all-N 3 * B20 <= 7 * N_CB (c_1 <= log_2(7/3) ~= 1.22239 bits),
-    exact zero-loss j = 1 decoupling (F3 = a0 * F2, F4 = a0 * F123), AG(3,2)
-    56-basis matroid reduction, exact Jacobsthal closed forms + r = 43 and
-    r = 179,844,069 lower bounds, all 210/210 Fano-7 LP duals + 4-predicate
-    operator-to-monomial reduction + strict necessity + d = 8 CAR closure and
-    sign dichotomy, two-qubit Pauli majorization + discrete Karamata convexity +
-    universal integer-power convexity + arbitrary M-copy Kronecker-product
-    Karamata majorization + H-002 refutation, and universal prime-power finite-field
-    cubic-trace Hessian non-degeneracy & Schmidt orthogonality (abstract FinFieldCharGe5
-    + concrete non-prime F_{25}), strict prime-power dominance over tensor products,
-    composite gcd(d, 6) = 1 CRT Pareto law, and universal projective Riemannian
-    stationarity. Explicitly outside Lean 4 scope: the tighter K4 = 22992/10000 = 2.2992
-    (D = (0, 2, 1), 40,740 leaves, c_1 <= 1.2011320 bits) certificate (verified in
-    zero-dependency Rust), the open n >= 4 Pair-5-Blossom operator bound, entangling
-    multi-qubit unitaries in SU(2^{n_A}) x SU(2^{n_B}) for n_A + n_B >= 3, global
-    optimality of |Psi_cubic> over all of CP^{q^2-1}, and
-    transcendental logarithm evaluations (verified to 80 digits in mpmath).
+    The compared statements cover bounds on integer rank counts, Fano-7 dual
+    certificates, a conditional scalar implication at d=8, ordered-field
+    majorization, Hessian arithmetic and cleared multiplicity identities. The
+    prime-power and F_25 developments also appear in the wider Solution suite.
+    The integer identities in the target named stationarity contain no projective
+    derivative. The manuscript supplies the complex-state interpretation. Global
+    magic optimality and unrestricted computational-basis optimality remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -189,22 +169,11 @@ automation:
 
 fidelity:
   divergences: >-
-    Pillar I formalizes the exact combinatorial core 3 * B20(r, s) <= 7 * N_CB(n; r, s),
-    which directly yields Sierant's Theorem 3 constant c_1 <= log_2(7/3) ~= 1.22239 bits
-    upon taking base-2 logarithms (transcendental log_2 is not formalized in zero-Mathlib
-    Lean; verified to 80 digits in mpmath). Pillar II formalizes the complete Rank-7
-    Fano-7 LP duality, 4-predicate operator-to-monomial reduction, and d = 8 CAR closure
-    plus sign dichotomy, while explicitly leaving the n >= 4 Pair-5-Blossom operator bound
-    as an open problem. Pillar III formalizes two-qubit Pauli majorization, discrete
-    Karamata convexity, universal integer-power convexity, and arbitrary M-copy
-    Kronecker-product Karamata majorization over any linearly ordered field F (instantiated
-    by QRat in NonVacuity.lean), while leaving entangling U_A x U_B on n_A + n_B >= 3 open.
-    Pillar IV formalizes algebraic Hessian non-degeneracy, cleared stabilizer purity,
-    Schmidt column orthogonality over Z/pZ and abstract FinFieldCharGe5 (instantiated by
-    concrete non-prime F_{25}), strict prime-power dominance, composite CRT Pareto law,
-    and algebraic Riemannian stationarity; analytic Gauss-sum character orthogonality over C
-    is proved in the companion paper and verified numerically across all 16 primes 5 <= p <= 61
-    and F_{25} (624 shifts).
+    The scalar d=8 deduction assumes two inputs from the operator argument.
+    The cubic-trace statements supply arithmetic used by the complex-state
+    purity, spectrum and gradient arguments. The optimized physical gap upper
+    bound also uses the published trace normalization and Schmidt-weight sum.
+    The sharper 2.2992 rank-ratio certificate is checked in Rust.
 
 review:
   status: "self-assessed"

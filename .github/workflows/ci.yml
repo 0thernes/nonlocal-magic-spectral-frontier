@@ -54,18 +54,7 @@ jobs:
           lake comparator --config palomar_comparator.json --paranoid
 
       - name: Tamper-rejection verification (mutated PalomarChallenge MUST fail)
-        run: |
-          cd lean
-          cp PalomarChallenge.lean PalomarChallenge.lean.bak
-          python3 -c 'p = "PalomarChallenge.lean"; s = open(p).read(); target = "3 * B20 r s ≤ 7 * N_CB n r s"; assert target in s; open(p, "w").write(s.replace(target, "3 * B20 r s ≤ 6 * N_CB n r s"))'
-          if lake comparator --config palomar_comparator.json; then
-            echo "ERROR: comparator accepted a tampered challenge!" >&2
-            mv PalomarChallenge.lean.bak PalomarChallenge.lean
-            exit 1
-          else
-            echo "TAMPER-REJECTION PASS: comparator rejected mutated challenge."
-          fi
-          mv PalomarChallenge.lean.bak PalomarChallenge.lean
+        run: python3 scripts/check_tamper.py
 
   rust-matrix:
     name: Rust Zero-Dep Verifier (${{ matrix.os }})

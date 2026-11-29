@@ -57,6 +57,7 @@ from reference.naive_oracle import (  # noqa: E402
     n_cb_naive,
     pillar4_wh_purity_naive,
 )
+from scripts.check_tamper import strengthen_challenge  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -526,3 +527,11 @@ def test_B21_failure_injection_corrupted_fano7(tmp_path: Path) -> None:
     p3.write_text("{truncated", encoding="utf-8")
     with pytest.raises(json.JSONDecodeError):
         verify_fano7_duals(p3)
+
+
+def test_tamper_strengthens_only_the_exported_rank_inequality() -> None:
+    original = (ROOT / "lean" / "PalomarChallenge.lean").read_text(encoding="utf-8")
+    mutated = strengthen_challenge(original)
+    changes = [(a, b) for a, b in zip(original, mutated) if a != b]
+    assert len(original) == len(mutated)
+    assert changes == [("7", "6")]

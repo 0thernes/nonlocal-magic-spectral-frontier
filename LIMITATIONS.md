@@ -3,13 +3,15 @@
 
 We explicitly separate what is machine-checked, what is exact computation, what is numerical evidence, and what remains open.
 
-## 1. Pillar I: Residual 40.5 Micro-Bit Window Between $c_1 \ge 1.2010915$ and Rust $K_4 = 2.2992$
+The [scope correction](ERRATA.md#scope-of-the-verified-statements) gives the normalization of the entropy bound and the hypotheses of the CAR and cubic-trace statements.
+
+## 1. Pillar I: Residual 40.5 Micro-Bit Window Between $\log_2 K_* \ge 1.2010915$ and Rust $K_4 = 2.2992$
 - Our zero-Mathlib Lean 4.35.0 theorem `thm_universal_gap_c1_le_log2_7_3` (powered by our exact zero-loss $j=1$ decoupling laws `F3_exact_decouple_j1` and `F4_exact_decouple_j1`) proves unconditionally for all $n \in \mathbb{N}$ that $3\,B_{20} \le 7\,N_{\mathrm{CB}}$ ($c_1 \le \log_2(7/3) \approx 1.2223924$ bits) via $3{,}927$ leaves across $6$ roots at $D = (0, 2, 1)$ — closing the v1.1.0 $K_4 = 5/2$ Lean gap completely.
 - Our zero-dependency Rust `u128` verifier (`[EXACT-COMP]`) certifies the tighter all-$N$ bound $K_4 = 22{,}992 / 10{,}000 = 2.2992$ ($c_1 \le 1.2011320$ bits, $40{,}740$ leaves at $D = (0, 2, 1)$), not exported into Lean `.olean` to preserve fast six-kernel replay.
-- Combined with our Lean-verified record lower bound $r = 179{,}844{,}069$ ($c_1 \ge 1.2010915$ bits), determining the exact sharp supremum $c_1^* \in [1.2010915, 1.2011320]$ bits (residual width $0.0000405$ bits = $40.5$ micro-bits) and whether $c_1^*$ is attained along the diagonal $a_0 = a_1 = a_2 = a_3$ remains **`[OPEN]`**.
+- Combined with our Lean-verified record lower bound $r = 179{,}844{,}069$ ($\log_2 K_* \ge 1.2010915$ bits), determining the exact sharp supremum $\log_2 K_* \in [1.2010915, 1.2011320]$ bits (residual width $0.0000405$ bits = $40.5$ micro-bits) and whether $\log_2 K_*$ is attained along the diagonal $a_0 = a_1 = a_2 = a_3$ remains **`[OPEN]`**.
 
 ## 2. Pillar II: Rank-7 Fano Operator Bound for $n \ge 4$ ($d \ge 16$)
-- Theorem `p2_fano7_rank7_duality` closes the entire 210-monomial combinatorial LP polytope, `thm_fano7_operator_reduction` proves the 4-predicate operator-to-monomial reduction over arbitrary non-negative $\delta$-monomial weights, `p2_d8_quasispin_pair5_closure` closes the `pair5` operator bound identically at $d = 8$ ($3+3$ qubits), and `p2_d8_quasispin_sign_dichotomy` proves that $(d-2)/2 - 5 = -2 \iff d = 8$ (strictly positive for every even $d \ge 16$).
+- Theorem `p2_fano7_rank7_duality` closes the entire 210-monomial combinatorial LP polytope, `thm_fano7_operator_reduction` proves the 4-predicate operator-to-monomial reduction over arbitrary non-negative $\delta$-monomial weights, `p2_d8_quasispin_pair5_closure` derives the scalar consequence of the assumed operator inputs at $d = 8$ ($3+3$ qubits), and `p2_d8_quasispin_sign_dichotomy` proves that $(d-2)/2 - 5 = -2 \iff d = 8$ (strictly positive for every even $d \ge 16$).
 - Proving operator-level `pair5` and `blossom6` inequalities on arbitrary $n \ge 4$ ($d \ge 16$) rank-7 quantum states remains **`[OPEN]`**.
 
 ## 3. Pillar III: General Entangling Multi-Qubit Unitaries ($n_A + n_B \ge 3$)

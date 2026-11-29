@@ -3,6 +3,10 @@
 
 Every defect discovered across **three full hardening cycles for `v1.0.0`** (`H-001`–`H-024`), **three full anti-gaming red-team hardening cycles for `v1.1.0`** (`R1-001`–`R3-001`), and the **`v2.0.0` four-pillar scientific-expansion & Palomar-integrity audit** (`V2-001`–`V2-008`) — auditing every folder, file, line, context, token, and syntax against `INDEX.md`, Build Standard v1.2.0, and Defensible Independent AI Research Playbook v1.3 — is classified across all **10 canonical finding classes** (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`) and tracked to verified closure.
 
+## 2026-11-28 · Statement scope and negative-control repair
+
+**Conflict.** The metadata attributed operator closure, state-level purity and a lower physical gap to algebraic targets. The metadata, claims and errata now give their exact scope. **Bug.** The CI mutation named nonexistent rank-vector arguments. The negative control now strengthens one coefficient in the real target, checks the diagnostic naming the changed theorem, and restores the source. The regression test checks the mutation against the actual challenge file.
+
 ## Summary by Finding Class (`v1.0.0` + `v1.1.0` + `v2.0.0` Combined)
 
 | Class | `v1.0.0` | `v1.1.0` | `v2.0.0` | Total Found | Resolved | Open | Examples |

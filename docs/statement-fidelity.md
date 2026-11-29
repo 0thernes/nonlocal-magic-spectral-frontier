@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Statement Fidelity Audit (`v2.0.0` — 53 Audited Declarations)
 
-Every theorem asserted in `paper/main.tex` is mapped 1-to-1 to its zero-Mathlib Lean 4.35.0 declaration in `lean/Solution.lean` (`23` theorems) and its self-contained, zero-import Palomar Comparator specification in `lean/PalomarChallenge.lean` / `lean/PalomarSolution.lean` (`20` theorems), backed by `10` concrete non-vacuity witnesses in `lean/NonlocalMagic/NonVacuity.lean`.
+The table locates the Lean components of the paper arguments. A theorem name is an index to a declaration. The [scope correction](../ERRATA.md#scope-of-the-verified-statements) identifies the physical and analytical steps outside those declarations.
 
 ## 1-to-1 Theorem Mapping
 
