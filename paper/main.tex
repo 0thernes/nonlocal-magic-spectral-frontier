@@ -167,7 +167,7 @@ Let $\mathcal{B}_{56}$ be the set of all $\binom{8}{4} - 14 = 56$ affine bases o
 \begin{equation}
 B_{56}(r,s) = \min_{I \in \mathcal{B}_{56}} \prod_{v \in I} m_v.
 \end{equation}
-Sierant's $20$-term upper bound $B_{20}(r,s)$ is the minimum over the $20$ basis products selected by pairing two $r$-ranks with two $s$-ranks, plus the pure and triple-mixed terms $(r_0r_1r_2r_3, s_0s_1s_2s_3, \dots)$.
+Sierant's $20$-term upper bound $B_{20}(r,s)$ is the minimum over $20$ basis products: the $12$ drop-one products $r_i s_i \min(r_j,s_j)\min(r_k,s_k)$ (choosing one paired index $i$ and dropping one of the remaining three indices) together with the $8$ single-cross products $s_i \prod_{j \ne i} r_j$ and $r_i \prod_{j \ne i} s_j$, excluding the pure products $r_0r_1r_2r_3$ and $s_0s_1s_2s_3$.
 \end{definition}
 
 In~\cite{Sierant2026} (Theorem~3), Sierant proved $B_{20}(r,s) \le 16\,N_{\mathrm{CB}}(n;r,s)$ for all $n,r,s$, establishing an additive gap $c_1 \le \log_2 16 = 4$ bits. Our first reduction eliminates $36$ redundant variables without loss via matroid theory~\cite{Oxley2011} and reduces $N_{\mathrm{CB}}$ to a single $4$-parameter canonical function $F_4$.
