@@ -24,4 +24,4 @@ jobs:
       request_id: ${{ inputs.request_id || 'nmspreflight' }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"lean","comparator_config_path":"lean/palomar_registry_comparator.json","formalization_metadata_path":"lean/palomar_registry_formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"lean","comparator_config_path":"lean/palomar_registry_comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

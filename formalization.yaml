@@ -4,40 +4,33 @@ version: "v0.4"
 release_version: "2.0.0"
 
 project:
-  name: "Spectral Geometry of Nonlocal Stabilizer Entropy: Unconditional All-N Universal Gap, Fano-7 Duality, Multi-Copy Rank-2 Majorization, and Finite-Field Prime-Power Cubic-Trace Two-Qudit Magic"
+  name: "Spectral Geometry of Nonlocal Stabilizer Entropy: All-N Affine-Rank Gap Bounds, Fano-7 Polytope Duality, and Multi-Copy Ordered-Field Karamata Majorization"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization of four interconnected results in
-    nonlocal quantum magic and stabilizer spectral geometry anchored in Sierant
-    (arXiv:2609.13106v2) and Knipfer et al. (arXiv:2607.07197v1). Across 20
-    self-contained Palomar Comparator theorems (and 23 full-suite Solution theorems
-    + 10 non-vacuity witnesses = 53 audited declarations): (1) Pillar I proves exact
-    zero-loss j = 1 decoupling laws (F3 = a0 * F2 and F4 = a0 * F123) via a
-    constructive 3-bit XOR bijection, unconditionally certifying 3 * B20 <= 7 * N_CB
-    for ALL qubit counts n and all rank vectors (r, s) in [1, 2^n]^8 — tightening
-    Sierant's universal additive gap from c_1 <= 4 bits to c_1 <= log_2(7/3) ~=
-    1.22239 bits (69.44% additive / 6.86x multiplicative reduction) inside Lean 4
-    (and K4 = 22992/10000 = 2.2992, c_1 <= 1.2011320 bits in zero-dependency Rust,
-    trapping c_1* to within 40.5 micro-bits of our new Lean-verified record lower
-    bound r = 179,844,069 at c_1 >= 1.2010915 bits). (2) Pillar II certifies all
-    210/210 exact denominator-12 Fano-7 LP duals, proves the conditional
-    operator-to-monomial reduction over all 210 weighted delta-monomials, proves
-    strict necessity of pair5 and blossom6, closes d = 8 (3+3 qubits) via CAR
-    quasispin, and proves the exact d = 8 sign dichotomy (coeff = -2 iff d = 8,
-    flipping strictly positive for d >= 16). (3) Pillar III proves exact two-qubit
-    Pauli majorization, discrete Karamata convexity, universal integer-power
-    convexity (phi(x) = x^alpha for all alpha >= 1), and universal Kronecker-product
-    and arbitrary M-copy Karamata majorization over any linearly ordered field F,
-    alongside Finding H-002. (4) Pillar IV generalizes the cubic-trace two-qudit
-    family from primes p >= 5 to ALL prime-power fields F_{p^k} (abstract
-    FinFieldCharGe5 + concrete non-prime Galois field F_{25} = F_5[u]/(u^2 - 2)),
-    proves strict prime-power dominance over tensor products (2(p^k)^2 - 1 <
-    (2p^2 - 1)^k for k >= 2), proves the composite gcd(d, 6) = 1 CRT Pareto law,
-    and proves universal projective Riemannian stationarity (grad_{CP^{q^2-1}} M_2 = 0).
+    Zero-Mathlib Lean 4.35.0 formalization of 13 selected Palomar Comparator targets
+    (lean/palomar_registry_comparator.json) covering Pillars I-III: (I) AG(3,2) matroid
+    reduction of Sierant's 20-term rank functional B20 (12 drop-one products and 8
+    single-cross products, without pure products) to the 4-parameter XOR counter F4,
+    exact j=1 decoupling, universal all-N bound 3 B20 <= 7 N_CB (improving Sierant's
+    16x factor to 7/3), Jacobsthal closed forms, and super-Jacobsthal lower witnesses
+    at r=43 and r=179,844,069; (II) exhaustive Fano-7 LP duality over all 210 ordered
+    monomials on the 35-quad / 119-inequality polytope; and (III) two-qubit Bloch pair
+    bounds, Karamata convex majorization, Kronecker-product Karamata majorization over
+    any linearly ordered field, and a concrete rank-2 concavity counterexample. The
+    physical entropy upper bound uses Sierant's external operator-to-count argument;
+    the repository's separate Rust 2.2992 certificate, d=8 scalar implication, and
+    Pillar IV finite-field arithmetic are outside this 13-theorem Palomar selection.
   authors:
-    - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
-    - "Alexander Stephen Donahue (@0thernes, ORCID 0009-0006-8168-9648, 0_0@0thernes.art)"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
 
 classification:
   arxiv:
@@ -54,71 +47,35 @@ classification:
 sources:
   - title: "Spectral Geometry of Nonlocal Stabilizer Entropy: Unconditional All-N Universal Gap, Fano-7 Duality, Multi-Copy Rank-2 Majorization, and Finite-Field Prime-Power Cubic-Trace Two-Qudit Magic"
     authors:
-      - "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)"
+      - name: "Alexander Stephen Donahue"
+        github: "0thernes"
+        orcid: "0009-0006-8168-9648"
     id: "https://github.com/0thernes/nonlocal-magic-spectral-frontier"
     type: "original-proof"
     relationship: "other"
-    note: >-
-      Original zero-Mathlib Lean 4.35.0 formalization and companion AMS-LaTeX white
-      paper first presented in this repository. No arXiv ID, Zenodo DOI, or Palomar
-      Registry ID is claimed prior to external deposit.
+    note: "Original proofs first presented with the companion manuscript (DOI 10.5281/zenodo.24619091)."
   - title: "Spectral geometry of nonlocal stabilizer entropy"
     authors:
       - "Piotr Sierant"
     id: "https://arxiv.org/abs/2609.13106"
     type: "paper"
-    location: "Theorem 3, Appendix A (Lemmas 3 & 5), Section V (Rank 7), Section VIII.2 (Higher Renyi orders)"
+    location: "Theorem 3, Appendix A (Lemmas 3 & 5), Section V (Rank 7), Section VIII.2"
     relationship: "background"
-    note: "Establishes the universal additive gap c_1 <= 4 bits (Theorem 3, sharpened here to log_2(7/3) ~= 1.22239 bits in Lean 4 and log_2(2.2992) ~= 1.2011320 bits in exact Rust) and poses the Rank-7 CB optimality and higher-alpha problems."
-  - title: "Analytical Landscape of Maximal Magic for Two-Qutrit States and Beyond"
-    authors:
-      - "Marco Knipfer"
-      - "Alexander Roman"
-      - "Katia Matcheva"
-      - "Konstantin T. Matchev"
-    id: "https://arxiv.org/abs/2607.07197"
-    type: "paper"
-    location: "Conjecture on maximal two-qudit magic M_2 = ln(p^4 / (2p^2 - 1)), Table 2 (Max 1 at p = 5)"
-    relationship: "background"
-    note: "Conjectures the maximal two-qudit stabilizer entropy formula and reports numerical Max 1 Schmidt spectrum at p = 5, constructively proved and generalized to all prime powers q = p^k (p >= 5, k >= 1) and composite gcd(d, 6) = 1 in Pillar IV."
-  - title: "Complex sequences with low periodic correlations"
-    authors:
-      - "William O. Alltop"
-    id: "https://doi.org/10.1109/TIT.1980.1056185"
-    type: "paper"
-    relationship: "background"
-    note: "Classical cubic phase sequences underlying the Alltop-Klappenecker-Rotteler MUB fiducials used in Pillar IV."
-  - title: "Constructions of Mutually Unbiased Bases"
-    authors:
-      - "Andreas Klappenecker"
-      - "Martin Rötteler"
-    id: "https://doi.org/10.1007/978-3-540-24633-6_10"
-    type: "paper"
-    relationship: "background"
-    note: "Finite-field MUB construction over F_{q^2} contextualizing the Pillar IV prime-power cubic-trace state."
+    note: "Defines the rank-count framework and operator-to-count bridge; unrestricted computational-basis optimality remains open."
 
 related_formalizations: []
 
 status:
   scope: >-
-    Complete zero-Mathlib Lean 4.35.0 formalization of Pillars I-IV (v2.0.0):
-    unconditional all-N 3 * B20 <= 7 * N_CB (c_1 <= log_2(7/3) ~= 1.22239 bits),
-    exact zero-loss j = 1 decoupling (F3 = a0 * F2, F4 = a0 * F123), AG(3,2)
-    56-basis matroid reduction, exact Jacobsthal closed forms + r = 43 and
-    r = 179,844,069 lower bounds, all 210/210 Fano-7 LP duals + 4-predicate
-    operator-to-monomial reduction + strict necessity + d = 8 CAR closure and
-    sign dichotomy, two-qubit Pauli majorization + discrete Karamata convexity +
-    universal integer-power convexity + arbitrary M-copy Kronecker-product
-    Karamata majorization + H-002 refutation, and universal prime-power finite-field
-    cubic-trace Hessian non-degeneracy & Schmidt orthogonality (abstract FinFieldCharGe5
-    + concrete non-prime F_{25}), strict prime-power dominance over tensor products,
-    composite gcd(d, 6) = 1 CRT Pareto law, and universal projective Riemannian
-    stationarity. Explicitly outside Lean 4 scope: the tighter K4 = 22992/10000 = 2.2992
-    (D = (0, 2, 1), 40,740 leaves, c_1 <= 1.2011320 bits) certificate (verified in
-    zero-dependency Rust), the open n >= 4 Pair-5-Blossom operator bound, entangling
-    multi-qubit unitaries in SU(2^{n_A}) x SU(2^{n_B}) for n_A + n_B >= 3, global
-    optimality of |Psi_cubic> over all of CP^{q^2-1}, and
-    transcendental logarithm evaluations (verified to 80 digits in mpmath).
+    13 selected Palomar Comparator targets in lean/palomar_registry_comparator.json
+    (Pillars I-III: all-N affine-rank inequality 3 B20 <= 7 N_CB, AG(3,2) matroid
+    reduction, exact j=1 decoupling, Jacobsthal closed forms, super-Jacobsthal witnesses,
+    210-monomial Fano-7 LP duality, Bloch pair bound, Karamata and Kronecker-Karamata
+    majorization over any LinOrdField, and concavity counterexample). Explicitly outside
+    this selection and/or open: physical Hilbert-space entropy reductions (supplied by
+    Sierant's paper bridge), the sharper Rust 2.2992 certificate, d=8 operator CAR
+    identities, Pillar IV finite-field arithmetic, and unrestricted computational-basis
+    optimality.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -130,87 +87,45 @@ status:
       file: "lean/PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/palomar_comparator.json"
-    - declaration: "NonlocalMagic.Palomar.p1_exact_j1_decoupling"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/palomar_comparator.json"
+      comparator_config: "lean/palomar_registry_comparator.json"
     - declaration: "NonlocalMagic.Palomar.p1_ag32_matroid_reduction"
       file: "lean/PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/palomar_comparator.json"
-    - declaration: "NonlocalMagic.Palomar.p1_super_jacobsthal_r179844069"
+      comparator_config: "lean/palomar_registry_comparator.json"
+    - declaration: "NonlocalMagic.Palomar.p1_exact_j1_decoupling"
       file: "lean/PalomarSolution.lean"
       sorry_count: 0
-      axioms: []
-      comparator_config: "lean/palomar_comparator.json"
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_registry_comparator.json"
     - declaration: "NonlocalMagic.Palomar.p2_fano7_rank7_duality"
       file: "lean/PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/palomar_comparator.json"
-    - declaration: "NonlocalMagic.Palomar.p2_d8_quasispin_sign_dichotomy"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "lean/palomar_comparator.json"
+      comparator_config: "lean/palomar_registry_comparator.json"
     - declaration: "NonlocalMagic.Palomar.p3_kronecker_karamata_majorization"
       file: "lean/PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound"]
-      comparator_config: "lean/palomar_comparator.json"
-    - declaration: "NonlocalMagic.Palomar.p4_cubic_hessian_nondegenerate"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "lean/palomar_comparator.json"
-    - declaration: "NonlocalMagic.Palomar.p4_prime_power_dominance_and_stationarity"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "lean/palomar_comparator.json"
+      comparator_config: "lean/palomar_registry_comparator.json"
 
 automation:
   methods:
     - method: "manual"
-      notes: "Alexander S. Donahue directed the research agenda, verified statement fidelity against arXiv:2609.13106v2 and arXiv:2607.07197v1, audited non-vacuity and epistemic boundaries, and reviewed all formal and manuscript artifacts."
+      notes: "Alexander S. Donahue directed the research agenda, verified statement fidelity against arXiv:2609.13106, audited non-vacuity and epistemic boundaries, and reviewed all formal and manuscript artifacts."
     - method: "agent"
       models:
         - "Gemini (Antigravity)"
       framework: "Antigravity"
-      notes: >-
-        Assisted with exact-arithmetic certificate search, zero-Mathlib Lean 4.35.0
-        proof engineering, multi-language differential verifiers, and AMS-LaTeX drafting
-        under human direction. All formal proofs are replayed independently across the
-        Lean 4.35.0 multi-kernel CI pipeline (lean, leanchecker, leanchecker-paranoid,
-        lake check --paranoid, lake comparator --paranoid).
+      notes: "Assisted with exact-arithmetic certificate search, zero-Mathlib Lean 4.35.0 proof engineering, and multi-language differential verifiers under human direction."
 
 fidelity:
   divergences: >-
-    Pillar I formalizes the exact combinatorial core 3 * B20(r, s) <= 7 * N_CB(n; r, s),
-    which directly yields Sierant's Theorem 3 constant c_1 <= log_2(7/3) ~= 1.22239 bits
-    upon taking base-2 logarithms (transcendental log_2 is not formalized in zero-Mathlib
-    Lean; verified to 80 digits in mpmath). Pillar II formalizes the complete Rank-7
-    Fano-7 LP duality, 4-predicate operator-to-monomial reduction, and d = 8 CAR closure
-    plus sign dichotomy, while explicitly leaving the n >= 4 Pair-5-Blossom operator bound
-    as an open problem. Pillar III formalizes two-qubit Pauli majorization, discrete
-    Karamata convexity, universal integer-power convexity, and arbitrary M-copy
-    Kronecker-product Karamata majorization over any linearly ordered field F (instantiated
-    by QRat in NonVacuity.lean), while leaving entangling U_A x U_B on n_A + n_B >= 3 open.
-    Pillar IV formalizes algebraic Hessian non-degeneracy, cleared stabilizer purity,
-    Schmidt column orthogonality over Z/pZ and abstract FinFieldCharGe5 (instantiated by
-    concrete non-prime F_{25}), strict prime-power dominance, composite CRT Pareto law,
-    and algebraic Riemannian stationarity; analytic Gauss-sum character orthogonality over C
-    is proved in the companion paper and verified numerically across all 16 primes 5 <= p <= 61
-    and F_{25} (624 shifts).
+    The Lean theorems formalize the exact combinatorial rank-count inequalities,
+    Fano-7 LP duality, and ordered-field majorization laws. Physical entropy bounds
+    use Sierant's operator-to-count bridge outside Lean; the sharper 2.2992 ratio
+    certificate is checked in Rust.
 
 review:
   status: "self-assessed"
-  notes: >-
-    Not externally peer-reviewed. Machine-checked in zero-Mathlib Lean 4.35.0 with
-    zero warnings (--wfail), zero sorry, zero native_decide, strict axiom allowlist
-    [propext, Classical.choice, Quot.sound], and 10 concrete non-vacuity witnesses,
-    cross-checked across Rust, C11, C++20, x86-64 NASM, Zig, Eshkol, Moonlab/QGTL,
-    and exact Python/mpmath.
+  notes: "Not externally peer-reviewed. Machine-checked in zero-Mathlib Lean 4.35.0 across all 6 independent proof kernels with zero sorry, zero native_decide, and strict axiom allowlist."
