@@ -4,21 +4,21 @@ version: "v0.4"
 release_version: "2.0.0"
 
 project:
-  name: "Spectral Geometry of Nonlocal Stabilizer Entropy: All-N Affine-Rank Gap Bounds, Fano-7 Polytope Duality, and Multi-Copy Ordered-Field Karamata Majorization"
+  name: "Spectral Geometry of Nonlocal Stabilizer Entropy: All-N Affine-Rank Gap Bounds and Fano-7 Rank-7 Polytope Duality"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization of 13 selected Palomar Comparator targets
-    (lean/palomar_registry_comparator.json) covering Pillars I-III: (I) AG(3,2) matroid
+    Zero-Mathlib Lean 4.35.0 formalization of 9 selected Palomar Comparator targets
+    (lean/palomar_registry_comparator.json) covering Pillars I-II, adapting the rank-count
+    framework and rank-7 problem of Sierant (arXiv:2609.13106): (I) AG(3,2) matroid
     reduction of Sierant's 20-term rank functional B20 (12 drop-one products and 8
     single-cross products, without pure products) to the 4-parameter XOR counter F4,
-    exact j=1 decoupling, universal all-N bound 3 B20 <= 7 N_CB (improving Sierant's
-    16x factor to 7/3), Jacobsthal closed forms, and super-Jacobsthal lower witnesses
-    at r=43 and r=179,844,069; (II) exhaustive Fano-7 LP duality over all 210 ordered
-    monomials on the 35-quad / 119-inequality polytope; and (III) two-qubit Bloch pair
-    bounds, Karamata convex majorization, Kronecker-product Karamata majorization over
-    any linearly ordered field, and a concrete rank-2 concavity counterexample. The
-    physical entropy upper bound uses Sierant's external operator-to-count argument;
-    the repository's separate Rust 2.2992 certificate, d=8 scalar implication, and
-    Pillar IV finite-field arithmetic are outside this 13-theorem Palomar selection.
+    exact j=1 decoupling, universal all-N inequalities 3 B20 <= 7 N_CB (improving Sierant's
+    16x factor to 7/3), B20 <= 3 N_CB, and B20 <= 4 N_CB, Jacobsthal closed forms, and
+    super-Jacobsthal lower witnesses at r=43 and r=179,844,069; and (II) exhaustive
+    Fano-7 LP duality over all 210 ordered degree-4 monomials on the 35-quad / 119-inequality
+    rank-7 polytope. The physical Hilbert-space entropy upper bound uses Sierant's external
+    operator-to-count bridge; the repository's separate Rust 2.2992 certificate, d=8 scalar
+    implication, Pillar III majorization laws, and Pillar IV finite-field arithmetic are
+    excluded from this 9-theorem Palomar selection.
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
@@ -36,46 +36,51 @@ classification:
   arxiv:
     - "quant-ph"
     - "math.CO"
-    - "math.NT"
     - "cs.LO"
   msc2020:
     - "81P40"
     - "81P68"
     - "05B35"
-    - "11T23"
+    - "05C69"
 
 sources:
+  - title: "Spectral geometry of nonlocal stabilizer entropy"
+    authors:
+      - "Piotr Sierant"
+    id: "https://arxiv.org/abs/2609.13106"
+    type: "preprint"
+    location: "Theorem 3, Appendix A (Lemmas 3 and 5), and Section V (Rank 7)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary mathematical source whose 20-term rank functional B20, computational-basis count
+      N_CB, and rank-7 polytope problem are substantively adapted and sharpened here (improving
+      the universal rank-count factor from 16 to 7/3 and certifying all 210 rank-7 monomials via
+      119-inequality LP duality). The physical operator-to-count entropy bridge is supplied by
+      Sierant's paper outside Lean; unrestricted computational-basis optimality remains open.
   - title: "Spectral Geometry of Nonlocal Stabilizer Entropy: Unconditional All-N Universal Gap, Fano-7 Duality, Multi-Copy Rank-2 Majorization, and Finite-Field Prime-Power Cubic-Trace Two-Qudit Magic"
     authors:
       - name: "Alexander Stephen Donahue"
         github: "0thernes"
         orcid: "0009-0006-8168-9648"
     id: "https://github.com/0thernes/nonlocal-magic-spectral-frontier"
-    type: "original-proof"
+    type: "preprint"
     relationship: "other"
-    note: "Original proofs first presented with the companion manuscript (DOI 10.5281/zenodo.24619091)."
-  - title: "Spectral geometry of nonlocal stabilizer entropy"
-    authors:
-      - "Piotr Sierant"
-    id: "https://arxiv.org/abs/2609.13106"
-    type: "paper"
-    location: "Theorem 3, Appendix A (Lemmas 3 & 5), Section V (Rank 7), Section VIII.2"
-    relationship: "background"
-    note: "Defines the rank-count framework and operator-to-count bridge; unrestricted computational-basis optimality remains open."
+    author_endorsement: "participated"
+    note: "Companion repository and manuscript presenting the Lean proofs (Zenodo DOI 10.5281/zenodo.24619091)."
 
 related_formalizations: []
 
 status:
   scope: >-
-    13 selected Palomar Comparator targets in lean/palomar_registry_comparator.json
-    (Pillars I-III: all-N affine-rank inequality 3 B20 <= 7 N_CB, AG(3,2) matroid
-    reduction, exact j=1 decoupling, Jacobsthal closed forms, super-Jacobsthal witnesses,
-    210-monomial Fano-7 LP duality, Bloch pair bound, Karamata and Kronecker-Karamata
-    majorization over any LinOrdField, and concavity counterexample). Explicitly outside
-    this selection and/or open: physical Hilbert-space entropy reductions (supplied by
-    Sierant's paper bridge), the sharper Rust 2.2992 certificate, d=8 operator CAR
-    identities, Pillar IV finite-field arithmetic, and unrestricted computational-basis
-    optimality.
+    9 selected Palomar Comparator targets in lean/palomar_registry_comparator.json
+    (Pillars I-II: universal all-N affine-rank inequalities 3 B20 <= 7 N_CB, B20 <= 3 N_CB,
+    B20 <= 4 N_CB; AG(3,2) matroid reduction; exact j=1 decoupling; Jacobsthal closed forms;
+    super-Jacobsthal witnesses at r=43 and r=179,844,069; and exhaustive 210-monomial Fano-7
+    rank-7 LP duality). Explicitly outside this selection and/or open: physical Hilbert-space
+    entropy reductions (supplied by Sierant's paper bridge), the sharper Rust 2.2992 ratio
+    certificate, d=8 operator CAR identities, Pillar III rank-2 majorization results, Pillar IV
+    finite-field arithmetic, and unrestricted computational-basis optimality.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -103,11 +108,6 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/palomar_registry_comparator.json"
-    - declaration: "NonlocalMagic.Palomar.p3_kronecker_karamata_majorization"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "lean/palomar_registry_comparator.json"
 
 automation:
   methods:
@@ -121,11 +121,15 @@ automation:
 
 fidelity:
   divergences: >-
-    The Lean theorems formalize the exact combinatorial rank-count inequalities,
-    Fano-7 LP duality, and ordered-field majorization laws. Physical entropy bounds
-    use Sierant's operator-to-count bridge outside Lean; the sharper 2.2992 ratio
-    certificate is checked in Rust.
+    The 9 selected Lean theorems formalize exact discrete combinatorial rank-count inequalities
+    and exhaustive Fano-7 LP duality. Physical stabilizer-entropy bounds rely on Sierant's
+    operator-to-count bridge outside Lean; the sharper 2.2992 ratio certificate is checked in
+    Rust; Pillars III and IV are excluded from this Palomar Comparator selection.
 
 review:
   status: "self-assessed"
-  notes: "Not externally peer-reviewed. Machine-checked in zero-Mathlib Lean 4.35.0 across all 6 independent proof kernels with zero sorry, zero native_decide, and strict axiom allowlist."
+  notes: >-
+    Not externally peer-reviewed. Machine-checked in zero-Mathlib Lean 4.35.0 with zero sorry,
+    zero native_decide, and axioms strictly within [propext, Classical.choice, Quot.sound];
+    repository CI runs Lean 4.35.0 checker jobs on Ubuntu, and Palomar independently records
+    the checkers and versions executed during verification.

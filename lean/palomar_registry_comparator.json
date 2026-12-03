@@ -10,11 +10,7 @@
     "NonlocalMagic.Palomar.p1_jacobsthal_closed_forms",
     "NonlocalMagic.Palomar.p1_super_jacobsthal_r43",
     "NonlocalMagic.Palomar.p1_super_jacobsthal_r179844069",
-    "NonlocalMagic.Palomar.p2_fano7_rank7_duality",
-    "NonlocalMagic.Palomar.p3_two_qubit_bloch_pair_bound",
-    "NonlocalMagic.Palomar.p3_karamata_convex_majorization",
-    "NonlocalMagic.Palomar.p3_kronecker_karamata_majorization",
-    "NonlocalMagic.Palomar.p3_h002_concavity_counterexample"
+    "NonlocalMagic.Palomar.p2_fano7_rank7_duality"
   ],
   "definition_names": [],
   "permitted_axioms": [
